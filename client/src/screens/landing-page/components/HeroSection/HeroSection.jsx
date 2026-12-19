@@ -1,90 +1,46 @@
-import { motion } from 'framer-motion';
 import './HeroSection.css';
-import { CelestialOrrery } from '../../../../components/ui/celestial-orrery.jsx';
-
-const AMMER = 'Ammer';
-const VERSE = 'Verse';
-const HALF_LEN = 5;
+import HeroFace from './HeroFace.jsx';
+import ParticleText from '../../../../components/particles/ParticleText.jsx';
 
 /**
- * Symmetric Z-depth from the center icon outward.
- * Ammer: r (last) & Verse: V (first) recede — A & e (outer ends) zoom forward.
+ * Hero: the name is gathered out of the surrounding stars over ~4s, then holds.
+ *
+ * The particle canvas fills the whole screen so the dust can arrive from beyond
+ * the edges. The portrait animation fills the gap between the two words.
  */
-function getSyncedZStyle(side, index) {
-    const distFromCenter =
-        side === 'left' ? HALF_LEN - 1 - index : index;
-    const t = distFromCenter / (HALF_LEN - 1);
-
-    const scale = 0.88 + t * 0.27;
-    const translateZ = t * 56;
-
-    return {
-        transform: `translateZ(${translateZ}px) scale(${scale})`,
-        zIndex: Math.round(t * 100),
-        opacity: 0.86 + t * 0.14,
-    };
-}
-
-function BrandLetters({ word, side }) {
-    return word.split('').map((char, i) => (
-        <span
-            key={`${side}-${char}-${i}`}
-            className="hero-brand-letter"
-            style={getSyncedZStyle(side, i)}
-            aria-hidden="true"
-        >
-            {char}
-        </span>
-    ));
-}
-
 export default function HeroSection() {
     return (
         <section className="hero-section">
             <div className="hero-glow hero-glow--top" aria-hidden="true" />
             <div className="hero-glow hero-glow--bottom" aria-hidden="true" />
 
-            <div className="hero-center">
-                <motion.h1
-                    className="hero-headline"
-                    initial={{ opacity: 0, y: 28 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                >
-                    <div className="hero-brand-stack">
-                        <span className="hero-welcome"> </span>
+            <ParticleText
+                text="AMMER SAEED"
+                as="h1"
+                ariaLabel="Ammer Saeed, full-stack and AI developer"
+                fill
+                introMs={4000}
+                size={150}
+                minSize={40}
+                maxSize={150}
+                fontFamily="'Cormorant Garamond', 'Playfair Display', Georgia, serif"
+                fontWeight={700}
+                letterSpacing={0.07}
+                wordGap={3.3}
+                step={4}
+                maxPoints={3400}
+                brightness={1.7}
+                className="hero-wordmark"
+                holdVisible
+            />
 
-                        <div className="hero-brand-z" aria-label="AmmerVerse">
-                            <span className="hero-brand-track">
-                                <span className="hero-brand-half hero-brand-half--left">
-                                    <BrandLetters word={AMMER} side="left" />
-                                </span>
+            {/* Portrait sits in the gap between "AMMER" and "SAEED". */}
+            <HeroFace />
 
-                                <span
-                                    className="hero-brand-orrery-wrap"
-                                    style={getSyncedZStyle('left', HALF_LEN - 1)}
-                                >
-                                    <CelestialOrrery />
-                                </span>
-
-                                <span className="hero-brand-half hero-brand-half--right">
-                                    <BrandLetters word={VERSE} side="right" />
-                                </span>
-                            </span>
-                        </div>
-                    </div>
-                </motion.h1>
+            <div className="hero-cue" aria-hidden="true">
+                <span className="hero-cue__label">use the dock to explore</span>
+                <span className="hero-cue__arrow" />
             </div>
-
-            <motion.div
-                className="hero-scroll-hint"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.2, duration: 0.8 }}
-                aria-hidden="true"
-            >
-                <span className="scroll-hint-arrow">↓</span>
-            </motion.div>
         </section>
     );
 }

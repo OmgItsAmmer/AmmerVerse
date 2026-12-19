@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --r: #C2264E; --ink: #1E1418; }
+body { background: #F3ECE4; color: var(--ink); }
+.grain { opacity: .2; mix-blend-mode: multiply; }
+.eyebrow { color: var(--r); } .eyebrow i { background: var(--r); }
+.title { font-size: 68px; } .title span { color: var(--r); }
+.search { position: absolute; left: 400px; top: 60px; width: 350px; z-index: 3; display: flex; align-items: center; gap: 10px;
+  background: #fff; border-radius: 999px; padding: 12px 18px; box-shadow: 0 18px 36px -18px rgba(60,20,30,.5); font-size: 14px; font-weight: 600; }
+.search::before { content: ''; width: 12px; height: 12px; border: 2.5px solid var(--r); border-radius: 50%; }
+.tiles { position: absolute; left: 400px; top: 122px; width: 350px; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tiles i { aspect-ratio: 3 / 4; border-radius: 8px; }
+.pipe { position: absolute; left: 400px; top: 246px; width: 350px; z-index: 3; display: grid; grid-template-columns: 1fr 18px 1fr 18px 1fr; align-items: center; gap: 4px; }
+.step { background: var(--ink); color: #F3ECE4; border-radius: 10px; padding: 9px 8px; text-align: center; font: 700 8.5px 'JetBrains Mono'; letter-spacing: .08em; }
+.pipe b { height: 2px; background: var(--r); }
+.barrels { position: absolute; left: 400px; top: 318px; width: 350px; z-index: 3; display: flex; gap: 8px; align-items: flex-end; }
+.barrels i { flex: 1; height: 58px; border-radius: 10px / 6px; background: linear-gradient(90deg, #A51E41, var(--r) 40%, #E0587A 55%, #A51E41); position: relative; }
+.barrels i::before { content: ''; position: absolute; left: 0; right: 0; top: -4px; height: 9px; border-radius: 50%; background: #E0587A; }
+.k { position: absolute; left: 400px; top: 392px; width: 350px; display: flex; justify-content: space-between; font: 700 9px 'JetBrains Mono'; letter-spacing: .12em; z-index: 3; }
+.k b { color: var(--r); }
+</style></head>
+<body>
+<div class="eyebrow"><i></i>Search · Information retrieval</div>
+<div class="search">red linen summer dress</div>
+<div class="tiles">
+  <i style="background:#D9A3A8"></i><i style="background:#C2264E"></i><i style="background:#E7C9B0"></i><i style="background:#8F6D5A"></i><i style="background:#B5485E"></i>
+</div>
+<div class="pipe"><div class="step">FORWARD INDEX</div><b></b><div class="step">INVERTED INDEX</div><b></b><div class="step">BARRELS</div></div>
+<div class="barrels"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="k"><span><b>50,000+</b> IMAGES</span><span><b>25 GB</b> DATASET</span></div>
+<div class="copy">
+  <div class="title">Fashion<br>Oracle<span>.</span></div>
+  <div class="tag">A search engine built on Google's early architecture, for fashion.</div>
+  <div class="stack">Python · Flask · NLP</div>
+</div>
+<div class="grain"></div>
+</body></html>

@@ -1,0 +1,274 @@
+/* ─── Device frames ──────────────────────────────────────────────────── */
+
+.pv-frame {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+}
+
+/* Browser window */
+.pv-frame--browser {
+    width: 100%;
+    max-width: 460px;
+    border-radius: 12px;
+}
+
+.pv-browserbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pv-dots {
+    display: inline-flex;
+    gap: 4px;
+    flex: 0 0 auto;
+}
+
+.pv-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.pv-urlbar {
+    flex: 1 1 auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.3);
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
+    color: rgba(220, 236, 255, 0.55);
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Desktop application window */
+.pv-frame--desktop {
+    width: 100%;
+    max-width: 460px;
+    border-radius: 10px;
+}
+
+.pv-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pv-titlebar__text {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(243, 245, 247, 0.6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pv-winbtns {
+    display: inline-flex;
+    gap: 5px;
+    flex: 0 0 auto;
+}
+
+.pv-winbtns i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.pv-winbtns__close {
+    background: rgba(255, 120, 120, 0.4) !important;
+}
+
+/* Handset */
+.pv-frame--phone {
+    position: relative;
+    width: 168px;
+    padding: 12px 8px;
+    border-radius: 26px;
+    align-items: center;
+}
+
+.pv-phone__notch {
+    width: 42px;
+    height: 4px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    flex: 0 0 auto;
+}
+
+.pv-phone__bar {
+    width: 58px;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    flex: 0 0 auto;
+}
+
+/* ─── Screens ────────────────────────────────────────────────────────── */
+.pv-screen {
+    position: relative;
+    overflow: hidden;
+    background: #05060b;
+    width: 100%;
+}
+
+.pv-screen--browser,
+.pv-screen--desktop {
+    aspect-ratio: 16 / 10;
+}
+
+.pv-screen--phone {
+    aspect-ratio: 9 / 17;
+    border-radius: 16px;
+}
+
+.pv-screen-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ─── Mock interface (projects without screenshots) ──────────────────── */
+.pv-mock {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(120% 90% at 80% 0%, rgba(112, 140, 210, 0.10), transparent 60%),
+        #070912;
+}
+
+.pv-mock__sidebar {
+    flex: 0 0 22%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 7px;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pv-mock__logo {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: rgba(170, 200, 255, 0.5);
+}
+
+.pv-mock__navline {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pv-mock__navline--active {
+    background: rgba(170, 200, 255, 0.42);
+}
+
+.pv-mock__navline--short {
+    width: 60%;
+}
+
+.pv-mock__body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px;
+    min-width: 0;
+}
+
+.pv-mock__toolbar {
+    display: flex;
+    gap: 5px;
+}
+
+.pv-mock__pill {
+    height: 7px;
+    width: 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.pv-mock__pill--wide {
+    flex: 1 1 auto;
+    width: auto;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.pv-mock__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.pv-mock__tile {
+    height: 22px;
+    border-radius: 3px;
+    background: linear-gradient(
+        135deg,
+        rgba(138, 174, 245, 0.16),
+        rgba(255, 255, 255, 0.04)
+    );
+}
+
+.pv-mock__tile--tall {
+    grid-row: span 2;
+    height: auto;
+    min-height: 49px;
+}
+
+.pv-mock__tile--wide {
+    grid-column: span 2;
+}
+
+.pv-mock__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.pv-mock__row {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pv-mock__row--short {
+    width: 55%;
+}
+
+/* Phone mock has no sidebar, so its body needs the full width. */
+.pv-mock--phone .pv-mock__body {
+    padding: 8px 7px;
+}
+
+.pv-mock--phone .pv-mock__grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 767px) {
+    .pv-frame--browser,
+    .pv-frame--desktop {
+        max-width: 100%;
+    }
+
+    .pv-frame--phone {
+        width: 138px;
+    }
+}

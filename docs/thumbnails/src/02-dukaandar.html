@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --navy: #1C2470; --yellow: #FFD43B; --blue: #4C66FF; --cream: #F3EFE4; }
+body { background: var(--cream); color: var(--navy); }
+.grain { opacity: .16; mix-blend-mode: multiply; }
+/* bauhaus shapes, the same language as the DukaanDar deck */
+.circle { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: var(--blue); right: -90px; top: -110px; }
+.pill { position: absolute; width: 260px; height: 110px; border-radius: 0 999px 999px 0; background: var(--yellow); left: 0; top: 118px; height: 92px; }
+.grid { position: absolute; left: 360px; right: 0; bottom: 0; height: 150px; opacity: .28;
+  background-image: linear-gradient(var(--navy) 1px, transparent 1px), linear-gradient(90deg, var(--navy) 1px, transparent 1px);
+  background-size: 28px 28px; }
+.eyebrow { color: var(--navy); } .eyebrow i { background: var(--navy); }
+.title { color: var(--navy); font-size: 70px; }
+
+.card { position: absolute; background: #fff; border: 2px solid var(--navy); border-radius: 14px; box-shadow: 7px 7px 0 var(--navy); }
+.plan { left: 392px; top: 92px; width: 300px; padding: 18px 20px; z-index: 3; }
+.k { font: 700 8.5px 'JetBrains Mono'; letter-spacing: .14em; text-transform: uppercase; }
+.plan .head { display: flex; justify-content: space-between; align-items: center; }
+.badge { font: 700 9px 'JetBrains Mono'; background: var(--yellow); border: 1.5px solid var(--navy); padding: 3px 8px; border-radius: 999px; }
+.plan .item { font-size: 19px; font-weight: 800; margin-top: 12px; letter-spacing: -.02em; }
+.plan .price { font-size: 30px; font-weight: 900; letter-spacing: -.04em; margin-top: 2px; }
+.plan .price small { font-size: 13px; font-weight: 600; letter-spacing: 0; opacity: .55; margin-left: 6px; }
+.sched { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 16px; }
+.sched b { height: 22px; border-radius: 5px; border: 1.5px solid var(--navy); }
+.sched b.p { background: var(--navy); } .sched b.d { background: var(--yellow); }
+.plan .meta { display: flex; justify-content: space-between; margin-top: 10px; font: 600 10px 'JetBrains Mono'; }
+.plan .meta span:last-child { color: var(--blue); }
+
+.chat { left: 540px; top: 300px; width: 228px; padding: 14px; z-index: 4; background: var(--navy); color: #fff; box-shadow: 7px 7px 0 var(--yellow); border-color: var(--navy); }
+.chat .k { color: var(--yellow); display: flex; align-items: center; gap: 6px; }
+.chat .k::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #3BE08A; }
+.u { margin-top: 10px; margin-left: auto; width: fit-content; background: #2E3994; padding: 8px 11px; border-radius: 12px 12px 3px 12px; font-size: 13px; font-weight: 600; }
+.r { margin-top: 8px; background: #fff; color: var(--navy); border-radius: 10px; padding: 10px 11px; }
+.r .l { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+.r .s { font: 500 9px 'JetBrains Mono'; opacity: .6; margin-top: 3px; }
+.r .ok { margin-top: 9px; height: 26px; border-radius: 7px; background: var(--yellow); border: 1.5px solid var(--navy); display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; }
+
+.offline { position: absolute; left: 380px; top: 360px; z-index: 5; background: #fff; border: 2px solid var(--navy); border-radius: 999px; padding: 7px 13px; display: flex; gap: 8px; align-items: center; font: 700 10px 'JetBrains Mono'; box-shadow: 4px 4px 0 var(--navy); }
+.offline b { width: 8px; height: 8px; border-radius: 50%; background: #F08A24; }
+</style></head>
+<body>
+<div class="circle"></div><div class="pill"></div><div class="grid"></div>
+<div class="eyebrow"><i></i>02 &nbsp;/&nbsp; Mobile · Desktop · Web</div>
+
+<div class="card plan">
+  <div class="head"><span class="k">Installment plan</span><span class="badge">WEEKLY</span></div>
+  <div class="item">Honda CD 70</div>
+  <div class="price">Rs 158,000<small>12 weeks</small></div>
+  <div class="sched"><b class="p"></b><b class="p"></b><b class="p"></b><b class="p"></b><b class="p"></b><b class="d"></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  <div class="meta"><span>5 of 12 paid</span><span>next due Friday</span></div>
+</div>
+
+<div class="card chat">
+  <div class="k">DukaanDar assistant</div>
+  <div class="u">Ali ko 2 bori cement becho</div>
+  <div class="r">
+    <div class="l"><span>2 × Cement bag</span><span>Rs 2,900</span></div>
+    <div class="s">customer: Ali · stock ok</div>
+    <div class="ok">Approve sale</div>
+  </div>
+</div>
+
+<div class="offline"><b></b>OFFLINE · 3 SALES QUEUED</div>
+
+<div class="copy">
+  <div class="title">Dukaan<br>Dar.</div>
+  <div class="tag">POS, installments and an Urdu AI assistant for Pakistani shops.</div>
+  <div class="stack">Flutter · Node microservices · Supabase</div>
+</div>
+<div class="grain"></div>
+</body></html>

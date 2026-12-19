@@ -1,4 +1,8 @@
-/* Starfield Background */
+/* Starfield Background — single canvas, no per-star DOM.
+   The previous implementation put `will-change: transform, opacity, left, top`
+   on every star div, which promoted hundreds of elements to their own
+   compositor layers and animated non-compositable properties. */
+
 .starfield {
   position: fixed;
   top: 0;
@@ -18,33 +22,8 @@
   z-index: 0;
 }
 
-.star {
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  animation: twinkle 3s infinite;
-  box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
-  will-change: transform, opacity, left, top;
-}
-
-.star--exit {
-  animation: none;
-  filter: blur(0.35px);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
-}
-
-.star--enter {
-  animation: none;
-  box-shadow: 0 0 5px rgba(183, 148, 246, 0.55);
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    filter: brightness(0.75);
-  }
-
-  50% {
-    filter: brightness(1.25);
-  }
+.starfield__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }

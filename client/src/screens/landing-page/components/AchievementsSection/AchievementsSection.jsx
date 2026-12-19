@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import EarthModel, { EarthMapFullscreen } from '../EarthModel';
 import Starfield from '../Starfield/Starfield.jsx';
+import ParticleText from '../../../../components/particles/ParticleText.jsx';
+import { useCountUp } from '../../../../hooks/useCountUp.js';
+import { subscribePos } from '../../../../utils/deck.js';
 import {
     DEPLOYMENTS,
     ECAS,
@@ -51,13 +54,27 @@ function FounderBadge() {
     );
 }
 
+/**
+ * Deployment counts are the strongest proof point in this section, so they get
+ * display-size numerals that count up on entry rather than a small badge inside
+ * a card.
+ */
 function DeploymentRow({ name, count }) {
+    // Data stores counts as display strings such as "10×".
+    const numeric = parseInt(String(count), 10);
+    const suffix = String(count).replace(/^\d+/, '');
+    const [ref, value] = useCountUp(Number.isFinite(numeric) ? numeric : 0);
+
     return (
-        <div className="deploy-row glass-card">
-            <span className="deploy-row-name">{name}</span>
-            <span className="deploy-row-arrow" aria-hidden="true">→</span>
-            <span className="deploy-row-count">{count}</span>
-            <span className="deploy-row-label">deployed</span>
+        <div className="deploy-row" ref={ref}>
+            <span className="deploy-row-count">
+                {value}
+                <span className="deploy-row-suffix">{suffix}</span>
+            </span>
+            <span className="deploy-row-meta">
+                <span className="deploy-row-name">{name}</span>
+                <span className="deploy-row-label">deployed</span>
+            </span>
         </div>
     );
 }
@@ -104,7 +121,7 @@ export default function AchievementsSection() {
             const rect = sectionEl.getBoundingClientRect();
             const globeSize = getGlobeSize(window.innerHeight, window.innerWidth);
             const sectionCenter = rect.top + rect.height / 2;
-            const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+            const inView = rect.right > 0 && rect.left < window.innerWidth;
 
             setGlobeLayout({
                 globeSize,
@@ -115,25 +132,15 @@ export default function AchievementsSection() {
 
         updateLayout();
         window.addEventListener('resize', updateLayout);
-        window.addEventListener('scroll', updateLayout, { passive: true });
-
-        let lenis = window.__lenis;
-        const bindLenis = () => {
-            if (lenis || !window.__lenis) return;
-            lenis = window.__lenis;
-            lenis.on('scroll', updateLayout);
-        };
-        bindLenis();
-        const lenisBindTimer = window.setTimeout(bindLenis, 0);
+        // The deck slides horizontally; re-check which side of the screen we are on.
+        const unsubscribeDeck = subscribePos(updateLayout);
 
         const resizeObserver = new ResizeObserver(updateLayout);
         resizeObserver.observe(sectionEl);
 
         return () => {
-            window.clearTimeout(lenisBindTimer);
+            unsubscribeDeck();
             window.removeEventListener('resize', updateLayout);
-            window.removeEventListener('scroll', updateLayout);
-            lenis?.off('scroll', updateLayout);
             resizeObserver.disconnect();
         };
     }, []);
@@ -150,9 +157,18 @@ export default function AchievementsSection() {
                     whileInView="show"
                     viewport={{ once: true, margin: '-80px' }}
                 >
-                    <motion.span className="section-eyebrow" variants={fadeUp}>
-                        Achievements
-                    </motion.span>
+                    <ParticleText
+                        text="ACHIEVEMENTS"
+                        as="h2"
+                        size={62}
+                        minSize={26}
+                        maxSize={76}
+                        fontWeight={700}
+                        letterSpacing={0.07}
+                        align="left"
+                        className="achievements-particle-title"
+                        ariaLabel="Achievements"
+                    />
 
                     <motion.div variants={fadeUp}>
                         <FounderBadge />

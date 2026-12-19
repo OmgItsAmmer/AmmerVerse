@@ -1,2 +1,2 @@
-frontend-dev:
+up:
 	cd client && npm run dev

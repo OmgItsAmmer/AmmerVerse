@@ -46,8 +46,11 @@
   --dark-purple:          #1a1812;
 }
 
-html {
-  scroll-behavior: auto; /* Lenis owns smooth scroll */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden; /* navigation is horizontal, via the dock */
 }
 
 body {
@@ -56,7 +59,7 @@ body {
   font-family: 'Inter', 'Poppins', sans-serif;
   background-color: var(--bg-base);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overscroll-behavior: none;
 }
 
 ::selection {
@@ -93,4 +96,146 @@ body {
 
 body.scroll-locked {
   overflow: hidden;
+}
+
+/* ─── Icy particle-universe palette (constellation + particle headings) ──── */
+:root {
+  --ice:        #dcecff;
+  --ice-blue:   #aac8ff;
+  --ice-deep:   #7199e7;
+  --ice-violet: #8d7bdc;
+  --line-soft:  rgba(155, 176, 225, 0.32);
+  --hairline:   rgba(255, 255, 255, 0.14);
+  --glow-blue:  rgba(104, 150, 236, 0.5);
+}
+
+/* ─── Liquid glass ────────────────────────────────────────────────────────
+   Layered translucency: a tinted fill, a diagonal specular sweep across the top
+   edge, an inner rim highlight, and a soft outer shadow. The sweep is what makes
+   it read as a curved glass slab rather than a flat frosted rectangle.
+
+   `backdrop-filter` is only ever applied to elements that stay still. Blurring
+   something that moves while scrolling forces a full re-sample of everything
+   behind it on every frame, which is what made this site janky before. */
+.liquid-glass {
+  position: relative;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.10) 0%,
+      rgba(255, 255, 255, 0.04) 28%,
+      rgba(255, 255, 255, 0.015) 55%,
+      rgba(150, 180, 255, 0.05) 100%
+    ),
+    rgba(10, 13, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 46px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Specular highlight: a bright, soft band sweeping the upper-left corner. */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      120% 80% at 12% -10%,
+      rgba(255, 255, 255, 0.20) 0%,
+      rgba(255, 255, 255, 0.06) 34%,
+      transparent 62%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Faint chromatic bloom at the lower edge, like light refracting through glass. */
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -55%;
+  height: 90%;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(138, 174, 245, 0.14) 0%,
+    rgba(141, 123, 220, 0.07) 42%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 2;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (hover: hover) and (pointer: fine) {
+    .liquid-glass {
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.10) 0%,
+          rgba(255, 255, 255, 0.03) 30%,
+          rgba(150, 180, 255, 0.05) 100%
+        ),
+        rgba(10, 13, 22, 0.34);
+    }
+  }
+}
+
+/* ─── Performance: blur costs the most on the weakest devices ─────────────
+   Phones keep the layered-gradient glass look but drop the live blur, which is
+   the expensive half. Visually very close, and free. */
+@media (pointer: coarse) and (max-width: 767px) {
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .liquid-glass {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.03) 30%,
+        rgba(150, 180, 255, 0.05) 100%
+      ),
+      rgba(9, 11, 19, 0.88);
+  }
+
+  .glass-card,
+  .glass {
+    background: rgba(10, 10, 16, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Screen-reader-only headings keep the particle sections semantic + indexable. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

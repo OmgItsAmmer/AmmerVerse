@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --navy: #0B1E33; --maroon: #9B2335; --cream: #F4E9D3; --gold: #E2B048; }
+body { background: var(--navy); color: var(--cream); }
+.bg { position: absolute; inset: 0; background: radial-gradient(520px 380px at 74% 40%, rgba(155,35,53,.32), transparent 70%); }
+.topline { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--maroon); }
+.eyebrow { color: var(--gold); } .eyebrow i { background: var(--gold); }
+.title { font-size: 66px; } .title span { color: var(--gold); }
+
+.frame { position: absolute; left: 372px; top: 52px; width: 400px; height: 212px; border-radius: 12px; overflow: hidden; z-index: 3;
+  background: radial-gradient(260px 180px at 50% 110%, #1E3550, #050D17 80%); box-shadow: 0 34px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(244,233,211,.12); }
+/* chamber: concentric seat rows */
+.chamber { position: absolute; left: 50%; bottom: -170px; width: 560px; height: 560px; transform: translateX(-50%); border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 18px, rgba(244,233,211,.10) 18px 20px); mask-image: linear-gradient(transparent 30%, #000 70%); }
+.podium { position: absolute; left: 50%; bottom: 0; width: 70px; height: 36px; transform: translateX(-50%); background: #1B2C42; border-radius: 6px 6px 0 0; }
+.rec { position: absolute; left: 12px; top: 10px; font: 700 8.5px 'JetBrains Mono'; letter-spacing: .1em; display: flex; gap: 6px; align-items: center; }
+.rec::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #E5484D; }
+.third { position: absolute; left: 14px; bottom: 58px; display: flex; align-items: stretch; }
+.third .n { background: var(--maroon); padding: 6px 10px; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.third .c { background: var(--cream); color: var(--navy); padding: 6px 9px; font: 700 9px 'JetBrains Mono'; display: flex; align-items: center; }
+.cap { position: absolute; left: 14px; bottom: 12px; background: #000; padding: 5px 8px; font: 600 11.5px 'JetBrains Mono'; line-height: 1.35; }
+
+.tl { position: absolute; left: 372px; top: 278px; width: 400px; z-index: 3; background: #0F2740; border: 1px solid rgba(244,233,211,.12); border-radius: 12px; padding: 12px 14px; }
+.tl .k { display: flex; justify-content: space-between; font: 600 8.5px 'JetBrains Mono'; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.wave { display: flex; align-items: center; gap: 2px; height: 34px; margin-top: 8px; }
+.wave b { flex: 1; border-radius: 2px; }
+.lanes { display: flex; gap: 3px; margin-top: 6px; }
+.lanes span { height: 16px; border-radius: 4px; font: 700 8px 'JetBrains Mono'; display: flex; align-items: center; padding-left: 5px; color: var(--navy); overflow: hidden; white-space: nowrap; }
+.legend { display: flex; gap: 12px; margin-top: 9px; font: 500 9px 'JetBrains Mono'; opacity: .75; }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+.stats { position: absolute; left: 372px; bottom: 34px; display: flex; gap: 26px; z-index: 3; }
+.stats .v { font-size: 26px; font-weight: 900; letter-spacing: -.03em; } .stats .v span { color: var(--gold); }
+.stats .l { font: 600 8.5px 'JetBrains Mono'; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+</style></head>
+<body>
+<div class="bg"></div><div class="topline"></div>
+<div class="eyebrow"><i></i>05 &nbsp;/&nbsp; AI · Real-time audio</div>
+
+<div class="frame">
+  <div class="chamber"></div><div class="podium"></div>
+  <div class="rec">LIVE · ROUNDTABLE</div>
+  <div class="third"><div class="n">SPEAKER B</div><div class="c">voice match · 0.6 s</div></div>
+  <div class="cap">&gt;&gt; SPEAKER B: Thanks. Quick update<br>before we move on.</div>
+</div>
+
+<div class="tl">
+  <div class="k"><span>Who spoke when</span><span>00:07 / 02:02</span></div>
+  <div class="wave" id="wave"></div>
+  <div class="lanes">
+    <span style="flex:3;background:#E2B048">HOST</span><span style="flex:5;background:#C9505F">SPEAKER A</span><span style="flex:1.2;background:#5D6F86"></span><span style="flex:6;background:#7FB3D5">SPEAKER B</span><span style="flex:2;background:#E2B048">GUEST</span>
+  </div>
+  <div class="legend"><span><i style="background:#5D6F86"></i>unknown, never guessed</span><span><i style="background:#7FB3D5"></i>enrolled voiceprint</span></div>
+</div>
+
+<div class="stats">
+  <div><div class="v">96.5<span>%</span></div><div class="l">right speaker</div></div>
+  <div><div class="v">~1<span>s</span></div><div class="l">to name speaker</div></div>
+  <div><div class="v">0</div><div class="l">cloud calls</div></div>
+</div>
+
+<div class="copy">
+  <div class="title">Live<br><span>Speaker ID</span></div>
+  <div class="tag">Names who is speaking, live, and never touches the cloud.</div>
+  <div class="stack">WeSpeaker · Kyutai STT · Silero VAD</div>
+</div>
+<div class="grain"></div>
+<script>
+  // deterministic waveform coloured by speaker lane
+  const w = document.getElementById('wave'); const cols = [['#E2B048',3],['#C9505F',5],['#5D6F86',1.2],['#7FB3D5',6],['#E2B048',2]];
+  const total = cols.reduce((s,c)=>s+c[1],0); const N = 96; let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < N; i++) { let acc = 0, col = cols[0][0]; for (const [c,f] of cols) { acc += f; if (i / N < acc / total) { col = c; break; } }
+    const h = col === '#5D6F86' ? 12 + rnd()*20 : 20 + rnd()*80; const b = document.createElement('b'); b.style.height = h + '%'; b.style.background = col; w.appendChild(b); }
+</script>
+</body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --ink: #1B1340; --v: #6B47F5; --v2: #A58FFF; --soft: #EFEAFF; }
+body { background: #F6F3FF; color: var(--ink); }
+.bg { position: absolute; inset: 0;
+  background: radial-gradient(500px 420px at 80% 30%, #DCD2FF, transparent 70%), radial-gradient(420px 360px at 0% 100%, #E9E2FF, transparent 70%); }
+.grain { opacity: .14; mix-blend-mode: multiply; }
+.heart { position: absolute; left: 30px; top: 70px; width: 150px; filter: drop-shadow(0 20px 30px rgba(107,71,245,.35)); }
+.eyebrow { color: var(--v); } .eyebrow i { background: var(--v); }
+.title { font-size: 72px; } .title span { color: var(--v); }
+
+.win { position: absolute; left: 380px; top: 46px; width: 380px; height: 420px; background: rgba(255,255,255,.92); border-radius: 22px; z-index: 3;
+  box-shadow: 0 40px 80px -30px rgba(60,30,160,.45), 0 0 0 1px rgba(107,71,245,.12); padding: 18px 18px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #EEE9FB; }
+.who { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 13px; }
+.who img { width: 26px; } .who small { display: block; font: 500 9px 'JetBrains Mono'; color: #8A82A8; }
+.mode { font: 600 9px 'JetBrains Mono'; background: var(--soft); color: var(--v); padding: 4px 9px; border-radius: 999px; }
+.msg { font-size: 13.5px; line-height: 1.38; padding: 10px 13px; border-radius: 16px; max-width: 86%; margin-top: 12px; }
+.me { margin-left: auto; background: var(--v); color: #fff; border-bottom-right-radius: 4px; }
+.ai { background: #F2EFFA; border-bottom-left-radius: 4px; }
+.status { margin-top: 12px; font: 500 9.5px 'JetBrains Mono'; color: #8A82A8; display: flex; gap: 8px; align-items: center; }
+.status b { width: 6px; height: 6px; border-radius: 50%; background: var(--v2); }
+.recall { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.recall span { font: 600 9.5px 'JetBrains Mono'; color: var(--v); background: #fff; border: 1px solid #DCD2FF; padding: 4px 8px; border-radius: 7px; }
+.input { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 38px; border-radius: 12px; background: #F6F3FF; display: flex; align-items: center; padding: 0 6px 0 14px; justify-content: space-between; color: #A49DBE; font-size: 12px; }
+.input b { width: 28px; height: 28px; border-radius: 9px; background: var(--v); }
+
+.mem { position: absolute; left: 214px; top: 150px; z-index: 4; width: 170px; background: var(--ink); color: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 30px 50px -16px rgba(27,19,64,.6); }
+.mem .k { font: 700 8.5px 'JetBrains Mono'; letter-spacing: .14em; color: var(--v2); text-transform: uppercase; }
+.node { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; font-weight: 600; }
+.node i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--v2); }
+.node.f i { background: var(--v2); }
+.node small { margin-left: auto; font: 500 9px 'JetBrains Mono'; opacity: .55; }
+.edge { margin: 2px 0 0 4px; height: 10px; border-left: 2px dotted rgba(165,143,255,.6); }
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="eyebrow"><i></i>03 &nbsp;/&nbsp; AI · Long-term memory</div>
+<img class="heart" src="assets/heart.webp">
+
+<div class="win">
+  <div class="top"><div class="who"><img src="assets/heart.webp"><div>CARE<small>companion persona</small></div></div><div class="mode">VOICE · TEXT</div></div>
+  <div class="msg me">Ali has his anatomy exam tomorrow.</div>
+  <div class="status"><b></b>searching memory · found 3</div>
+  <div class="recall"><span>Ali · brother</span><span>studying medicine</span><span>2nd year</span></div>
+  <div class="msg ai">Tell him good luck! Second-year anatomy is a big one. Want me to remind you to call him after?</div>
+  <div class="msg me">Yes, around 6.</div>
+  <div class="input">Message CARE…<b></b></div>
+</div>
+
+<div class="mem">
+  <div class="k">Memory</div>
+  <div class="node f"><i></i>You</div><div class="edge"></div>
+  <div class="node"><i></i>Ali<small>brother</small></div><div class="edge"></div>
+  <div class="node"><i></i>Medicine<small>studies</small></div>
+</div>
+
+<div class="copy">
+  <div class="title">CARE<span>.</span>AI</div>
+  <div class="tag">A personal AI that remembers people, dates and what matters to you.</div>
+  <div class="stack">LangGraph · Agents SDK · Qdrant · Redis</div>
+</div>
+<div class="grain"></div>
+</body></html>

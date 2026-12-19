@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --b: #3B82F6; --b2: #60A5FA; --v: #7C3AED; }
+body { background: #06080D; color: #EAF0FA; }
+.bg { position: absolute; inset: 0;
+  background: radial-gradient(560px 400px at 75% 45%, rgba(59,130,246,.28), transparent 70%), radial-gradient(380px 300px at 40% 110%, rgba(124,58,237,.28), transparent 70%); }
+.lines { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(#9CC2FF 1px, transparent 1px), linear-gradient(90deg, #9CC2FF 1px, transparent 1px); background-size: 32px 32px;
+  mask-image: radial-gradient(500px 400px at 70% 50%, #000, transparent 75%); }
+.eyebrow { color: var(--b2); } .eyebrow i { background: var(--b); }
+.title { font-size: 70px; } .title span { color: var(--b); }
+
+.ch { position: absolute; left: 360px; top: 112px; z-index: 3; display: flex; flex-direction: column; gap: 12px; }
+.ch div { width: 108px; padding: 8px 10px; border-radius: 10px; background: #0E131D; border: 1px solid #1E2A3E; font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.ch div::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--b2); }
+.ch div:nth-child(2)::before { background: #34D399; } .ch div:nth-child(3)::before { background: #F59E0B; } .ch div:nth-child(4)::before { background: #A78BFA; }
+svg.wires { position: absolute; left: 468px; top: 110px; z-index: 2; }
+
+.phone { position: absolute; left: 520px; top: 50px; width: 262px; z-index: 4; background: #0C1119; border: 1px solid #22304A; border-radius: 22px; padding: 16px 14px;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), 0 0 0 6px rgba(59,130,246,.06); }
+.hd { display: flex; align-items: center; gap: 9px; padding-bottom: 12px; border-bottom: 1px solid #1A2436; }
+.av { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #334155, #1E293B); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.hd .n { font-size: 12.5px; font-weight: 700; } .hd .s { font: 500 9px 'JetBrains Mono'; color: #7C8BA5; }
+.live { margin-left: auto; font: 700 8.5px 'JetBrains Mono'; color: #34D399; display: flex; align-items: center; gap: 5px; }
+.live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,.2); }
+.m { font-size: 12.5px; line-height: 1.38; padding: 9px 12px; border-radius: 14px; margin-top: 11px; max-width: 88%; }
+.c { background: #1A2232; border-bottom-left-radius: 4px; }
+.a { margin-left: auto; background: var(--b); color: #fff; border-bottom-right-radius: 4px; }
+.meta { text-align: right; font: 500 8.5px 'JetBrains Mono'; color: #6F86AE; margin-top: 5px; }
+.booked { margin-top: 12px; border-radius: 11px; padding: 10px 12px; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.35); display: flex; align-items: center; gap: 9px; }
+.booked b { width: 20px; height: 20px; border-radius: 50%; background: #34D399; display: grid; place-items: center; color: #06261A; font-size: 12px; }
+.booked .t { font-size: 12px; font-weight: 700; } .booked .s { font: 500 9px 'JetBrains Mono'; color: #8FD9B9; }
+
+.stat { position: absolute; left: 372px; bottom: 40px; z-index: 5; background: #0E131D; border: 1px solid #22304A; border-radius: 14px; padding: 12px 14px; }
+.stat .v { font-size: 26px; font-weight: 900; letter-spacing: -.03em; } .stat .v span { color: var(--b2); }
+.stat .l { font: 600 8.5px 'JetBrains Mono'; letter-spacing: .12em; color: #7C8BA5; text-transform: uppercase; margin-top: 2px; }
+</style></head>
+<body>
+<div class="bg"></div><div class="lines"></div>
+<div class="eyebrow"><i></i>04 &nbsp;/&nbsp; AI · Automotive CRM</div>
+
+<div class="ch"><div>ADF email</div><div>SMS</div><div>Web chat</div><div>Messenger</div></div>
+<svg class="wires" width="60" height="180" viewBox="0 0 60 180" fill="none" stroke="#3B82F6" stroke-width="1.4" stroke-opacity=".7">
+  <path d="M0 16 C 30 16, 30 90, 60 90"/><path d="M0 60 C 30 60, 30 90, 60 90"/><path d="M0 104 C 30 104, 30 90, 60 90"/><path d="M0 148 C 30 148, 30 90, 60 90"/>
+</svg>
+
+<div class="phone">
+  <div class="hd"><div class="av">JM</div><div><div class="n">Jordan M.</div><div class="s">new lead · via SMS</div></div><div class="live">AI LIVE</div></div>
+  <div class="m c">Is the 2022 Tacoma still available?</div>
+  <div class="m a">It is: TRD Off-Road, 31k miles. Want a test drive Saturday at 10 or 2?</div>
+  <div class="meta">replied in 2.1 s · price from inventory</div>
+  <div class="m c">10 works, see you then</div>
+  <div class="booked"><b>✓</b><div><div class="t">Appointment booked</div><div class="s">Sat 10:00 · assigned to sales</div></div></div>
+</div>
+
+<div class="stat"><div class="v">2.5<span>s</span></div><div class="l">p95 reply · 300/300</div></div>
+
+<div class="copy">
+  <div class="title">Auto<span>Pulse</span></div>
+  <div class="tag">AI CRM that answers every dealership lead in seconds.</div>
+  <div class="stack">LangGraph · Pydantic AI · Next.js · n8n</div>
+</div>
+<div class="grain"></div>
+</body></html>

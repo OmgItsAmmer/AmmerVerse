@@ -1,41 +1,28 @@
 .landing-page {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100%;
-  min-height: 100vh;
-  background: var(--bg-base, #050508);
-  overflow-x: hidden;
-}
-
-.landing-container {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-}
-
-.space-travel-root {
-  perspective: 1800px;
-  perspective-origin: 50% 42%;
-}
-
-/* ─── My Projects section wrapper ────────────────────────────────────── */
-.section-my-projects {
   height: 100vh;
-  min-height: 100vh;
-  padding: 0;
+  height: 100dvh;
+  background: var(--bg-base, #050508);
   overflow: hidden;
 }
 
-.section-my-projects .space-travel-section__inner {
-  height: 100%;
+/* Horizontal deck: a viewport-sized window onto a row of full-screen panels.
+   There is no document scroll; the dock buttons slide the track. */
+.deck {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
 }
 
-/* Ensure all sections render above fixed ambient layers */
-.space-travel-section#hero .hero-section,
-.space-travel-section#stackurn .stackurn-section,
-.space-travel-section#achievements .achievements-section,
-.space-travel-section#contact .contact-section {
-  position: relative;
+.deck-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
 }
+
 
 /* Navbar Styles */
 .navbar {

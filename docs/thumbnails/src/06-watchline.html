@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --g: #2BD46B; --r: #EF4444; }
+body { background: #080A09; color: #ECF3EE; }
+.bg { position: absolute; inset: 0; background: radial-gradient(520px 400px at 76% 46%, rgba(43,212,107,.18), transparent 70%); }
+.scan { position: absolute; inset: 0; opacity: .06; background: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 4px); }
+.eyebrow { color: var(--g); } .eyebrow i { background: var(--g); }
+.title { font-size: 70px; } .title span { color: var(--g); }
+
+.stage { position: absolute; left: 340px; top: 58px; width: 560px; perspective: 1600px; }
+.win { transform: rotateY(-15deg) rotateX(4deg); transform-origin: left center; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 40px 90px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(43,212,107,.35); background: #111; }
+.win img { display: block; width: 100%; }
+
+.alert { position: absolute; left: 468px; top: 292px; z-index: 5; width: 238px; background: #120B0B; border: 1px solid rgba(239,68,68,.5); border-radius: 14px; padding: 12px 14px;
+  box-shadow: 0 26px 50px -14px rgba(0,0,0,.9), 0 0 0 4px rgba(239,68,68,.08); }
+.alert .k { display: flex; align-items: center; gap: 7px; font: 700 9px 'JetBrains Mono'; letter-spacing: .12em; color: #FF8A8A; }
+.alert .k::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--r); box-shadow: 0 0 0 4px rgba(239,68,68,.2); }
+.alert .t { font-size: 15px; font-weight: 800; margin-top: 7px; letter-spacing: -.01em; }
+.alert .s { font: 500 9.5px 'JetBrains Mono'; opacity: .6; margin-top: 3px; }
+.alert .row { display: flex; gap: 6px; margin-top: 10px; }
+.alert .row span { font: 600 9px 'JetBrains Mono'; padding: 4px 7px; border-radius: 6px; background: #1E1414; border: 1px solid #3A2222; }
+
+.chips { position: absolute; right: 30px; bottom: 36px; z-index: 5; display: flex; gap: 8px; }
+.chips span { font: 700 9.5px 'JetBrains Mono'; letter-spacing: .06em; padding: 7px 10px; border-radius: 8px; background: rgba(8,10,9,.88); border: 1px solid rgba(43,212,107,.4); color: var(--g); }
+</style></head>
+<body>
+<div class="bg"></div><div class="scan"></div>
+<div class="eyebrow"><i></i>06 &nbsp;/&nbsp; AI · Computer vision</div>
+
+<div class="stage"><div class="win"><img src="assets/watchline.png"></div></div>
+
+<div class="alert">
+  <div class="k">ZONE INTRUSION</div>
+  <div class="t">2 people entered Zone A</div>
+  <div class="s">cam 4 · tracked · 14:32:08</div>
+  <div class="row"><span>person 0.94</span><span>person 0.91</span></div>
+</div>
+
+<div class="chips"><span>4 CAMS LIVE</span><span>0 RE-ENCODES</span></div>
+
+<div class="copy">
+  <div class="title">Watch<span>line</span></div>
+  <div class="tag">GPU video analytics for CCTV: detect, track and alert in real time.</div>
+  <div class="stack">YOLO26 · TensorRT · Tauri · FastAPI</div>
+</div>
+<div class="grain"></div>
+</body></html>
