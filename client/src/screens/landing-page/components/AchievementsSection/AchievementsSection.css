@@ -102,51 +102,66 @@
 }
 
 /* ─── Deployment rows ────────────────────────────────────────────────── */
+/* Numerals carry this block. No card chrome: a hairline rule per row keeps the
+   eye on the figures instead of on three stacked boxes. */
 .deploy-rows {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.14));
 }
 
 .deploy-row {
     display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.75rem 1rem;
-    border-color: color-mix(in srgb, var(--accent-secondary) 25%, var(--border-mid));
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.7rem 0.2rem;
+    border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.14));
+    transition: padding-inline 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        background 220ms ease;
 }
 
 .deploy-row:hover {
-    border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
-    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-primary) 12%, transparent);
-}
-
-.deploy-row-name {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: -0.01em;
-}
-
-.deploy-row-arrow {
-    color: var(--accent-secondary);
-    font-size: 0.85rem;
-    opacity: 0.85;
+    background: rgba(255, 255, 255, 0.03);
+    padding-inline: 0.6rem 0.2rem;
 }
 
 .deploy-row-count {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--accent-glow);
-    letter-spacing: -0.02em;
+    flex: 0 0 auto;
+    min-width: 3.2rem;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ice, #dcecff);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 22px rgba(104, 150, 236, 0.28);
+}
+
+.deploy-row-suffix {
+    font-size: 0.45em;
+    font-weight: 400;
+    margin-left: 0.1em;
+    opacity: 0.6;
+}
+
+.deploy-row-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.deploy-row-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(243, 245, 247, 0.9);
+    letter-spacing: 0.01em;
 }
 
 .deploy-row-label {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-left: auto;
-    text-transform: lowercase;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(243, 245, 247, 0.38);
 }
 
 /* ─── ECAs ───────────────────────────────────────────────────────────── */
@@ -307,5 +322,45 @@
 @media (max-width: 480px) {
     .deploy-row-label {
         display: none;
+    }
+}
+
+/* ─── Icy retheme ────────────────────────────────────────────────────── */
+/* The generic translucent-card treatment read as flat. These blocks keep the
+   same layout but swap card fills for hairlines and icy accents, matching the
+   particle sections. */
+
+.achievements-particle-title {
+    justify-content: flex-start;
+    margin-bottom: 0.25rem;
+}
+
+.founder-badge.glass-card,
+.eca-leadership.glass-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--hairline, rgba(255, 255, 255, 0.14));
+    border-radius: 3px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.founder-badge-icon {
+    color: var(--ice, #dcecff);
+}
+
+.venture-chip,
+.sponsor-chip {
+    border-radius: 999px;
+}
+
+.clients-heading,
+.eca-block-label {
+    color: rgba(170, 200, 255, 0.5);
+    letter-spacing: 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deploy-row {
+        transition: none;
     }
 }

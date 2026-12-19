@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getOutwardDrive, useScrollOutward } from '../../../../hooks/useScrollOutward.js';
+import { getOutwardDrive, useScrollOutwardRef } from '../../../../hooks/useScrollOutward.js';
+import { subscribeTick } from '../../../../utils/ticker.js';
 import './SpaceMaterialsOrbit.css';
 
 import asteroidSrc from '../../../../assets/images/icons/space_material/asteroid.png';
@@ -241,16 +242,22 @@ export default function SpaceMaterialsOrbit() {
   const lastTsRef = useRef(null);
   const nextSpawnRef = useRef(null);
 
-  const { push, velocity, prismPush, prism } = useScrollOutward();
+  // Ref-based: these values only feed the rAF loop below, so reading them
+  // through state would re-render this whole subtree once per scroll frame.
+  const scrollRef = useScrollOutwardRef();
 
   useEffect(() => {
-    outwardRef.current = {
-      drive: getOutwardDrive(push, velocity, prismPush),
-      slideProgress: prism.slideProgress,
-      direction: prism.direction,
-      inProjects: prism.inProjectsSection,
-    };
-  }, [push, velocity, prismPush, prism.slideProgress, prism.direction, prism.inProjectsSection]);
+    const unsubscribe = subscribeTick(() => {
+      const { push, velocity, prismPush, prism } = scrollRef.current;
+      outwardRef.current = {
+        drive: getOutwardDrive(push, velocity, prismPush),
+        slideProgress: prism.slideProgress,
+        direction: prism.direction,
+        inProjects: prism.inProjectsSection,
+      };
+    });
+    return unsubscribe;
+  }, [scrollRef]);
 
   const syncRenderFromRef = useCallback(() => {
     setRenderItems([...itemsRef.current]);

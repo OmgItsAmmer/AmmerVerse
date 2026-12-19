@@ -6,6 +6,7 @@ export function smoothstep(t) {
 
 /**
  * Focus factor for a section (1 = centered in viewport, 0 = far away).
+ * `rect` may be a cached {top, height} snapshot rather than a live DOMRect.
  */
 export function computeSectionFocus(rect, viewportHeight) {
     const viewCenter = viewportHeight * 0.5;
@@ -21,52 +22,33 @@ export function computeSectionFocus(rect, viewportHeight) {
 
 /**
  * Scroll-linked depth transforms for a section panel.
+ *
+ * Compositor-only: scale / translateZ / translateY / opacity. No `filter: blur()`,
+ * because blurring a full-viewport wrapper forces the whole subtree (including any
+ * `backdrop-filter` descendants) to re-rasterize on every scroll frame.
+ *
+ * `intensity` scales the whole effect down on small or low-power devices.
  */
-export function computeSectionTransform({ focus, dist, absDist }, viewportHeight, { blur = true } = {}) {
+export function computeSectionTransform(
+    { focus, dist },
+    viewportHeight,
+    { intensity = 1 } = {},
+) {
     const eased = smoothstep(focus);
+    const k = Math.max(0, Math.min(1, intensity));
 
-    const scale = 0.7 + eased * 0.3;
-    const opacity = 0.38 + eased * 0.62;
-    const translateZ = (1 - eased) * -280;
-    const parallaxY = dist * viewportHeight * 0.16;
-    const depthLag = dist * viewportHeight * 0.1 * (1 - eased);
-    const blurPx = blur ? Math.pow(1 - eased, 1.45) * 12 : 0;
+    const scale = 1 - (1 - (0.82 + eased * 0.18)) * k;
+    const opacity = 1 - (1 - (0.55 + eased * 0.45)) * k;
+    const translateZ = (1 - eased) * -160 * k;
+    const parallaxY = dist * viewportHeight * 0.08 * k;
 
-    return {
-        scale,
-        opacity,
-        translateZ,
-        parallaxY: parallaxY + depthLag,
-        blurPx,
-    };
+    return { scale, opacity, translateZ, parallaxY };
 }
 
 /**
- * Slow wheel input when no section is in the focal zone (traveling through void).
- */
-export function computeWheelMultiplier(sectionElements, viewportHeight) {
-    if (!sectionElements.length) return 0.48;
-
-    let bestFocus = 0;
-    let minAbsDist = Infinity;
-
-    sectionElements.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const { focus, absDist } = computeSectionFocus(rect, viewportHeight);
-        bestFocus = Math.max(bestFocus, focus);
-        minAbsDist = Math.min(minAbsDist, absDist);
-    });
-
-    if (bestFocus > 0.72) return 0.62 + bestFocus * 0.22;
-    if (minAbsDist > 1.05) return 0.28 + (1.45 - minAbsDist) * 0.12;
-    if (minAbsDist > 0.55) return 0.38 + (1.05 - minAbsDist) * 0.35;
-    return 0.52 + bestFocus * 0.28;
-}
-
-/**
- * Navbar scroll duration — longer jumps feel like crossing space.
+ * Navbar scroll duration — longer jumps take a little longer, but never crawl.
  */
 export function computeScrollDuration(currentScroll, targetScroll, viewportHeight) {
     const sectionsAway = Math.abs(targetScroll - currentScroll) / Math.max(viewportHeight, 1);
-    return Math.min(4.8, 1.35 + sectionsAway * 1.05);
+    return Math.min(1.6, 0.75 + sectionsAway * 0.18);
 }

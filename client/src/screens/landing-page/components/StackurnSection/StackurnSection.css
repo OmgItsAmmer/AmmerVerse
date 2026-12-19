@@ -884,3 +884,133 @@
         animation: none !important;
     }
 }
+
+/* ─── Discoverability + selection legibility ─────────────────────────── */
+
+.stackurn-blurb {
+    margin: 0.5rem 0 0;
+    max-width: 30ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(243, 245, 247, 0.62);
+}
+
+/* Tells first-time visitors the rings are draggable. This was previously only
+   mentioned inside the play-mode results panel. */
+.stackurn-drag-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.85rem 0 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(170, 200, 255, 0.5);
+}
+
+.stackurn-drag-hint-icon {
+    display: inline-block;
+    font-size: 0.95rem;
+    line-height: 1;
+    animation: stackurn-hint-spin 3.4s ease-in-out infinite;
+}
+
+@keyframes stackurn-hint-spin {
+    0%, 65%, 100% { transform: rotate(0deg); }
+    82%           { transform: rotate(150deg); }
+}
+
+/* Ring track: make the drag affordance explicit on hover and focus. */
+.stackurn-ring-track {
+    cursor: grab;
+    transition: box-shadow 200ms ease;
+}
+
+.stackurn-ring-track:hover {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ring-color) 34%, transparent);
+}
+
+.stackurn-ring-track:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ring-color) 75%, transparent);
+}
+
+/* ─── Selected stack chips ───────────────────────────────────────────── */
+.stackurn-selected-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0 0 0.6rem;
+    padding: 0;
+    list-style: none;
+}
+
+.stackurn-selected-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(243, 245, 247, 0.82);
+    font-family: inherit;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.stackurn-selected-chip:hover,
+.stackurn-selected-chip:focus-visible {
+    border-color: rgba(255, 140, 140, 0.5);
+    background: rgba(255, 120, 120, 0.1);
+    color: #fff;
+    outline: none;
+}
+
+.stackurn-selected-chip span {
+    opacity: 0.55;
+    font-size: 0.85em;
+}
+
+.stackurn-play-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* ─── Legend caption ─────────────────────────────────────────────────── */
+.stackurn-legend-caption {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(170, 200, 255, 0.42);
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    .stackurn-blurb {
+        font-size: 0.84rem;
+        max-width: none;
+    }
+
+    .stackurn-drag-hint {
+        font-size: 0.64rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stackurn-drag-hint-icon {
+        animation: none;
+    }
+
+    .stackurn-ring-track,
+    .stackurn-selected-chip {
+        transition: none;
+    }
+}

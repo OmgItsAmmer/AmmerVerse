@@ -8,6 +8,15 @@ import { matchProjectsByStacks } from '../../data/stackurnQuery.js';
 import { useIsMobile } from '../../../../hooks/useMediaQuery';
 import './StackurnSection.css';
 
+/** slug -> display name, for the selected-stack chips. */
+const LOGO_NAME_BY_SLUG = new Map(
+    STACKURN_LAYERS.flatMap((layer) => layer.logos.map((logo) => [logo.slug, logo.name])),
+);
+
+function logoNameOf(slug) {
+    return LOGO_NAME_BY_SLUG.get(slug) ?? slug;
+}
+
 function getPointerAngleDeg(clientX, clientY, centerX, centerY) {
     return (Math.atan2(clientY - centerY, clientX - centerX) * 180) / Math.PI;
 }
@@ -86,25 +95,49 @@ function OrbitRing({
     const ringVisualRef = useRef(null);
     const trackRef = useRef(null);
     const dragRef = useRef(null);
+    const countersRef = useRef([]);
     const [isDragging, setIsDragging] = useState(false);
 
     const logos = layout?.logos ?? layer.logos;
 
+    /**
+     * Counter-rotate each logo so it stays upright as the ring spins.
+     *
+     * The counter elements are cached rather than re-queried, because this runs on
+     * every pointermove and querySelectorAll on each frame is wasted layout work.
+     */
     const applyRotation = (deg) => {
         if (ringVisualRef.current) {
             ringVisualRef.current.style.transform = `translate(-50%, -50%) rotate(${deg}deg)`;
         }
-        ringVisualRef.current?.querySelectorAll('.stackurn-logo-counter').forEach((el) => {
+        if (!countersRef.current.length && ringVisualRef.current) {
+            countersRef.current = Array.from(
+                ringVisualRef.current.querySelectorAll('.stackurn-logo-counter'),
+            );
+        }
+        for (const el of countersRef.current) {
             const slotAngle = Number(el.dataset.slotAngle ?? 0);
             el.style.transform = `translate(-50%, -50%) rotate(${-deg - slotAngle}deg)`;
-        });
+        }
     };
+
+    // Logo set can change, so drop the cache when it does.
+    useEffect(() => {
+        countersRef.current = [];
+    }, [logos]);
 
     useEffect(() => {
         if (!isDragging) {
             applyRotation(rotation);
         }
     }, [rotation, isDragging]);
+
+    /**
+     * Failsafe: dragging stops Lenis, and if this ring unmounts mid-drag (resize
+     * into the mobile layout, navigation, hot reload) nothing would ever restart
+     * it and page scrolling would stay frozen for good.
+     */
+    useEffect(() => () => window.__lenis?.start(), []);
 
     const finishDrag = (event) => {
         const drag = dragRef.current;
@@ -161,12 +194,34 @@ function OrbitRing({
         applyRotation(drag.liveRotation);
     };
 
+    const handleKeyDown = (event) => {
+        // One logo slot per press with arrows, a larger jump with PageUp/PageDown.
+        const slotStep = logos.length ? 360 / logos.length : 15;
+        let delta = 0;
+
+        if (event.key === 'ArrowRight' || event.key === 'ArrowUp') delta = slotStep;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') delta = -slotStep;
+        else if (event.key === 'PageUp') delta = slotStep * 3;
+        else if (event.key === 'PageDown') delta = -slotStep * 3;
+        else if (event.key === 'Home') {
+            event.preventDefault();
+            onRotationChange(0);
+            return;
+        } else return;
+
+        event.preventDefault();
+        onRotationChange(rotation + delta);
+    };
+
     return (
         <div
             className="stackurn-orbit-ring"
             style={{ '--ring-color': color, zIndex: layerIndex + 1 }}
             data-layer={layer.id}
         >
+            {/* Exposed as a slider so the ring is operable without a pointer.
+                Previously rotation was drag-only, which left keyboard users with
+                no way to reach logos on the far side of a ring. */}
             <div
                 ref={trackRef}
                 className={`stackurn-ring-track${isDragging ? ' stackurn-ring-track--dragging' : ''}`}
@@ -174,11 +229,18 @@ function OrbitRing({
                     '--outer-r': `${outerR}px`,
                     '--inner-r': `${innerR}px`,
                 }}
+                role="slider"
+                tabIndex={0}
                 aria-label={`Rotate ${label} layer`}
+                aria-valuenow={Math.round(((rotation % 360) + 360) % 360)}
+                aria-valuemin={0}
+                aria-valuemax={359}
+                aria-valuetext={`${label} layer rotated ${Math.round(((rotation % 360) + 360) % 360)} degrees`}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={finishDrag}
                 onPointerCancel={finishDrag}
+                onKeyDown={handleKeyDown}
             />
 
             <div
@@ -345,35 +407,77 @@ export default function StackurnSection({ onProjectClick }) {
                 <aside className="stackurn-sidebar">
                     <div className="stackurn-idle-heading">
                         <span className="section-eyebrow">Technology</span>
-                        <h2 className="stackurn-title">Stackturn</h2>
+                        {/* Was "Stackturn", which did not match the name used in the
+                            navigation or anywhere else. */}
+                        <h2 className="stackurn-title">Stackurn</h2>
+
+                        <p className="stackurn-blurb">
+                            My stack as an orbital system. Each ring is a layer, each moon
+                            a technology.
+                        </p>
+
                         <button
                             type="button"
                             className="stackurn-play-btn"
                             onClick={togglePlayMode}
                         >
                             <span className="stackurn-play-btn-glow" aria-hidden="true" />
-                            Let&apos;s Play
+                            {isPlayMode ? 'Exit play mode' : 'Find projects by stack'}
                         </button>
+
+                        {/* The drag affordance used to be described only inside the
+                            results panel, which is hidden until play mode starts, so
+                            nothing told a first-time visitor the rings move. */}
+                        <p className="stackurn-drag-hint">
+                            <span className="stackurn-drag-hint-icon" aria-hidden="true">
+                                &#8635;
+                            </span>
+                            Drag any ring to spin that layer
+                        </p>
                     </div>
                 </aside>
 
                 <div className="stackurn-main">
                     <div className={`stackurn-play-controls${isPlayMode ? ' stackurn-play-controls--visible' : ''}`}>
-                        <button
-                            type="button"
-                            className="stackurn-play-btn stackurn-play-btn--secondary"
-                            onClick={resetSelection}
-                            disabled={!isPlayMode || selectedSlugs.length === 0}
-                        >
-                            Reset
-                        </button>
-                        <button
-                            type="button"
-                            className="stackurn-play-btn stackurn-play-btn--active"
-                            onClick={togglePlayMode}
-                        >
-                            Exit
-                        </button>
+                        {/* Selected stacks were only visible as small check marks on
+                            the rings, so you had to spin every layer to recall what
+                            you had picked. These chips make the current filter
+                            legible and individually removable. */}
+                        {selectedSlugs.length > 0 && (
+                            <ul className="stackurn-selected-chips" aria-label="Selected stacks">
+                                {selectedSlugs.map((slug) => (
+                                    <li key={slug}>
+                                        <button
+                                            type="button"
+                                            className="stackurn-selected-chip"
+                                            onClick={() => toggleSlug(slug)}
+                                            aria-label={`Remove ${logoNameOf(slug)}`}
+                                        >
+                                            {logoNameOf(slug)}
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
+                        <div className="stackurn-play-actions">
+                            <button
+                                type="button"
+                                className="stackurn-play-btn stackurn-play-btn--secondary"
+                                onClick={resetSelection}
+                                disabled={!isPlayMode || selectedSlugs.length === 0}
+                            >
+                                Reset
+                            </button>
+                            <button
+                                type="button"
+                                className="stackurn-play-btn stackurn-play-btn--active"
+                                onClick={togglePlayMode}
+                            >
+                                Exit
+                            </button>
+                        </div>
                     </div>
 
                     <div className="stackurn-play-layout">
@@ -414,17 +518,17 @@ export default function StackurnSection({ onProjectClick }) {
                                 className={`stackurn-legend stackurn-legend--side${isPlayMode ? ' stackurn-legend--hidden' : ''}`}
                                 aria-label="Ring layers"
                             >
+                                {/* Layers are already ordered outermost to innermost, so
+                                    a single caption explains the ordering. The old
+                                    per-row prefixes rendered as a bare "·" for the
+                                    middle layers, which read as a glitch. */}
+                                <span className="stackurn-legend-caption">
+                                    Rings, outer to inner
+                                </span>
                                 {STACKURN_LAYERS.map((layer) => (
                                     <div key={layer.id} className="stackurn-legend-item">
                                         <span className="legend-dot" style={{ background: layer.color }} />
-                                        <span>
-                                            {layer.id === 'frontend'
-                                                ? 'Outer'
-                                                : layer.id === 'db'
-                                                  ? 'Inner'
-                                                  : '·'}{' '}
-                                            — {layer.label}
-                                        </span>
+                                        <span>{layer.label}</span>
                                     </div>
                                 ))}
                             </aside>

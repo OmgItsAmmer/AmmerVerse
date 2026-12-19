@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --v: #8B5CF6; --v2: #C4B5FD; }
+body { background: #120E1E; color: #EFEAFF; }
+.bg { position: absolute; inset: 0; background: radial-gradient(520px 420px at 72% 48%, rgba(139,92,246,.26), transparent 70%); }
+.eyebrow { color: var(--v2); } .eyebrow i { background: var(--v2); }
+.title { font-size: 64px; } .title span { color: var(--v2); }
+.player { position: absolute; left: 400px; top: 58px; width: 350px; height: 150px; z-index: 3; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(135deg, #2A1F4D, #1A1430); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(196,181,253,.25); }
+.player .play { position: absolute; left: 50%; top: 46%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: var(--v); display: grid; place-items: center; }
+.player .play::after { content: ''; margin-left: 4px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.player .bar { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.15); }
+.player .bar::after { content: ''; position: absolute; inset: 0 62% 0 0; border-radius: 2px; background: var(--v2); }
+.cluster { position: absolute; left: 400px; top: 226px; width: 350px; z-index: 3; border: 1px dashed rgba(196,181,253,.45); border-radius: 16px; padding: 26px 12px 12px; }
+.cluster::before { content: 'GKE CLUSTER'; position: absolute; top: 8px; left: 14px; font: 700 8.5px 'JetBrains Mono'; letter-spacing: .14em; color: var(--v2); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.svc { border-radius: 10px; padding: 9px 8px; background: #1F1838; border: 1px solid rgba(196,181,253,.2); font: 700 9px 'JetBrains Mono'; letter-spacing: .06em; text-align: center; }
+.svc i { display: block; width: 18px; height: 14px; margin: 0 auto 6px; border-radius: 3px; background: var(--v); box-shadow: 6px -4px 0 -1px rgba(139,92,246,.45); }
+.foot { display: flex; justify-content: space-between; margin-top: 10px; font: 600 9px 'JetBrains Mono'; letter-spacing: .1em; opacity: .75; }
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="eyebrow"><i></i>Cloud · Microservices</div>
+<div class="player"><div class="play"></div><div class="bar"></div></div>
+<div class="cluster">
+  <div class="grid">
+    <div class="svc"><i></i>AUTH</div><div class="svc"><i></i>UPLOAD</div><div class="svc"><i></i>STREAM</div>
+    <div class="svc"><i></i>STORAGE</div><div class="svc"><i></i>QUOTA</div><div class="svc"><i></i>MONITOR</div>
+  </div>
+  <div class="foot"><span>6 × DOCKER</span><span>JWT</span><span>PER-USER QUOTAS</span></div>
+</div>
+<div class="copy">
+  <div class="title">Video<br>streaming<span>.</span></div>
+  <div class="tag">Six microservices on Kubernetes, with quotas and bandwidth monitoring.</div>
+  <div class="stack">Flask · GKE · Docker · MongoDB</div>
+</div>
+<div class="grain"></div>
+</body></html>

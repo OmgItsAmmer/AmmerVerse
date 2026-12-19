@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+<g id="back" stroke="#040304" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="backmetal" x1="0%" y1="15%" x2="62%" y2="95%"><stop offset="0%" stop-color="#f7d4b3"/><stop offset="13%" stop-color="#dab497"/><stop offset="24%" stop-color="#976e62"/><stop offset="36%" stop-color="#654543"/><stop offset="72%" stop-color="#452e2f"/><stop offset="87%" stop-color="#956e5e"/><stop offset="100%" stop-color="#efcda9"/></linearGradient>
+<linearGradient id="backrim" x1="0%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#372427"/><stop offset="42%" stop-color="#77534f"/><stop offset="78%" stop-color="#9a7469"/><stop offset="100%" stop-color="#e6bfa4"/></linearGradient>
+<linearGradient id="backglint" x1="0%" y1="0%" x2="100%" y2="50%"><stop offset="0%" stop-color="#394951"/><stop offset="55%" stop-color="#192329"/><stop offset="100%" stop-color="#0b1013"/></linearGradient>
+</defs>
+<g transform="translate(178 164) rotate(44) scale(.407)">
+<path fill="#010204" stroke-width="5" d="M-15 0C-15 -26 17 -23 20 0Q25 86 14 174Q-2 197 -14 177Q-18 82 -15 0Z"/>
+<path fill="url(#backglint)" stroke-width="0" d="M-12 8Q-10 -16 2 -12Q-9 -4 -8 22L-10 135Q-15 65 -12 8M12 -4Q22 38 13 111Q16 28 8 -5Z"/>
+<g transform="translate(0 174) rotate(-18)">
+<path fill="#010204" stroke-width="5" d="M-13 -5Q0 -24 14 -4Q19 43 11 86H-18Z"/>
+<path fill="url(#backglint)" stroke-width="0" d="M-10 -4Q0 -14 6 -7Q-5 -6 -8 52Z"/>
+<g transform="translate(0 112) rotate(21)">
+<path fill="url(#backmetal)" stroke-width="5" d="M-87 6C-89 -24 -38 -49 15 -42C74 -36 109 4 78 31C51 57 -77 54 -87 6Z"/>
+<path fill="#352528" stroke-width="4" d="M-59 11C-57 -11 18 -20 56 10C67 28 -40 38 -59 11Z"/>
+<path fill="#fad4b2" stroke-width="0" d="M-78 16Q-89 -39 10 -38C-39 -31 -75 -15 -78 16"/>
+</g>
+<g transform="translate(0 112)">
+<path fill="#010204" stroke-width="4" d="M-18 -5L15 -2L15 36L-18 36Z"/>
+<path fill="url(#backglint)" stroke-width="0" d="M-14 -3L-7 -2Q-7 19 -16 34Z"/>
+</g>
+<g transform="translate(0 112) rotate(21)">
+<path fill="url(#backrim)" stroke-width="0" d="M-59 11C-39 29 47 31 56 10Q78 12 79 28C44 63 -75 50 -86 9Q-82 -18 -59 11Z"/>
+<path fill="#352528" stroke-width="4" d="M-59 11C-39 29 47 31 56 10"/>
+<path fill="#342325" stroke-width="4" d="M-86 9C-75 50 44 63 79 28"/>
+<path fill="#cb9f87" stroke-width="0" d="M-73 25Q-14 56 64 34Q-4 61 -73 25"/>
+</g>
+<g transform="translate(0 163) rotate(21)">
+<path fill="url(#backmetal)" stroke-width="5" d="M-87 6C-89 -24 -38 -49 15 -42C74 -36 109 4 78 31C51 57 -77 54 -87 6Z"/>
+<path fill="#352528" stroke-width="4" d="M-59 11C-57 -11 18 -20 56 10C67 28 -40 38 -59 11Z"/>
+<path fill="#fad4b2" stroke-width="0" d="M-78 16Q-89 -39 10 -38C-39 -31 -75 -15 -78 16"/>
+</g>
+<g transform="translate(0 163)">
+<path fill="#010204" stroke-width="4" d="M-18 -4L15 0Q13 65 -12 93Q-22 103 -24 94Q-13 51 -18 -4Z"/>
+<path fill="url(#backglint)" stroke-width="0" d="M-14 -3L-7 -2Q-7 19 -16 34Z"/>
+</g>
+<g transform="translate(0 163) rotate(21)">
+<path fill="url(#backrim)" stroke-width="0" d="M-59 11C-39 29 47 31 56 10Q78 12 79 28C44 63 -75 50 -86 9Q-82 -18 -59 11Z"/>
+<path fill="#352528" stroke-width="4" d="M-59 11C-39 29 47 31 56 10"/>
+<path fill="#342325" stroke-width="4" d="M-86 9C-75 50 44 63 79 28"/>
+<path fill="#cb9f87" stroke-width="0" d="M-73 25Q-14 56 64 34Q-4 61 -73 25"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

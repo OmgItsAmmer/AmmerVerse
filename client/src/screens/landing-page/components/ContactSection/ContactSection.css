@@ -1,144 +1,258 @@
 /* ─── Section ────────────────────────────────────────────────────────── */
 .contact-section {
     position: relative;
-    min-height: 80vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 80px 4vw 40px;
+    padding: clamp(64px, 10vh, 120px) 4vw clamp(56px, 8vh, 88px);
     text-align: center;
     overflow: hidden;
 }
 
+/* Atmospheric wash, brightest at the bottom edge. */
 .contact-glow {
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 600px;
-    height: 300px;
-    background: radial-gradient(ellipse at 50% 100%, rgba(255, 248, 231, 0.12) 0%, transparent 70%);
+    width: min(1100px, 100vw);
+    height: 32vh;
+    background: radial-gradient(
+        ellipse at 50% 112%,
+        rgba(138, 174, 245, 0.26) 0%,
+        rgba(83, 109, 169, 0.12) 26%,
+        rgba(4, 6, 12, 0) 66%
+    );
     pointer-events: none;
     z-index: 0;
 }
 
 .contact-inner {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    width: 100%;
     max-width: 680px;
+    padding-inline: clamp(16px, 5vw, 32px);
+    box-sizing: border-box;
 }
 
-/* ─── Headline ───────────────────────────────────────────────────────── */
-.contact-headline {
-    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-    line-height: 1.15;
-    margin: 0.3rem 0 0;
+.contact-particle-title {
+    margin-bottom: clamp(8px, 2vh, 18px);
 }
 
-.contact-headline-accent {
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-glow));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* ─── Status ─────────────────────────────────────────────────────────── */
-.contact-status {
+.contact-body {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.55rem;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    gap: clamp(18px, 3vh, 30px);
+    width: 100%;
+}
+
+/* ─── Lede ───────────────────────────────────────────────────────────── */
+.contact-lede {
     margin: 0;
-    background: var(--bg-glass);
-    border: 1px solid var(--border-mid);
-    padding: 0.5rem 1.2rem;
-    border-radius: 24px;
-    backdrop-filter: blur(8px);
+    max-width: 30ch;
+    font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(243, 245, 247, 0.88);
 }
 
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34D399;
-    box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
-    flex-shrink: 0;
-    animation: pulse-green 2s ease-in-out infinite;
+.contact-lede em {
+    font-style: italic;
+    color: var(--ice, #dcecff);
 }
 
-@keyframes pulse-green {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%       { opacity: 0.7; transform: scale(1.3); }
-}
-
-/* ─── CTAs ───────────────────────────────────────────────────────────── */
-.contact-ctas {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-/* ─── Social links ───────────────────────────────────────────────────── */
-.contact-links {
-    display: flex;
+.contact-availability {
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(243, 245, 247, 0.5);
 }
 
-.contact-link {
-    color: var(--text-secondary);
+.contact-availability-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7fd6a8;
+    box-shadow: 0 0 8px rgba(127, 214, 168, 0.8);
+    animation: contact-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes contact-pulse {
+    0%, 100% { opacity: 0.45; }
+    50%      { opacity: 1; }
+}
+
+/* ─── Channels ───────────────────────────────────────────────────────── */
+.contact-channels {
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hairline, rgba(255, 255, 255, 0.14));
+}
+
+.contact-channel {
+    border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.14));
+}
+
+.contact-channel-link {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 4px;
     text-decoration: none;
-    font-size: 0.88rem;
+    color: inherit;
+    transition: background 200ms ease, padding-inline 200ms ease;
+}
+
+.contact-channel-link:hover,
+.contact-channel-link:focus-visible {
+    background: rgba(255, 255, 255, 0.035);
+    padding-inline: 10px 8px;
+    outline: none;
+}
+
+.contact-channel-link:focus-visible {
+    box-shadow: inset 2px 0 0 var(--ice, #dcecff);
+}
+
+.contact-channel-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(170, 200, 255, 0.55);
+    text-align: left;
+}
+
+.contact-channel-value {
+    font-size: 0.9rem;
+    color: rgba(243, 245, 247, 0.82);
+    text-align: left;
+    overflow-wrap: anywhere;
+    transition: color 200ms ease;
+}
+
+.contact-channel-link:hover .contact-channel-value {
+    color: #fff;
+}
+
+.contact-channel-arrow {
+    font-size: 0.85rem;
+    color: rgba(220, 236, 255, 0.28);
+    transform: translateX(-4px);
+    transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1), color 220ms ease;
+}
+
+.contact-channel-link:hover .contact-channel-arrow,
+.contact-channel-link:focus-visible .contact-channel-arrow {
+    transform: translateX(0);
+    color: var(--ice, #dcecff);
+}
+
+/* ─── Send button ────────────────────────────────────────────────────── */
+.contact-send {
+    padding: 13px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 2px;
+    background: transparent;
+    color: rgba(243, 245, 247, 0.9);
+    font-family: inherit;
+    font-size: 0.72rem;
     font-weight: 500;
-    transition: color 0.2s;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        letter-spacing 240ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        border-color 240ms ease,
+        color 240ms ease,
+        box-shadow 240ms ease;
 }
 
-.contact-link:hover {
-    color: var(--accent-primary);
-}
-
-.contact-link-sep {
-    color: var(--text-muted);
+.contact-send:hover,
+.contact-send:focus-visible {
+    border-color: rgba(220, 236, 255, 0.55);
+    color: #fff;
+    letter-spacing: 0.22em;
+    box-shadow: 0 0 22px rgba(104, 150, 236, 0.22);
+    outline: none;
 }
 
 /* ─── Footer ─────────────────────────────────────────────────────────── */
 .site-footer {
     position: absolute;
-    bottom: 20px;
+    bottom: 18px;
     left: 0;
     right: 0;
+    z-index: 2;
     text-align: center;
-    font-size: 0.78rem;
-    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: rgba(243, 245, 247, 0.32);
 }
 
 .site-footer p {
     margin: 0;
 }
 
-.footer-brand {
-    color: var(--accent-primary);
-    font-weight: 600;
+.footer-sep {
+    opacity: 0.5;
 }
 
-/* ─── Mobile ─────────────────────────────────────────────────────────── */
-@media (max-width: 480px) {
-    .contact-headline {
-        font-size: 2rem;
+.footer-brand {
+    color: rgba(220, 236, 255, 0.7);
+    font-weight: 500;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+    .contact-section {
+        padding: clamp(48px, 8vh, 80px) 0 clamp(56px, 9vh, 80px);
     }
 
-    .contact-status {
-        font-size: 0.8rem;
-        text-align: left;
+    .contact-channel-link {
+        /* Label above value: 5.5rem of label column starves the address on a
+           narrow screen. */
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'label arrow'
+            'value value';
+        gap: 3px 12px;
+        padding-block: 12px;
+    }
+
+    .contact-channel-label { grid-area: label; }
+    .contact-channel-value { grid-area: value; font-size: 0.86rem; }
+    .contact-channel-arrow { grid-area: arrow; }
+
+    .contact-send {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-availability-dot {
+        animation: none;
+        opacity: 0.9;
+    }
+
+    .contact-channel-link,
+    .contact-channel-arrow,
+    .contact-send {
+        transition: none;
     }
 }

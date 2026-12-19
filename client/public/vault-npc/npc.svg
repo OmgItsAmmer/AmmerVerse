@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="shell" x1=".06" y1=".09" x2=".55" y2=".97">
+      <stop stop-color="#fffaf0"/>
+      <stop offset=".28" stop-color="#e7d8c4"/>
+      <stop offset=".58" stop-color="#b19b89"/>
+      <stop offset="1" stop-color="#776357"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".18" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".72" stop-color="#fff6dc"/>
+      <stop offset="1" stop-color="#e8bb87"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1=".02" y1=".28" x2=".88" y2=".72">
+      <stop stop-color="#ce7853"/>
+      <stop offset=".27" stop-color="#8f4035"/>
+      <stop offset=".61" stop-color="#592b2b"/>
+      <stop offset="1" stop-color="#351e24"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1=".75" x2="1" y2=".45">
+      <stop stop-color="#432129"/>
+      <stop offset=".63" stop-color="#70352e"/>
+      <stop offset="1" stop-color="#b06342"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2=".95" y2=".1">
+      <stop stop-color="#b18b69"/>
+      <stop offset=".33" stop-color="#fff9df"/>
+      <stop offset=".55" stop-color="#fff"/>
+      <stop offset=".8" stop-color="#c3b4ad"/>
+      <stop offset="1" stop-color="#776567"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#170f15" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path fill="#21191e" d="M182 337Q189 409 183 484L174 494H190Q198 398 195 337ZM224 340Q256 409 282 494H293L288 484Q265 402 236 336Z"/>
+    <path fill="#af7858" stroke="none" d="M187 374Q191 421 185 482Q187 415 187 374M236 361Q266 428 282 483Q261 416 236 361"/>
+    <path fill="#23161c" d="M122 337Q144 373 216 363Q255 362 290 344L274 316L183 301Z"/>
+    <path fill="url(#shell)" d="M177 226C138 199 116 146 117 91C117 66 122 42 130 30Q135 24 134 36C129 76 150 118 174 138C184 146 191 143 193 128C199 87 187 49 171 21Q166 12 174 17C209 41 236 85 239 134C242 174 232 204 215 226Q194 233 177 226Z"/>
+    <g stroke="none">
+      <path fill="#756256" d="M126 70Q127 145 182 150C205 151 206 86 184 46C220 94 236 177 210 219L181 221C142 192 118 128 126 70Z" opacity=".52"/>
+      <path fill="url(#rim)" d="M130 37C115 111 143 185 181 222C127 185 103 88 130 37M174 20C213 65 250 143 211 223C251 177 246 74 174 20"/>
+      <path fill="#fffdf4" d="M130 49Q130 108 176 143C145 130 123 87 130 49M184 29Q223 69 230 121Q216 67 184 29"/>
+    </g>
+    <path fill="url(#cloth)" d="M174 232C181 266 139 295 121 330Q113 345 130 348Q167 359 200 342C241 321 265 314 294 336C291 307 258 299 236 283Q213 267 208 234Z"/>
+    <path fill="url(#fold)" d="M201 243C211 283 230 293 242 325Q267 315 294 336C283 306 224 302 201 243Z" stroke-width="3"/>
+    <path fill="#311a20" stroke="none" d="M174 257Q166 314 144 348L157 349Q178 313 174 257M181 252Q193 315 184 346L206 337Q191 314 181 252M204 255Q215 300 232 327L222 331Z"/>
+    <path fill="#eca06b" stroke="none" d="M173 263C163 293 127 318 125 342C119 331 158 289 173 263M217 269Q235 290 267 304Q234 294 217 269"/>
+    <path fill="#41232a" d="M169 225Q189 212 215 221Q221 226 210 239L214 248Q193 236 175 246Z"/>
+    <path fill="none" stroke="#a86147" stroke-width="3" d="M174 226Q188 219 203 222"/>
+    <path fill="#21161b" d="M210 345Q229 315 248 319L268 336L242 354Z"/>
+    <g transform="translate(9 468) rotate(-24)">
+      <path fill="#786569" d="M255 -5L378 -4C390 -13 414 -13 415 0C414 12 391 13 378 4L255 6ZM386 0C392 -5 405 -6 408 0C404 5 392 5 386 0Z" fill-rule="evenodd" stroke-width="3.5"/>
+      <path fill="url(#steel)" d="M0 0Q133 -11 236 -13L264 -6V6L236 13Q127 10 0 0Z" stroke-width="4"/>
+      <path fill="#5a474d" opacity=".5" stroke="none" d="M39 0L261 -1V5L236 11Z"/>
+      <path stroke="#fff6dc" stroke-width="2" d="M80 -1L231 -3"/>
+      <path stroke="#ebc099" stroke-width="2" d="M303 -2H377"/>
+      <path fill="#35252b" d="M259 -8Q265 -20 279 -14Q290 -14 292 -6L290 8Q285 17 274 13Q261 14 259 5Z"/>
+      <path fill="none" stroke="#986856" stroke-width="2.5" d="M265 -7Q269 -12 274 -11M280 -10L285 -7"/>
+    </g>
+  </g>
+</svg>

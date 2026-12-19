@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { DECK_IDS, getPos, subscribePos } from '../utils/deck.js';
 
 const initialPrism = {
     rotation: 0,
@@ -119,6 +120,38 @@ export function useScrollOutward() {
     }, []);
 
     return state;
+}
+
+/**
+ * Ref-based variant: same measurements, but writes into a ref instead of state.
+ *
+ * Consumers that only feed an animation loop (rather than rendering the values)
+ * should use this. The state-based hook called setState on every scroll event,
+ * which re-rendered its consumer's whole subtree once per frame while scrolling
+ * even when the values were immediately copied into a ref and never rendered.
+ */
+export function useScrollOutwardRef() {
+    const ref = useRef(initialState);
+
+    useEffect(() => {
+        // Ambient layers react to horizontal deck travel: overall progress through
+        // the deck, and how fast the hop currently is.
+        const measure = (pos, velocity) => {
+            const progress = pos / Math.max(1, DECK_IDS.length - 1);
+            const prev = ref.current;
+            ref.current = {
+                ...prev,
+                push: Math.min(1, progress * 0.6 + (Math.abs(pos - 1) < 1 ? (1 - Math.abs(pos - 1)) * 0.4 : 0)),
+                velocity: Math.min(1, Math.abs(velocity) / 3),
+                prism: { ...prev.prism, inProjectsSection: Math.abs(pos - 1) < 0.5 },
+            };
+        };
+
+        measure(getPos(), 0);
+        return subscribePos(measure);
+    }, []);
+
+    return ref;
 }
 
 export { getOutwardDrive, getRadialStarMotion } from '../screens/landing-page/components/Starfield/starfieldMotion.js';

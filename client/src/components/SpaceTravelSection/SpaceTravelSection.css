@@ -1,31 +1,27 @@
-.space-travel-section {
+/* One screen of the horizontal deck. */
+.deck-panel {
     position: relative;
-    z-index: 10;
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Layout containment makes this panel the containing block for any
+       `position: fixed` descendant (the achievements globe), so "fixed" means
+       "pinned to this screen" instead of "pinned to the whole sliding track". */
+    contain: layout paint;
+}
+
+.deck-panel__inner {
     width: 100%;
+    flex: 0 0 auto;
+    transform: scale(var(--deck-fit, 1));
+    transform-origin: 50% 50%;
 }
 
-.space-travel-section__inner {
-    transform-style: preserve-3d;
-    transform:
-        translateY(var(--space-parallax-y, 0))
-        translateZ(var(--space-translate-z, 0))
-        scale(var(--space-scale, 1));
-    filter: blur(var(--space-blur, 0));
-    opacity: var(--space-opacity, 1);
-    transform-origin: 50% 45%;
-    will-change: transform, filter, opacity;
-    backface-visibility: hidden;
-}
-
-.space-travel-section[data-space-mode='opacity'] .space-travel-section__inner {
+.deck-panel__inner--fill {
+    height: 100%;
     transform: none;
-    filter: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .space-travel-section__inner {
-        transform: none !important;
-        filter: none !important;
-        opacity: 1 !important;
-    }
 }

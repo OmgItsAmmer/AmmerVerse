@@ -1,74 +1,58 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import './Navbar.css';
 import cvPdf from '../assets/Docs/cv.pdf';
 import mobileDevResumePdf from '../assets/Docs/mobile_dev_resume.pdf';
 import webResumePdf from '../assets/Docs/web_resume.pdf';
 import aiResumePdf from '../assets/Docs/AI_resume.pdf';
-import downloadPdfIcon from '../assets/images/icons/download-pdf.png';
-import MessagePopup from '../screens/landing-page/components/MessagePopup';
 
-import { computeScrollDuration } from '../utils/spaceTravel';
+import { DECK_IDS, getTarget, goToId, subscribeTarget } from '../utils/deck';
 
-function smoothScrollTo(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (window.__lenis) {
-        const offset =
-            id === 'achievements'
-                ? -(window.innerHeight - el.offsetHeight) / 2
-                : -72;
-        const current = window.__lenis.scroll;
-        const target = el.offsetTop + offset;
-        const duration = computeScrollDuration(current, target, window.innerHeight);
-        window.__lenis.scrollTo(el, { offset, duration });
-    } else {
-        el.scrollIntoView({
-            behavior: 'smooth',
-            block: id === 'achievements' ? 'center' : 'start',
-        });
-    }
-}
+const NAV_LINKS = [
+    { label: 'Intro', id: 'hero' },
+    { label: 'Projects', id: 'my-projects' },
+    { label: 'Stackurn', id: 'stackurn' },
+    { label: 'Achievements', id: 'achievements' },
+    { label: 'Contact', id: 'contact' },
+];
 
+const RESUMES = [
+    { label: 'Full CV', pdf: cvPdf, filename: 'Ammer_Saeed_CV.pdf' },
+    { label: 'AI / LLM', pdf: aiResumePdf, filename: 'Ammer_Saeed_AI_Resume.pdf' },
+    { label: 'Web', pdf: webResumePdf, filename: 'Ammer_Saeed_Web_Resume.pdf' },
+    { label: 'Mobile', pdf: mobileDevResumePdf, filename: 'Ammer_Saeed_Mobile_Resume.pdf' },
+];
+
+/**
+ * Single bottom-left dock. There is deliberately no top header bar: a solid
+ * strip across the top of a full-bleed space scene breaks the immersion, and the
+ * resume download it held is more prominent here, at the end of the nav list,
+ * than it was as a small button in a corner.
+ */
 export default function Navbar() {
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-    const [isMessagePopupOpen, setIsMessagePopupOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-    const dropdownRef = useRef(null);
+    const [isResumeOpen, setIsResumeOpen] = useState(false);
+    const activeIndex = useSyncExternalStore(subscribeTarget, getTarget, getTarget);
+    const activeId = DECK_IDS[activeIndex];
+    const resumeRef = useRef(null);
 
     useEffect(() => {
-        const updateScrolled = (y = window.scrollY) => setScrolled(y > 40);
+        if (!isResumeOpen) return undefined;
 
-        const onScroll = () => updateScrolled();
-        const onLenisScroll = ({ scroll }) => updateScrolled(scroll);
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.__lenis?.on('scroll', onLenisScroll);
-        updateScrolled(window.__lenis?.scroll ?? window.scrollY);
-
-        const bindLenis = () => {
-            if (window.__lenis) {
-                window.__lenis.on('scroll', onLenisScroll);
-                updateScrolled(window.__lenis.scroll);
+        const onPointerDown = (event) => {
+            if (resumeRef.current && !resumeRef.current.contains(event.target)) {
+                setIsResumeOpen(false);
             }
         };
-        const lenisTimer = window.setTimeout(bindLenis, 0);
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') setIsResumeOpen(false);
+        };
 
+        document.addEventListener('mousedown', onPointerDown);
+        document.addEventListener('keydown', onKeyDown);
         return () => {
-            window.clearTimeout(lenisTimer);
-            window.removeEventListener('scroll', onScroll);
-            window.__lenis?.off('scroll', onLenisScroll);
+            document.removeEventListener('mousedown', onPointerDown);
+            document.removeEventListener('keydown', onKeyDown);
         };
-    }, []);
-
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-                setIsDropdownOpen(false);
-            }
-        };
-        if (isDropdownOpen) document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, [isDropdownOpen]);
+    }, [isResumeOpen]);
 
     const handleDownload = (pdf, filename) => {
         const link = document.createElement('a');
@@ -77,96 +61,70 @@ export default function Navbar() {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        setIsDropdownOpen(false);
+        setIsResumeOpen(false);
     };
 
-    const navLinks = [
-        { label: 'Intro',        id: 'hero' },
-        { label: 'Projects',     id: 'my-projects' },
-        { label: 'Stackurn',     id: 'stackurn' },
-        { label: 'Achievements', id: 'achievements' },
-        { label: 'Contact',      id: 'contact' },
-    ];
-
     return (
-        <>
-            <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-                <button
-                    type="button"
-                    className="navbar-brand"
-                    onClick={() => smoothScrollTo('hero')}
-                    aria-label="Back to top"
-                >
-                    AmmerVerse
-                </button>
+        <nav className="navbar-tabs-dock" aria-label="Site navigation">
+            <div className="navbar-tabs-container">
+                {NAV_LINKS.map(({ label, id }) => (
+                    <button
+                        key={id}
+                        type="button"
+                        className={`nav-link${activeId === id ? ' nav-link--active' : ''}`}
+                        aria-current={activeId === id ? 'true' : undefined}
+                        onClick={() => goToId(id)}
+                    >
+                        {label}
+                    </button>
+                ))}
 
-                <div className="navbar-actions">
-                    <div className="navbar-dropdown" ref={dropdownRef}>
-                        <button
-                            type="button"
-                            className="navbar-dropdown-toggle"
-                            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                            aria-label="Download Resume"
-                            aria-expanded={isDropdownOpen}
+                <span className="navbar-dock-divider" aria-hidden="true" />
+
+                <div className="navbar-resume" ref={resumeRef}>
+                    <button
+                        type="button"
+                        className={`navbar-resume-toggle${isResumeOpen ? ' is-open' : ''}`}
+                        onClick={() => setIsResumeOpen((open) => !open)}
+                        aria-expanded={isResumeOpen}
+                        aria-haspopup="true"
+                    >
+                        <svg
+                            className="navbar-resume-icon"
+                            viewBox="0 0 24 24"
+                            width="14"
+                            height="14"
+                            aria-hidden="true"
                         >
-                            <span className="navbar-toggle-label-desktop">Resume ↓</span>
-                            <img
-                                className="navbar-toggle-icon-mobile"
-                                src={downloadPdfIcon}
-                                alt=""
-                                aria-hidden={true}
+                            <path
+                                d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
                             />
-                        </button>
-                        {isDropdownOpen && (
-                            <ul className="navbar-dropdown-menu">
-                                <li>
-                                    <button className="navbar-dropdown-item"
-                                        onClick={() => handleDownload(cvPdf, 'cv.pdf')}>
-                                        CV
-                                    </button>
-                                </li>
-                                <li>
-                                    <button className="navbar-dropdown-item"
-                                        onClick={() => handleDownload(mobileDevResumePdf, 'mobile_dev_resume.pdf')}>
-                                        Mobile Dev Resume
-                                    </button>
-                                </li>
-                                <li>
-                                    <button className="navbar-dropdown-item"
-                                        onClick={() => handleDownload(webResumePdf, 'web_resume.pdf')}>
-                                        Web Dev Resume
-                                    </button>
-                                </li>
-                                <li>
-                                    <button className="navbar-dropdown-item"
-                                        onClick={() => handleDownload(aiResumePdf, 'AI_resume.pdf')}>
-                                        AI Resume
-                                    </button>
-                                </li>
-                            </ul>
-                        )}
-                    </div>
-                </div>
-            </nav>
+                        </svg>
+                        Resume
+                    </button>
 
-            <nav className="navbar-tabs-dock" aria-label="Section navigation">
-                <div className="navbar-tabs-container">
-                    {navLinks.map(({ label, id }) => (
-                        <button
-                            key={id}
-                            type="button"
-                            className="nav-link"
-                            onClick={() => smoothScrollTo(id)}
-                        >
-                            {label}
-                        </button>
-                    ))}
+                    {isResumeOpen && (
+                        <ul className="navbar-resume-menu">
+                            {RESUMES.map(({ label, pdf, filename }) => (
+                                <li key={label}>
+                                    <button
+                                        type="button"
+                                        className="navbar-resume-item"
+                                        onClick={() => handleDownload(pdf, filename)}
+                                    >
+                                        {label}
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
-            </nav>
-
-            {isMessagePopupOpen && (
-                <MessagePopup onClose={() => setIsMessagePopupOpen(false)} />
-            )}
-        </>
+            </div>
+        </nav>
     );
 }

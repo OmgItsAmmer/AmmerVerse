@@ -1,0 +1,310 @@
+/*
+ * The section is full-bleed: the atmosphere must reach every edge of the
+ * viewport. Capping the width here is what previously made the whole scene read
+ * as a small floating box on a wide display.
+ */
+.constellation {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(48px, 7vh, 92px) clamp(20px, 4vw, 72px);
+    box-sizing: border-box;
+    /* Shifted toward navy/violet-black rather than obvious purple. */
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(112, 104, 172, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.28) 80%, rgba(0, 0, 0, 0.66) 100%);
+}
+
+/* Content is width-capped so the constellations do not drift absurdly far apart
+   on an ultrawide monitor, while the background above stays full-bleed. */
+.constellation__inner {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.constellation__title {
+    flex: 0 0 auto;
+    margin-bottom: 0.4rem;
+}
+
+.constellation__hint {
+    flex: 0 0 auto;
+    margin: 0 0 clamp(12px, 2.5vh, 30px);
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.34);
+    transition: opacity 240ms ease;
+}
+
+/* ─── Head ───────────────────────────────────────────────────────────── */
+.constellation__head {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+/* ─── Stage ──────────────────────────────────────────────────────────── */
+/* Grows into whatever vertical space is left, so the scene fills the viewport
+   instead of leaving dead black space below it. */
+.constellation__stage {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 260px;
+}
+
+.constellation__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    /* Canvas never intercepts pointer events; the node buttons own interaction. */
+    pointer-events: none;
+}
+
+.constellation__nodes {
+    position: absolute;
+    inset: 0;
+}
+
+.constellation__node-wrap {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+/* The visible star is drawn on canvas. This button is the invisible hit target,
+   sized well above the star so clicking is never pixel-perfect work. */
+.constellation__node {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.constellation__node:focus-visible {
+    outline: 1px solid rgba(220, 236, 255, 0.7);
+    outline-offset: 2px;
+}
+
+/* Labels were 0.6rem at 42% opacity over a moving starfield, which was not
+   readable. Larger, brighter, and given a dark halo for contrast. */
+.constellation__node-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(232, 240, 255, 0.78);
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(0, 0, 0, 0.8);
+    transition: color 200ms ease, text-shadow 200ms ease;
+    pointer-events: none;
+}
+
+.constellation__node-wrap:hover .constellation__node-label,
+.constellation__node-label.is-selected {
+    color: #fff;
+    text-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.95),
+        0 0 16px rgba(140, 180, 255, 0.7);
+}
+
+.constellation__group-label {
+    position: absolute;
+    bottom: -2px;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(180, 206, 255, 0.55);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* ─── Detail: device preview + glass info panel ──────────────────────── */
+.constellation__detail {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 40px);
+    width: 100%;
+    max-width: 900px;
+    margin-top: clamp(16px, 3vh, 34px);
+    animation: constellation-detail-in 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes constellation-detail-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.constellation__info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1 1 320px;
+    max-width: 420px;
+    padding: 18px 20px;
+    text-align: left;
+}
+
+.constellation__info-category {
+    margin: 0;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(180, 206, 255, 0.75);
+}
+
+.constellation__info-title {
+    margin: 0;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+/* Was 0.76rem at 70% opacity. Bumped for actual legibility. */
+.constellation__info-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: rgba(240, 244, 250, 0.84);
+}
+
+.constellation__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.constellation__tag {
+    padding: 3px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: rgba(243, 245, 247, 0.78);
+    white-space: nowrap;
+}
+
+.constellation__info-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 4px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(220, 236, 255, 0.8);
+    text-decoration: none;
+    transition: color 200ms ease, gap 200ms ease;
+}
+
+.constellation__info-link:hover,
+.constellation__info-link:focus-visible {
+    color: #fff;
+    gap: 12px;
+}
+
+/* ─── Tablet ─────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+    .constellation {
+        padding-inline: clamp(16px, 4vw, 40px);
+    }
+
+    .constellation__node-label {
+        font-size: 0.64rem;
+    }
+
+    .constellation__detail {
+        gap: 20px;
+    }
+
+    .constellation__info {
+        padding: 15px 16px;
+    }
+}
+
+/* ─── Mobile: constellations stacked, detail below ───────────────────── */
+@media (max-width: 767px) {
+    .constellation {
+        padding: 4vh 16px 6vh;
+        min-height: auto;
+        height: auto;
+        display: block;
+    }
+
+    .constellation__inner {
+        height: auto;
+        max-width: none;
+    }
+
+    .constellation__stage {
+        /* Taller stage: the three groups stack vertically on this layout. */
+        height: min(64vh, 480px);
+        flex: 0 0 auto;
+    }
+
+    .constellation__node {
+        /* Larger touch target per the spec's 40 to 48px guidance. */
+        width: 46px;
+        height: 46px;
+    }
+
+    .constellation__node-label {
+        font-size: 0.6rem;
+    }
+
+    .constellation__detail {
+        flex-direction: column;
+        gap: 16px;
+        max-width: none;
+    }
+
+    .constellation__info {
+        max-width: none;
+        flex: 1 1 auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .constellation__detail {
+        animation: none;
+    }
+
+    .constellation__node-label,
+    .constellation__info-link {
+        transition: none;
+    }
+}

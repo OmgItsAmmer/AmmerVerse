@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root { --ink: #1A1915; --paper: #EFE6D2; --g: #1F7A5C; --g2: #6FCBA4; }
+body { background: var(--paper); color: var(--ink); }
+.grain { opacity: .22; mix-blend-mode: multiply; }
+.big { position: absolute; right: -40px; top: -160px; font-family: 'Nastaliq'; font-size: 360px; line-height: 1; color: var(--ink); opacity: .07; direction: rtl; }
+.eyebrow { color: var(--g); } .eyebrow i { background: var(--g); }
+.title { font-size: 84px; } .title span { color: var(--g); }
+.ur { font-family: 'Nastaliq'; direction: rtl; }
+
+.photo { position: absolute; left: 392px; top: 62px; width: 330px; height: 128px; z-index: 3; transform: rotate(-3deg);
+  background: linear-gradient(135deg, #FBF6EA, #E7DCC3); border-radius: 6px; box-shadow: 0 24px 40px -16px rgba(60,45,20,.5);
+  display: grid; place-items: center; overflow: hidden; }
+.photo::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(80,110,170,.25) 31px 32px); }
+.photo .ur { position: relative; font-size: 28px; color: #24221C; padding-top: 18px; }
+.br { position: absolute; width: 22px; height: 22px; border-color: var(--g); border-style: solid; z-index: 4; }
+.br.a { left: 380px; top: 52px; border-width: 3px 0 0 3px; } .br.b { left: 718px; top: 40px; border-width: 3px 3px 0 0; }
+.br.c { left: 386px; top: 180px; border-width: 0 0 3px 3px; } .br.d { left: 726px; top: 166px; border-width: 0 3px 3px 0; }
+
+.arrow { position: absolute; left: 545px; top: 210px; z-index: 3; font: 700 10px 'JetBrains Mono'; color: var(--g); letter-spacing: .12em; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.arrow b { width: 2px; height: 22px; background: var(--g); }
+
+.out { position: absolute; left: 392px; top: 262px; width: 340px; z-index: 3; background: var(--ink); color: #F4EEDF; border-radius: 14px; padding: 12px 16px 14px; box-shadow: 0 30px 50px -18px rgba(26,25,21,.7); }
+.out .k { display: flex; justify-content: space-between; font: 600 8.5px 'JetBrains Mono'; letter-spacing: .12em; opacity: .75; }
+.out .k span:last-child { color: var(--g2); opacity: 1; }
+.out .ur { font-size: 26px; text-align: right; margin-top: 4px; line-height: 1.9; }
+.out .ur::after { content: ''; display: inline-block; width: 2px; height: 24px; background: var(--g2); margin-right: 4px; vertical-align: middle; }
+
+.chart { position: absolute; left: 392px; bottom: 30px; width: 340px; z-index: 3; }
+.chart .k { font: 600 8.5px 'JetBrains Mono'; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-bottom: 6px; }
+.bar { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; font-weight: 600; }
+.bar i { height: 9px; border-radius: 3px; background: #C9BFA8; display: block; }
+.bar.me i { background: var(--g); } .bar.me { font-weight: 800; color: var(--g); }
+.bar span:last-child { font: 700 10px 'JetBrains Mono'; text-align: right; }
+</style></head>
+<body>
+<div class="big">حرف</div>
+<div class="eyebrow"><i></i>07 &nbsp;/&nbsp; AI · Vision-language model</div>
+
+<div class="photo"><div class="ur">اردو ایک خوبصورت زبان ہے</div></div>
+<div class="br a"></div><div class="br b"></div><div class="br c"></div><div class="br d"></div>
+<div class="arrow">READING<b></b></div>
+
+<div class="out">
+  <div class="k"><span>TEXT · OFFLINE ON CPU</span><span>CER 7.9%</span></div>
+  <div class="ur">اردو ایک خوبصورت زبان ہے</div>
+</div>
+
+<div class="chart">
+  <div class="k">Character error rate · lower is better</div>
+  <div class="bar me"><span>Harf (ours)</span><i style="width:9.5%"></i><span>7.9%</span></div>
+  <div class="bar"><span>Tesseract</span><i style="width:22.6%"></i><span>18.7%</span></div>
+  <div class="bar"><span>Base Qwen3-VL</span><i style="width:100%"></i><span>82.8%</span></div>
+</div>
+
+<div class="copy">
+  <div class="title">Harf<span>.</span></div>
+  <div class="tag">Urdu Nastaliq OCR, from handwritten notes to century-old books.</div>
+  <div class="stack">Qwen3-VL-2B · LoRA · GGUF · llama.cpp</div>
+</div>
+<div class="grain"></div>
+</body></html>

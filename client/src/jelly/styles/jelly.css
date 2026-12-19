@@ -1,0 +1,6019 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ============================================================
+   Tokens. Theme colours are written to :root by ThemeLayer.
+   ============================================================ */
+:root {
+  --canvas: #e6f6c9;
+  --ink: #20330c;
+  --resin: #7dc23b;
+  --accent: #3e7a12;
+  --decor: rgba(255, 255, 255, 0.68);
+  --muted: color-mix(in srgb, var(--ink) 74%, transparent);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --gutter: clamp(20px, 5vw, 80px);
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--canvas);
+}
+body {
+  display: block;
+  min-width: 320px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: color 0.4s ease;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.jf {
+  position: relative;
+  overflow-x: clip;
+}
+:where(.jf) a {
+  color: inherit;
+}
+.jf :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.jf h1,
+.jf h2,
+.jf h3,
+.jf h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+.jf p {
+  margin: 0;
+}
+.jf ul,
+.jf ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.jf-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff !important;
+  transform: translateY(-160%);
+  transition: transform 0.2s;
+}
+.jf-skip:focus {
+  transform: none;
+}
+
+/* ============================================================
+   Layer stack: bg (0) · reveal (0) · decor (0) · canvas (1) · content (2) · header (50)
+   ============================================================ */
+.jf-bg,
+.jf-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.jf-bg {
+  background: var(--canvas);
+}
+.jf-reveal {
+  inset: auto;
+  display: none;
+  will-change: transform;
+}
+.jf-hero__copy,
+.jf-controls,
+.jf-section-head,
+.jf-explorer__panel,
+.jf-preview,
+.jf-chapter__text,
+.jf-more,
+.jf-approach__text,
+.jf-streams,
+.jf-about__intro,
+.jf-velocity,
+.jf-principles,
+.jf-faq__side,
+.jf-faq__list,
+.jf-contact__body,
+.jf-footer {
+  position: relative;
+  z-index: 2;
+}
+.jf-decor {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 45%;
+  translate: -50% -50%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4rem, 13vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--decor);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.5s ease;
+}
+
+/* The jelly sits in these boxes; their size sets the jelly's size. */
+.jf-anchor {
+  position: relative;
+  aspect-ratio: 1;
+  flex: none;
+}
+.jf-anchor--grab {
+  touch-action: none;
+}
+.jf-fallback {
+  position: absolute;
+  inset: 10%;
+  border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.9) 0 7%, rgba(255, 255, 255, 0) 20%),
+    radial-gradient(circle at 50% 52%, color-mix(in srgb, #fff 35%, var(--blob)) 0 18%, var(--blob) 48%, var(--blob-deep) 100%);
+  box-shadow:
+    inset 0 -14px 30px color-mix(in srgb, var(--blob-deep) 60%, transparent),
+    0 24px 50px color-mix(in srgb, var(--blob-deep) 28%, transparent);
+  opacity: 0.92;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-fallback {
+    animation: jf-wobble 5s ease-in-out infinite;
+  }
+}
+@keyframes jf-wobble {
+  0%,
+  100% {
+    border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+    transform: translateY(0);
+  }
+  50% {
+    border-radius: 52% 48% 46% 54% / 46% 54% 48% 52%;
+    transform: translateY(-6px);
+  }
+}
+.jf-webgl .jf-fallback {
+  display: none;
+}
+.jf-blob-label {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 12px/1.2 var(--font-body);
+  white-space: nowrap;
+  transition: opacity 0.25s;
+  user-select: none;
+}
+
+/* ============================================================
+   Type + shared atoms
+   ============================================================ */
+.jf-display {
+  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.jf-display__soft {
+  display: block;
+  color: var(--accent);
+  transition: color 0.5s ease;
+}
+.jf-title {
+  font-size: clamp(2rem, 4.4vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.jf-title--center,
+.jf-center {
+  text-align: center;
+  margin-inline: auto;
+}
+.jf-subtitle {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 650;
+  line-height: 1.15;
+}
+.jf-eyebrow,
+.jf-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.jf-kicker {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.jf-lede,
+.jf-section-lede {
+  font-size: clamp(1.02rem, 1.3vw, 1.2rem);
+  color: var(--muted);
+  max-width: 54ch;
+}
+.jf-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.18), inset 0 2px 2px rgba(255, 255, 255, 0.6);
+}
+.jf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  font: 600 15px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-out),
+    background-color 0.3s,
+    box-shadow 0.2s,
+    color 0.3s;
+}
+.jf-btn:hover {
+  transform: translateY(-2px);
+}
+.jf-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.jf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.jf-btn--primary {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 26%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.jf-btn--dark {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.jf-btn--light {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--glass-edge);
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.jf-btn--ghost {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  color: var(--ink);
+}
+.jf-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.jf-btn--sm {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.jf-round {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), background 0.2s;
+}
+.jf-round:hover {
+  background: #fff;
+  transform: scale(1.06);
+}
+.jf-textbtn,
+.jf-textlink {
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  min-height: 32px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.jf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jf-chips li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--glass-edge);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.jf-chips--sm li {
+  font-size: 12.5px;
+  padding: 4px 10px;
+}
+.jf-proof a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.jf-hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-swap {
+    animation: jf-swap 0.45s var(--ease-out) both;
+  }
+}
+@keyframes jf-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.jf-header {
+  position: fixed;
+  top: 18px;
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.jf-header > * {
+  pointer-events: auto;
+}
+.jf-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font: 700 18px/1 var(--font-display);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.jf-wordmark__soft {
+  font-weight: 500;
+  color: var(--muted);
+}
+.jf-wordmark__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 46% 54% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--resin) 40%, var(--accent));
+  transition: background 0.5s;
+}
+.jf-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jf-dock ul {
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+.jf-dock ul a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.jf-dock ul a:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+.jf-dock ul a[aria-current='true'] {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+}
+.jf-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 24%, transparent);
+  transition: background 0.4s, transform 0.2s var(--ease-out);
+}
+.jf-cta:hover {
+  transform: translateY(-2px);
+}
+.jf-menu-btn {
+  display: none;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.jf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.jf-focus {
+  margin-top: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  max-width: 460px;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.jf-focus__label {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.jf-focus__label strong {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+}
+.jf-focus__proof {
+  color: var(--muted);
+}
+.jf-controls {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  max-width: 560px;
+}
+.jf-controls__target {
+  font-size: 14px;
+  color: var(--muted);
+}
+.jf-controls__target strong {
+  color: var(--ink);
+}
+.jf-controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.jf-controls.is-compact .jf-controls__row {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.jf-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.jf-pieces li {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s;
+}
+.jf-pieces li.is-active {
+  border-color: var(--ink);
+}
+.jf-pieces button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px 0 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+  border-radius: 999px;
+}
+.jf-pieces .jf-x {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.jf-section {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(96px, 14vh, 160px) var(--gutter);
+}
+.jf-section-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(32px, 5vh, 56px);
+  max-width: 760px;
+}
+
+/* Expertise */
+.jf-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.jf-explorer__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(380px, 52vh, 520px);
+  touch-action: pan-y;
+}
+.jf-anchor--explorer {
+  width: clamp(200px, 23vw, 330px);
+}
+.jf-preview {
+  position: absolute;
+  bottom: 4%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 8px;
+  min-width: 96px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--ink);
+  font: 600 13.5px var(--font-body);
+  cursor: pointer;
+  opacity: 0.82;
+  transition: opacity 0.2s, transform 0.25s var(--ease-out);
+}
+.jf-preview:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+.jf-preview--prev {
+  left: 0;
+}
+.jf-preview--next {
+  right: 0;
+}
+.jf-preview__blob {
+  width: 64px;
+  height: 64px;
+  border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.9) 0 8%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, #fff 30%, var(--blob)) 0 25%, var(--blob) 70%);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--blob) 35%, transparent);
+}
+.jf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.jf-tabs [role='tab'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--ink);
+  font: 550 14px var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.jf-tabs [role='tab'][aria-selected='true'] {
+  background: #fff;
+  border-color: var(--glass-edge);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+.jf-panel {
+  display: grid;
+  gap: 16px;
+  min-height: 250px;
+  align-content: start;
+}
+.jf-panel__title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.jf-panel__proof {
+  color: var(--muted);
+}
+.jf-explorer__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.jf-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--muted);
+}
+.jf-explorer__nav .jf-textlink {
+  margin-left: auto;
+}
+
+/* Work */
+.jf-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+  min-height: 92svh;
+  padding: 6vh 0;
+}
+.jf-chapter.is-flip .jf-chapter__visual {
+  order: 2;
+}
+.jf-chapter__visual {
+  align-self: stretch;
+}
+.jf-chapter__sticky {
+  position: sticky;
+  top: 14svh;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.jf-decor--chapter {
+  top: 22%;
+  font-size: clamp(3.5rem, 9vw, 9rem);
+}
+.jf-anchor--chapter {
+  width: clamp(150px, 15vw, 230px);
+}
+.jf-shot {
+  margin: 0;
+  width: min(100%, 560px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--ink) 18%, transparent);
+  background: #fff;
+}
+.jf-chapter__text {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  min-height: 70svh;
+  max-width: 560px;
+  opacity: 0.55;
+  transition: opacity 0.5s ease;
+}
+.jf-chapter.is-active .jf-chapter__text,
+.jf-chapter:focus-within .jf-chapter__text {
+  opacity: 1;
+}
+.jf-chapter__title {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.jf-pill {
+  display: grid;
+  gap: 6px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--ink) 22%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  font-size: 15.5px;
+}
+.jf-pill__tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.jf-chapter__body {
+  color: var(--muted);
+}
+.jf-result strong {
+  font-family: var(--font-display);
+}
+.jf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.jf-more {
+  margin-top: 8vh;
+}
+.jf-more__title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  margin-bottom: 20px;
+}
+.jf-more__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+.jf-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  scroll-margin-top: 110px;
+}
+.jf-card__img {
+  border-radius: 12px;
+  margin-bottom: 4px;
+}
+.jf-card__title {
+  font-size: 1.2rem;
+}
+.jf-card__title a {
+  text-decoration: none;
+}
+.jf-card__title a:hover {
+  text-decoration: underline;
+}
+.jf-card p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Approach */
+.jf-approach {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  min-height: 100svh;
+}
+.jf-approach__text {
+  display: grid;
+  gap: 18px;
+}
+.jf-steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.jf-steps li {
+  border-radius: 18px;
+  border: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+.jf-steps li.is-active {
+  background: var(--glass);
+  border-color: var(--glass-edge);
+}
+.jf-steps button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 650 1.15rem var(--font-display);
+  text-align: left;
+  cursor: pointer;
+}
+.jf-steps__num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  font-size: 14px;
+  flex: none;
+}
+.jf-steps li.is-active .jf-steps__num {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.jf-steps__body {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 0 18px 16px 62px;
+  color: var(--muted);
+}
+.jf-steps__body[hidden] {
+  display: none;
+}
+.jf-approach__stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  min-height: 520px;
+  align-content: center;
+}
+.jf-anchor--approach {
+  width: clamp(150px, 15vw, 220px);
+  margin: 90px 0;
+}
+.jf-streams {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.jf-streams li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  transition: all 0.3s;
+}
+.jf-streams.is-split li {
+  border-style: solid;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink);
+}
+.jf-streams.is-merged li {
+  border-style: solid;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.jf-webgl .jf-streams.is-split {
+  opacity: 0;
+}
+
+/* About */
+.jf-about {
+  display: grid;
+  gap: clamp(64px, 10vh, 120px);
+}
+.jf-about__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.jf-about__intro > div {
+  display: grid;
+  gap: 18px;
+}
+.jf-portrait {
+  margin: 0;
+  border-radius: 32% 38% 30% 36% / 30% 32% 36% 34%;
+  overflow: hidden;
+  box-shadow: 0 30px 70px color-mix(in srgb, var(--ink) 20%, transparent);
+  border: 6px solid rgba(255, 255, 255, 0.75);
+}
+.jf-facts {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+}
+.jf-facts > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.jf-facts dt {
+  font-weight: 650;
+  font-size: 15px;
+}
+.jf-facts dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+.jf-facts__line {
+  display: block;
+}
+.jf-velocity {
+  display: grid;
+  gap: 24px;
+}
+.jf-velocity__head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.jf-velocity__head p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+.jf-anchor--about {
+  width: 110px;
+}
+.jf-timeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(210px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.jf-timeline li {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  scroll-snap-align: start;
+}
+.jf-timeline li::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 46% 54% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--blob) 45%);
+  margin-bottom: 4px;
+}
+.jf-timeline__when {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.jf-timeline__learned {
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.25;
+}
+.jf-timeline__shipped {
+  font-size: 14px;
+  color: var(--muted);
+}
+.jf-certs {
+  font-size: 15px;
+  color: var(--muted);
+}
+.jf-principles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.jf-principles__list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.jf-principles__list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--muted);
+}
+.jf-principles__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--resin);
+}
+.jf-principles__list strong {
+  color: var(--ink);
+}
+.jf-demo {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.jf-demo__tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.jf-demo__q {
+  font: 650 1.15rem/1.35 var(--font-display);
+}
+.jf-demo__actions {
+  display: flex;
+  gap: 10px;
+}
+.jf-demo__check {
+  display: grid;
+  gap: 8px;
+}
+.jf-demo__check li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+.jf-demo__check li::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 2px solid var(--line);
+  flex: none;
+}
+.jf-demo__check li.is-done::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 12px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.jf-demo__note {
+  font-size: 15px;
+}
+
+/* FAQ */
+.jf-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+.jf-faq__side {
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: 120px;
+}
+.jf-anchor--faq {
+  width: 150px;
+  margin-top: 20px;
+}
+.jf-faq__list {
+  display: grid;
+  gap: 10px;
+}
+.jf-qa {
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  overflow: hidden;
+}
+.jf-qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 14px 20px;
+  font: 650 1.08rem/1.3 var(--font-display);
+  cursor: pointer;
+  list-style: none;
+}
+.jf-qa summary::-webkit-details-marker {
+  display: none;
+}
+.jf-qa__icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  flex: none;
+}
+.jf-qa__icon::before,
+.jf-qa__icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--ink);
+  translate: -50% -50%;
+  transition: transform 0.22s ease;
+}
+.jf-qa__icon::after {
+  transform: rotate(90deg);
+}
+.jf-qa[open] .jf-qa__icon::after {
+  transform: rotate(0deg);
+}
+.jf-qa__a {
+  padding: 0 20px 18px;
+  color: var(--muted);
+}
+.jf-qa__a a {
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-qa[open] .jf-qa__a {
+    animation: jf-swap 0.22s ease both;
+  }
+}
+
+/* Contact */
+.jf-contact {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 100svh;
+  align-content: center;
+  text-align: center;
+}
+.jf-decor--contact {
+  top: 30%;
+  font-size: clamp(5rem, 19vw, 19rem);
+}
+.jf-anchor--contact {
+  width: clamp(180px, 20vw, 280px);
+}
+.jf-contact__body {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(100%, 720px);
+}
+.jf-interest {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 6px 0 0;
+}
+.jf-interest legend {
+  width: 100%;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+}
+.jf-interest label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.5px solid transparent;
+  font-size: 14.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.jf-interest label.is-checked {
+  background: #fff;
+  border-color: var(--ink);
+}
+.jf-interest label:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.jf-interest input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.jf-message {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.jf-message textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--glass-edge);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--font-body);
+  resize: vertical;
+}
+.jf-message textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+.jf-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 40px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.jf-contact__actions .jf-btn--primary {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+.jf-contact__actions .jf-btn--ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.jf-contact__actions .jf-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.jf-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+}
+.jf-social a {
+  display: inline-block;
+  padding: 10px 4px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.jf-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px var(--gutter) 36px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.jf-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.jf-footer a {
+  display: inline-block;
+  padding: 8px 0;
+  text-decoration: none;
+  font-weight: 550;
+}
+.jf-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1023px) {
+  .jf-dock ul a {
+    padding: 10px 12px;
+  }
+  .jf-explorer,
+  .jf-approach,
+  .jf-principles,
+  .jf-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jf-faq__side {
+    position: static;
+  }
+  .jf-anchor--faq {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .jf-menu-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+  .jf-dock {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+  }
+  .jf-dock.is-open {
+    display: flex;
+  }
+  .jf-dock ul {
+    flex-direction: column;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+  .jf-dock ul a {
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+  .jf-cta {
+    justify-content: center;
+  }
+  .jf-chapter,
+  .jf-chapter.is-flip {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    gap: 24px;
+    padding: 48px 0;
+  }
+  .jf-chapter.is-flip .jf-chapter__visual {
+    order: 0;
+  }
+  .jf-chapter__sticky {
+    position: relative;
+    top: 0;
+  }
+  .jf-chapter__text {
+    min-height: auto;
+    opacity: 1;
+  }
+  .jf-about__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jf-portrait {
+    max-width: 280px;
+  }
+  .jf-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .jf-explorer__stage {
+    min-height: 340px;
+  }
+  .jf-preview__blob {
+    width: 48px;
+    height: 48px;
+  }
+  .jf-anchor--approach {
+    margin: 70px 0;
+  }
+}
+@media (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+  .jf-wordmark__soft {
+    display: none;
+  }
+  .jf-controls__row .jf-btn {
+    padding: 0 14px;
+  }
+  .jf-explorer__nav .jf-textlink {
+    margin-left: 0;
+  }
+  .jf-explorer__nav {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf *,
+  .jf *::before,
+  .jf *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* ============================================================
+   v2 · Centered hero
+   ============================================================ */
+.jf-hero {
+  position: relative;
+  min-height: 100svh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 88px var(--gutter) 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.jf-hero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: clamp(56px, 10svh, 110px) 0;
+}
+.jf-anchor--hero {
+  width: clamp(200px, min(30vw, 42svh), 430px);
+}
+.jf .jf-hero__name {
+  top: 50%;
+  width: 100%;
+  font-size: clamp(4rem, 12.5vw, 13rem);
+  white-space: normal;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+}
+.jf-hero__lines {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.jf-hero__tag {
+  font: 700 clamp(2.2rem, 4.6vw, 3.8rem) / 1 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.jf-hero__sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.jf-hero .jf-actions {
+  justify-content: center;
+}
+
+/* Easter-egg controls: invisible until a keyboard user tabs into them. */
+.jf-secret {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.jf-secret:focus-within {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  height: auto;
+  clip: auto;
+  overflow: visible;
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+}
+.jf-secret__piece {
+  display: inline-flex;
+  gap: 4px;
+}
+.jf-merge-fab,
+.jf-drag-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  z-index: 40;
+}
+.jf-drag-hint {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 14px var(--font-body);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-merge-fab,
+  .jf-drag-hint {
+    animation: jf-pop 0.5s var(--jelly-ease) both;
+  }
+}
+@keyframes jf-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6, 0.4);
+  }
+}
+@media (max-width: 860px) {
+  .jf-hero {
+    padding-top: 84px;
+  }
+  .jf-anchor--hero {
+    width: clamp(160px, min(52vw, 34svh), 290px);
+  }
+  .jf .jf-hero__name {
+    font-size: clamp(3.6rem, 23vw, 8.5rem);
+    line-height: 0.82;
+  }
+}
+
+/* ============================================================
+   v2 · Jelly skin: glossy gel surfaces that wobble on hover
+   ============================================================ */
+:root {
+  --jelly-ease: cubic-bezier(0.34, 1.9, 0.5, 1);
+  --gel-light:
+    linear-gradient(180deg, color-mix(in srgb, #fff 82%, var(--resin)) 0%, color-mix(in srgb, #fff 55%, var(--resin)) 100%);
+  --gel-dark:
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 62%, var(--resin)) 0%, var(--ink) 100%);
+  --gel-shadow-light:
+    inset 0 -7px 12px color-mix(in srgb, var(--accent) 26%, transparent),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    0 10px 22px color-mix(in srgb, var(--accent) 20%, transparent);
+  --gel-shadow-dark:
+    inset 0 -6px 12px rgba(0, 0, 0, 0.3),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    0 12px 26px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+/* Shared gel body + the specular "window" reflection on top. */
+.jf-btn,
+.jf-cta,
+.jf-round,
+.jf-menu-btn,
+.jf-wordmark,
+.jf-tabs [role='tab'],
+.jf-dock ul a[aria-current='true'],
+.jf-pill,
+.jf-interest label {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+}
+.jf-btn::before,
+.jf-cta::before,
+.jf-round::before,
+.jf-menu-btn::before,
+.jf-wordmark::before,
+.jf-tabs [role='tab']::before,
+.jf-dock ul::before,
+.jf-dock ul a[aria-current='true']::before,
+.jf-pill::before,
+.jf-interest label::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 12%;
+  right: 30%;
+  top: 7%;
+  height: 40%;
+  border-radius: 999px;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  transition: transform 0.5s var(--jelly-ease), opacity 0.3s;
+}
+.jf-btn--primary::before,
+.jf-btn--dark::before,
+.jf-cta::before,
+.jf-dock ul a[aria-current='true']::before {
+  opacity: 0.38;
+}
+.jf-pill::before {
+  opacity: 0.35;
+  height: 30%;
+}
+.jf-btn:hover::before,
+.jf-cta:hover::before,
+.jf-round:hover::before {
+  transform: translateX(18%);
+}
+
+/* Light gel */
+.jf-btn--light,
+.jf-btn--ghost,
+.jf-round,
+.jf-menu-btn,
+.jf-wordmark,
+.jf-tabs [role='tab'],
+.jf-interest label {
+  background: var(--gel-light);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: var(--ink);
+  box-shadow: var(--gel-shadow-light);
+  backdrop-filter: none;
+}
+.jf-btn--ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.28));
+}
+.jf-tabs [role='tab'] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.35));
+  box-shadow: inset 0 -4px 8px color-mix(in srgb, var(--accent) 12%, transparent), inset 0 1px 2px #fff;
+}
+.jf-tabs [role='tab'][aria-selected='true'],
+.jf-interest label.is-checked {
+  background: var(--gel-light);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--gel-shadow-light), 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Dark gel */
+.jf-btn--primary,
+.jf-cta,
+.jf-dock ul a[aria-current='true'],
+.jf-pill {
+  background: var(--gel-dark);
+  color: #fff !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 60%, transparent);
+  box-shadow: var(--gel-shadow-dark);
+}
+.jf-btn--dark {
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, var(--accent)), var(--accent));
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, #000);
+  box-shadow:
+    inset 0 -6px 12px rgba(0, 0, 0, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.4),
+    0 10px 22px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.jf-pill {
+  border-radius: 26px;
+}
+.jf-contact__actions .jf-btn--primary {
+  background: var(--gel-light);
+  color: var(--ink) !important;
+  box-shadow: var(--gel-shadow-light);
+}
+
+/* Navbar as one long gel capsule */
+.jf-dock ul {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 -6px 12px color-mix(in srgb, var(--accent) 14%, transparent),
+    inset 0 2px 2px #fff,
+    0 12px 30px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.jf-dock ul::before {
+  left: 6%;
+  right: 6%;
+  top: 4%;
+  height: 34%;
+  opacity: 0.7;
+}
+.jf-dock ul a {
+  border-radius: 999px;
+}
+
+/* The wobble: overshoot spring on the way in and out, a squash-stretch
+   jiggle on hover, and a squish when pressed. */
+.jf-btn,
+.jf-cta,
+.jf-round,
+.jf-menu-btn,
+.jf-wordmark,
+.jf-tabs [role='tab'],
+.jf-dock ul a,
+.jf-chips li,
+.jf-interest label,
+.jf-preview,
+.jf-qa summary,
+.jf-card,
+.jf-timeline li {
+  transition:
+    transform 0.55s var(--jelly-ease),
+    box-shadow 0.3s ease,
+    background 0.4s ease,
+    color 0.3s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .jf-btn:hover:not(:disabled),
+  .jf-cta:hover,
+  .jf-round:hover,
+  .jf-menu-btn:hover,
+  .jf-wordmark:hover,
+  .jf-tabs [role='tab']:hover,
+  .jf-dock ul a:hover,
+  .jf-chips li:hover,
+  .jf-interest label:hover,
+  .jf-preview:hover {
+    transform: scale(1.07);
+    animation: jf-jiggle 0.75s ease-out;
+  }
+  .jf-card:hover,
+  .jf-timeline li:hover {
+    transform: scale(1.025);
+    animation: jf-jiggle-soft 0.8s ease-out;
+  }
+  .jf-qa summary:hover {
+    transform: scale(1.015, 1.04);
+  }
+}
+.jf-btn:active:not(:disabled),
+.jf-cta:active,
+.jf-round:active,
+.jf-tabs [role='tab']:active,
+.jf-dock ul a:active,
+.jf-interest label:active {
+  transform: scale(1.1, 0.9);
+  animation: none;
+  transition-duration: 0.12s;
+}
+@keyframes jf-jiggle {
+  0% {
+    transform: scale(1, 1);
+  }
+  22% {
+    transform: scale(1.15, 0.87);
+  }
+  44% {
+    transform: scale(0.95, 1.09);
+  }
+  64% {
+    transform: scale(1.09, 0.98);
+  }
+  82% {
+    transform: scale(1.05, 1.08);
+  }
+  100% {
+    transform: scale(1.07, 1.07);
+  }
+}
+@keyframes jf-jiggle-soft {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.04, 0.98);
+  }
+  60% {
+    transform: scale(1.01, 1.035);
+  }
+  100% {
+    transform: scale(1.025, 1.025);
+  }
+}
+.jf-chips li {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+  box-shadow: inset 0 -3px 6px color-mix(in srgb, var(--accent) 12%, transparent), inset 0 1px 1px #fff;
+}
+.jf-qa,
+.jf-card,
+.jf-timeline li,
+.jf-focus {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4));
+  box-shadow: inset 0 -8px 16px color-mix(in srgb, var(--accent) 7%, transparent), inset 0 2px 2px rgba(255, 255, 255, 0.9);
+}
+.jf-qa {
+  border-radius: 28px;
+}
+
+
+/* ============================================================
+   v3 · No text selection; the page holds still while you pull
+   ============================================================ */
+.jf {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.jf img {
+  -webkit-user-drag: none;
+  pointer-events: auto;
+}
+.jf input,
+.jf textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+html.jf-pulling,
+html.jf-pulling body {
+  overscroll-behavior: none;
+  touch-action: none;
+  scroll-behavior: auto;
+}
+html.jf-pulling * {
+  cursor: grabbing !important;
+}
+/* A roomier grab zone around the hero and contact jelly, so a pull that
+   starts on its edge still grabs the jelly instead of scrolling. */
+.jf-anchor--grab::after {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  touch-action: none;
+}
+
+
+/* ============================================================
+   v4 · Header without wordmark; name embedded top-right
+   ============================================================ */
+.jf-header {
+  justify-content: flex-end;
+}
+.jf .jf-name {
+  position: absolute;
+  z-index: 2;
+  top: 122px;
+  /* Line up with the navbar's right edge, which follows the viewport, not
+     the 1440px content column. */
+  right: calc(var(--gutter) - (100vw - 100%) / 2 + 8px);
+  left: auto;
+  width: auto;
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  font: 700 clamp(3rem, 7.4vw, 7.6rem) / 0.86 var(--font-display);
+  letter-spacing: -0.04em;
+  text-align: right;
+  /* Pressed into the background: a hair darker than the canvas, lit from
+     the top-left so the edges read as a mould rather than as ink. */
+  color: color-mix(in srgb, var(--canvas) 90%, var(--accent));
+  text-shadow:
+    -2px -2px 2px rgba(255, 255, 255, 0.85),
+    2px 3px 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: color 0.5s ease;
+}
+.jf-name__word {
+  display: flex;
+}
+.jf-name__letter {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  transition:
+    transform 0.5s var(--jelly-ease),
+    filter 0.4s ease,
+    color 0.3s ease;
+  cursor: default;
+}
+@media (hover: hover) {
+  .jf-name__letter:hover {
+    color: transparent;
+    text-shadow: none;
+    background: linear-gradient(
+      170deg,
+      color-mix(in srgb, #fff 70%, var(--resin)) 0%,
+      color-mix(in srgb, #fff 18%, var(--resin)) 38%,
+      var(--resin) 62%,
+      var(--accent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--accent) 35%, transparent))
+      drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.9));
+    transform: translateY(-6px) scale(1.12);
+  }
+}
+.jf-name__letter.is-wobbling {
+  animation: jf-letter-wobble 0.85s ease-out;
+}
+@keyframes jf-letter-wobble {
+  0% {
+    transform: scale(1, 1);
+  }
+  20% {
+    transform: scale(calc(1 + 0.2 * var(--wobble, 1)), calc(1 - 0.18 * var(--wobble, 1)));
+  }
+  42% {
+    transform: scale(calc(1 - 0.08 * var(--wobble, 1)), calc(1 + 0.14 * var(--wobble, 1))) translateY(-4px);
+  }
+  62% {
+    transform: scale(calc(1 + 0.06 * var(--wobble, 1)), calc(1 - 0.04 * var(--wobble, 1)));
+  }
+  80% {
+    transform: scale(0.99, 1.03);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.jf-name__letter.is-wobbling:hover {
+  animation-name: jf-letter-wobble-up;
+}
+@keyframes jf-letter-wobble-up {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-4px) scale(1.26, 0.96);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.04, 1.2);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.15, 1.08);
+  }
+  100% {
+    transform: translateY(-6px) scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-name__letter.is-wobbling {
+    animation: none;
+  }
+}
+@media (max-width: 860px) {
+  .jf .jf-name {
+    top: 84px;
+    font-size: clamp(2.4rem, 12vw, 4.2rem);
+  }
+  .jf-hero {
+    padding-top: 150px;
+  }
+}
+
+
+/* ============================================================
+   v5 · No scrolling: a row of screens the jelly swallows and spits out
+   ============================================================ */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html {
+  scroll-behavior: auto;
+}
+.jf > main {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+/* No z-index here on purpose: content keeps layering above the jelly canvas. */
+.jf-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  visibility: hidden;
+}
+.jf-screen::-webkit-scrollbar {
+  display: none;
+}
+.jf-screen.is-active,
+.jf-screen.is-leaving {
+  visibility: visible;
+}
+.jf-screen.is-leaving {
+  pointer-events: none;
+}
+.jf-screen > .jf-hero,
+.jf-screen > .jf-section {
+  min-height: 100%;
+}
+.jf-screen > .jf-section {
+  display: grid;
+  align-content: center;
+  padding: clamp(28px, 6svh, 72px) var(--gutter) clamp(96px, 13svh, 124px);
+}
+
+/* Old screen: a quick squash, then sucked into the jelly. */
+/* New screen: pops out of its own jelly with an overshooting wobble. */
+@media (prefers-reduced-motion: no-preference) {
+  .jf-screen.is-leaving {
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    animation: jf-screen-out 0.38s cubic-bezier(0.55, 0, 0.8, 0.25) forwards;
+  }
+  .jf-screen.is-entering {
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    animation: jf-screen-in 0.82s linear 0.3s backwards;
+  }
+}
+@keyframes jf-screen-out {
+  0% {
+    transform: scale(1, 1);
+    opacity: 1;
+  }
+  28% {
+    transform: scale(1.035, 0.95);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.03, 0.06);
+    opacity: 0;
+  }
+}
+@keyframes jf-screen-in {
+  0% {
+    transform: scale(0.03, 0.05);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1);
+  }
+  36% {
+    transform: scale(1.07, 0.92);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56% {
+    transform: scale(0.955, 1.05);
+    animation-timing-function: ease-in-out;
+  }
+  74% {
+    transform: scale(1.02, 0.985);
+    animation-timing-function: ease-in-out;
+  }
+  88% {
+    transform: scale(0.995, 1.006);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+/* ---- Nav: bottom-left. Pager: bottom-right. */
+.jf-header {
+  top: auto;
+  bottom: 18px;
+  left: var(--gutter);
+  right: auto;
+  justify-content: flex-start;
+}
+.jf-pager {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+.jf-pager .jf-round {
+  width: 44px;
+  height: 44px;
+}
+.jf-round:disabled {
+  opacity: 0.3;
+  cursor: default;
+  transform: none;
+}
+.jf-pager__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jf-pager__dots li {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  transition:
+    width 0.55s var(--jelly-ease),
+    background 0.3s;
+}
+.jf-pager__dots li.is-on {
+  width: 24px;
+  background: var(--ink);
+}
+/* Easter-egg bits move clear of both corners. */
+.jf-merge-fab,
+.jf-drag-hint {
+  bottom: 92px;
+}
+
+/* ---- Name: top-left, same embedded look. */
+.jf .jf-name {
+  top: clamp(20px, 4svh, 44px);
+  left: calc(var(--gutter) - (100vw - 100%) / 2);
+  right: auto;
+  justify-items: start;
+  text-align: left;
+}
+.jf-hero {
+  padding: 40px var(--gutter) 110px;
+}
+.jf-hero__stage {
+  padding: clamp(24px, 6svh, 72px) 0;
+}
+
+/* ---- Expertise */
+.jf-expertise .jf-section-head {
+  margin-bottom: clamp(12px, 3svh, 32px);
+}
+.jf-explorer__stage {
+  min-height: clamp(300px, 46svh, 480px);
+}
+
+/* ---- Work: one build per page */
+.jf-title--sm {
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+}
+.jf-work {
+  gap: clamp(14px, 3.5svh, 36px);
+}
+.jf-work__head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.jf-work__head > div:first-child {
+  display: grid;
+  gap: 8px;
+}
+.jf-work__pager {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.jf-work__dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jf-work__dots button {
+  display: block;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 46% 54% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--blob) 52%);
+  opacity: 0.45;
+  cursor: pointer;
+  transition:
+    transform 0.5s var(--jelly-ease),
+    opacity 0.3s;
+}
+.jf-work__dots button:hover {
+  opacity: 0.85;
+  transform: scale(1.35, 1.15);
+}
+.jf-work__dots button[aria-current='true'] {
+  opacity: 1;
+  transform: scale(1.6);
+}
+.jf-chapter,
+.jf-chapter.is-flip {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+}
+.jf-chapter__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 640px);
+}
+.jf-chapter__text {
+  min-height: 0;
+  gap: 14px;
+  opacity: 1;
+}
+.jf-shot {
+  width: 100%;
+}
+.jf-shot img {
+  width: 100%;
+  max-height: 50svh;
+  object-fit: cover;
+  object-position: top;
+}
+/* The jelly perches on the screenshot's corner. */
+.jf-chapter:not(.is-bare) .jf-anchor--chapter {
+  position: absolute;
+  top: -11%;
+  left: -7%;
+  width: clamp(110px, 10vw, 160px);
+}
+.jf-chapter.is-bare .jf-anchor--chapter {
+  width: clamp(170px, 17vw, 250px);
+}
+.jf-decor--chapter {
+  top: 50%;
+}
+.jf-more {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+.jf-more__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.jf-more__title {
+  margin: 0;
+}
+.jf-anchor--more {
+  width: 88px;
+}
+.jf-more__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.jf-card__img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ---- Approach */
+.jf-approach {
+  min-height: 0;
+}
+.jf-approach__stage {
+  min-height: 0;
+}
+.jf-anchor--approach {
+  margin: clamp(40px, 8svh, 90px) 0;
+}
+
+/* ---- About: three tabs instead of one long page */
+.jf-about {
+  gap: clamp(16px, 3.5svh, 36px);
+}
+.jf-about__head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+.jf-about__head > div:nth-child(2) {
+  display: grid;
+  gap: 6px;
+}
+.jf-about__tabs {
+  margin: 0 0 0 auto;
+}
+.jf-anchor--about {
+  width: clamp(80px, 7vw, 104px);
+}
+.jf-about__panel {
+  position: relative;
+  z-index: 2;
+}
+.jf-about__intro {
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.58fr);
+  align-items: center;
+}
+.jf-portrait {
+  max-width: 320px;
+}
+.jf-facts {
+  gap: 8px;
+}
+.jf-facts > div {
+  padding-top: 8px;
+}
+.jf-velocity {
+  gap: 20px;
+}
+
+/* ---- FAQ */
+.jf-faq__side {
+  position: relative;
+  top: 0;
+}
+
+/* ---- Contact: jelly + line on the left, the form on the right */
+.jf-contact {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  justify-items: stretch;
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  text-align: left;
+}
+.jf-contact__side {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: clamp(16px, 3svh, 28px);
+}
+.jf-contact__body {
+  justify-items: start;
+  width: auto;
+}
+.jf-decor--contact {
+  top: 50%;
+}
+.jf-contact .jf-interest,
+.jf-contact .jf-social {
+  justify-content: flex-start;
+}
+.jf-footnote {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---- Small screens: the screen itself may scroll as a last resort. */
+@media (max-width: 1023px) {
+  .jf-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .jf-dock {
+    top: auto;
+    bottom: calc(100% + 10px);
+    left: 0;
+    right: auto;
+    width: min(320px, calc(100vw - 2 * var(--gutter)));
+  }
+  .jf-pager__dots {
+    display: none;
+  }
+  .jf-pager {
+    gap: 6px;
+  }
+  .jf .jf-name {
+    top: 20px;
+  }
+  .jf-hero {
+    padding-top: 150px;
+  }
+  .jf-chapter,
+  .jf-chapter.is-flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 0;
+  }
+  .jf-chapter:not(.is-bare) .jf-anchor--chapter {
+    top: -18%;
+    left: -4%;
+  }
+  .jf-chapter__visual {
+    margin-top: 36px;
+  }
+  .jf-shot img {
+    max-height: 32svh;
+  }
+  .jf-about__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jf-about__tabs {
+    margin: 0;
+  }
+  .jf-portrait {
+    max-width: 200px;
+  }
+  .jf-merge-fab,
+  .jf-drag-hint {
+    bottom: 84px;
+  }
+}
+/* Keep the keyword behind the screenshot. */
+.jf-shot {
+  position: relative;
+}
+/* Headings get focus when a screen arrives; no ring for that. */
+.jf h1[tabindex='-1']:focus,
+.jf h2[tabindex='-1']:focus {
+  outline: none;
+}
+/* Contact keyword sits behind the jelly side, clear of the form. */
+.jf-decor--contact {
+  left: 24%;
+  top: 42%;
+  font-size: clamp(4rem, 11vw, 11rem);
+}
+@media (max-width: 1023px) {
+  .jf-decor--contact {
+    left: 50%;
+    top: 18%;
+  }
+}
+
+
+/* ============================================================
+   v6 · Living home colours, roomier nav, glossy name
+   ============================================================ */
+/* Registered so ink/resin/accent fade between themes instead of snapping.
+   --canvas stays unregistered: the jelly-shaped reveal handles it. */
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #20330c;
+}
+@property --resin {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7dc23b;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3e7a12;
+}
+@property --scene-canvas {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e6f6c9;
+}
+:root {
+  transition:
+    --ink 1.2s ease,
+    --resin 1.2s ease,
+    --accent 1.2s ease,
+    --scene-canvas 1.2s ease;
+}
+/* Switching screens: colours snap to the new screen's, no cross-fade. */
+:root.jf-theme-snap {
+  transition: none !important;
+}
+
+/* ---- Bottom nav: even padding, one height for everything */
+.jf-header {
+  bottom: clamp(18px, 3.6svh, 34px);
+  align-items: center;
+}
+.jf-dock {
+  gap: 10px;
+  align-items: center;
+}
+.jf-dock ul {
+  gap: 4px;
+  padding: 6px;
+}
+.jf-dock ul a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+  line-height: 1;
+}
+.jf-cta {
+  min-height: 58px;
+  padding: 0 26px;
+  border-radius: 999px;
+  line-height: 1;
+}
+.jf-merge-fab,
+.jf-drag-hint {
+  bottom: clamp(96px, 12svh, 116px);
+}
+.jf-hero {
+  padding-bottom: clamp(100px, 13svh, 128px);
+}
+
+/* ---- Name: a clear jelly fill instead of a faint emboss */
+.jf .jf-name {
+  color: transparent;
+  text-shadow: none;
+}
+.jf .jf-name__letter {
+  background: linear-gradient(
+    172deg,
+    color-mix(in srgb, #fff 62%, var(--resin)) 0%,
+    color-mix(in srgb, #fff 12%, var(--resin)) 34%,
+    var(--resin) 58%,
+    color-mix(in srgb, var(--accent) 85%, var(--ink)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--accent) 22%, transparent))
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.85));
+}
+@media (hover: hover) {
+  .jf .jf-name__letter:hover {
+    filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--accent) 38%, transparent))
+      drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.95)) saturate(1.25);
+  }
+}
+@media (max-width: 860px) {
+  .jf-dock ul {
+    padding: 8px;
+  }
+  .jf-dock ul a {
+    min-height: 48px;
+  }
+  .jf-cta {
+    min-height: 52px;
+  }
+}
+
+
+/* ============================================================
+   v7 · Home and Expertise: name top-left, jelly top-right,
+        whatever you pull out pops up in the middle
+   ============================================================ */
+.jf-corner {
+  position: absolute;
+  z-index: 0;
+  top: clamp(28px, 6svh, 64px);
+  right: calc(var(--gutter) - (100vw - 100%) / 2 + 8px);
+}
+.jf-anchor--corner {
+  width: clamp(150px, 14vw, 220px);
+}
+.jf-hero,
+.jf-screen > .jf-expertise {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(200px, 26svh, 250px) var(--gutter) clamp(100px, 13svh, 128px);
+}
+.jf-expertise .jf-name {
+  font-size: clamp(2.6rem, 6.2vw, 6.4rem);
+}
+
+.jf-piece-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: min(100%, 760px);
+  min-height: 0;
+}
+.jf-pull-hint {
+  font: 600 clamp(1rem, 1.5vw, 1.2rem) / 1.4 var(--font-display);
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-jelly-pop {
+    animation: jf-jelly-pop 0.75s linear both;
+  }
+  .jf-piece-card__empty .jf-pull-hint {
+    animation: jf-hint-breathe 3.2s ease-in-out 1s infinite;
+  }
+}
+@keyframes jf-jelly-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2, 0.15) translateY(-40px);
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1.08, 0.9);
+    animation-timing-function: ease-in-out;
+  }
+  58% {
+    transform: scale(0.95, 1.06);
+    animation-timing-function: ease-in-out;
+  }
+  78% {
+    transform: scale(1.02, 0.985);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes jf-hint-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---- Home moments */
+.jf-moment {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.jf-moment.has-photo {
+  grid-template-columns: auto minmax(0, 280px);
+  align-items: center;
+  justify-items: start;
+  gap: clamp(20px, 3vw, 40px);
+  text-align: left;
+}
+.jf-moment__photo {
+  width: clamp(200px, min(22vw, 40svh), 320px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 38% 46% 40% 44% / 34% 36% 42% 40%;
+  border: 6px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 30px 60px color-mix(in srgb, var(--accent) 24%, transparent),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  background: #fff;
+}
+.jf-moment__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jf-moment__text {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+}
+.jf-moment__title {
+  font: 700 clamp(1.8rem, 3.4vw, 3rem) / 1.02 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.jf-moment__line {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---- Expertise piece */
+.jf-skill {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  max-width: 640px;
+}
+.jf-skill__lead {
+  font: 650 clamp(1.4rem, 2.6vw, 2.2rem) / 1.12 var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.jf-skill .jf-chips {
+  justify-content: center;
+}
+.jf-skill__proof {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .jf-corner {
+    top: 20px;
+  }
+  .jf-anchor--corner {
+    width: clamp(110px, 28vw, 150px);
+  }
+  .jf .jf-hero__name {
+    max-width: calc(100% - 150px);
+  }
+  .jf-hero,
+  .jf-screen > .jf-expertise {
+    padding-top: 190px;
+  }
+  .jf-moment.has-photo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .jf-moment__photo {
+    width: min(58vw, 240px);
+  }
+}
+/* Toy feedback lives bottom-right, opposite the nav. */
+.jf-merge-fab,
+.jf-drag-hint {
+  left: auto;
+  right: var(--gutter);
+  translate: none;
+  bottom: clamp(18px, 3.6svh, 34px);
+}
+.jf-merge-fab {
+  min-height: 58px;
+  padding: 0 26px;
+  border-radius: 999px;
+}
+.jf-anchor--corner {
+  width: clamp(160px, 15vw, 240px);
+}
+@media (max-width: 860px) {
+  .jf-merge-fab,
+  .jf-drag-hint {
+    bottom: 84px;
+  }
+  .jf-anchor--corner {
+    width: clamp(110px, 28vw, 150px);
+  }
+}
+.jf .jf-merge-fab {
+  position: fixed;
+  z-index: 40;
+}
+/* Expertise words flow on one or two lines ("AI & AGENTS"), not one per line. */
+.jf-expertise .jf-name {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.22em;
+  max-width: min(52vw, 760px);
+}
+
+
+/* ============================================================
+   v8 · Floating jellies, focus, and the little sorting helper
+   ============================================================ */
+.jf-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.jf-field__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.jf-field__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: radial-gradient(circle at 50% 52%, transparent 0 18%, color-mix(in srgb, var(--canvas) 55%, transparent) 70%);
+  animation: jf-fade-in 0.35s ease both;
+}
+@keyframes jf-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* One floating piece. JS owns the outer transform; CSS owns the gel. */
+.jf-float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  will-change: transform;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+.jf-float:active {
+  cursor: grabbing;
+}
+.jf-field.has-focus .jf-float:not(.is-focused) {
+  opacity: 0.5;
+  filter: saturate(0.7);
+}
+.jf-float.is-focused {
+  z-index: 3;
+  cursor: default;
+}
+.jf-blob {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 46% 54% 51% 49% / 52% 46% 54% 48%;
+  background:
+    radial-gradient(120% 90% at 30% 18%, rgba(255, 255, 255, 0.85) 0 14%, transparent 42%),
+    linear-gradient(170deg, color-mix(in srgb, #fff 45%, var(--c)) 0%, var(--c) 58%, var(--c2) 100%);
+  box-shadow:
+    inset 0 -10px 22px color-mix(in srgb, var(--c2) 45%, transparent),
+    inset 0 3px 3px rgba(255, 255, 255, 0.75),
+    0 18px 34px color-mix(in srgb, var(--c2) 28%, transparent);
+  color: #fff;
+  transition:
+    border-radius 0.6s var(--jelly-ease),
+    padding 0.5s var(--jelly-ease);
+}
+/* Specular "window" on the gel. */
+.jf-blob::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 14%;
+  top: 7%;
+  width: 34%;
+  height: 16%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-blob {
+    animation: jf-morph 7s ease-in-out infinite alternate;
+  }
+  .jf-float:nth-child(3n) .jf-blob {
+    animation-duration: 8.5s;
+    animation-delay: -2s;
+  }
+  .jf-float:nth-child(3n + 1) .jf-blob {
+    animation-duration: 6.2s;
+    animation-delay: -4s;
+  }
+  @media (hover: hover) {
+    .jf-float:not(.is-focused):hover .jf-blob {
+      animation:
+        jf-jiggle 0.7s var(--jelly-ease),
+        jf-morph 7s ease-in-out infinite alternate;
+    }
+  }
+}
+@keyframes jf-morph {
+  0% {
+    border-radius: 46% 54% 51% 49% / 52% 46% 54% 48%;
+  }
+  50% {
+    border-radius: 56% 44% 45% 55% / 45% 55% 46% 54%;
+  }
+  100% {
+    border-radius: 42% 58% 57% 43% / 56% 43% 57% 44%;
+  }
+}
+
+/* Home: photos and facts */
+.jf-mo--photo .jf-mo__img {
+  position: relative;
+  width: clamp(96px, 8.4vw, 132px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: inherit;
+  transition: width 0.55s var(--jelly-ease);
+}
+.jf-mo--photo .jf-mo__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.jf-float:has(.jf-mo--photo) .jf-blob {
+  padding: 6px;
+}
+.jf-mo--fact {
+  display: grid;
+  gap: 8px;
+  max-width: 170px;
+  padding: 22px 24px;
+  text-align: center;
+  transition: max-width 0.55s var(--jelly-ease);
+}
+.jf-mo__title {
+  font: 700 15px/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--c2) 60%, transparent);
+}
+.jf-mo__line {
+  font-size: 15px;
+  line-height: 1.45;
+  opacity: 0.95;
+}
+/* Up close */
+.jf-float.is-focused .jf-mo--photo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 250px);
+  align-items: center;
+  gap: 22px;
+  padding-right: 26px;
+}
+.jf-float.is-focused .jf-mo__img {
+  width: clamp(200px, min(20vw, 40svh), 300px);
+}
+.jf-float.is-focused .jf-mo__title {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+.jf-float.is-focused .jf-mo--fact {
+  max-width: 380px;
+  padding: 38px 40px;
+}
+.jf-mo__text {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  animation: jf-fade-in 0.4s ease 0.15s both;
+}
+
+/* Expertise pieces */
+.jf-skill__name {
+  padding: 18px 22px;
+  font: 700 15px/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--c2) 60%, transparent);
+}
+.jf-float .jf-skill {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 440px;
+  padding: 34px 38px;
+  text-align: center;
+  animation: jf-fade-in 0.4s ease 0.1s both;
+}
+.jf-float .jf-skill .jf-skill__name {
+  padding: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+}
+.jf-float .jf-skill__lead {
+  font: 600 17px/1.35 var(--font-body);
+  letter-spacing: 0;
+}
+.jf-float .jf-chips li {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--c2);
+}
+.jf-float .jf-skill__proof {
+  color: rgba(255, 255, 255, 0.92);
+}
+.jf-float .jf-skill__proof a {
+  color: #fff;
+}
+
+/* ---- The helper: hides off the left edge, peeks in when it gets messy */
+.jf-buddy {
+  --buddy-1: color-mix(in srgb, #eef3ff 72%, var(--resin));
+  --buddy-2: color-mix(in srgb, var(--accent) 70%, #1d2140);
+  --lx: 0.6;
+  --ly: 0;
+  position: absolute;
+  z-index: 4;
+  left: calc(-1 * (100vw - 100%) / 2);
+  top: 44%;
+  width: clamp(120px, 10vw, 156px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;
+  transform: translateX(-120%) rotate(-8deg);
+  transition: transform 0.9s var(--jelly-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.jf-buddy.is-out {
+  pointer-events: auto;
+  transform: translateX(-14%) rotate(4deg);
+  transition-delay: 0.45s;
+}
+.jf-buddy.is-happy {
+  transform: translateX(-8%) rotate(0deg);
+}
+.jf-buddy__art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--buddy-2) 35%, transparent));
+}
+.jf-buddy__eyes {
+  transform: translate(calc(var(--lx) * 5px), calc(var(--ly) * 4px));
+  transition: transform 0.25s ease-out;
+}
+.jf-buddy__closed {
+  display: none;
+}
+.jf-buddy.is-happy .jf-buddy__open {
+  display: none;
+}
+.jf-buddy.is-happy .jf-buddy__closed {
+  display: inline;
+}
+.jf-buddy__hand {
+  transform-box: fill-box;
+  transform-origin: 0% 60%;
+}
+.jf-buddy__sprout {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.jf-buddy__body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-buddy__open {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: jf-blink 4.6s infinite;
+  }
+  .jf-buddy.is-out .jf-buddy__hand {
+    animation: jf-wave 1.6s ease-in-out infinite;
+  }
+  .jf-buddy__sprout {
+    animation: jf-sway 3.4s ease-in-out infinite;
+  }
+  .jf-buddy__body {
+    animation: jf-breathe 2.8s ease-in-out infinite;
+  }
+  .jf-buddy:hover .jf-buddy__body {
+    animation: jf-jiggle 0.7s var(--jelly-ease);
+  }
+  .jf-buddy.is-happy .jf-buddy__body {
+    animation: jf-hop 0.6s var(--jelly-ease) 2;
+  }
+}
+@keyframes jf-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes jf-wave {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(22deg) translateY(-6px);
+  }
+}
+@keyframes jf-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes jf-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.03, 0.97);
+  }
+}
+@keyframes jf-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  60% {
+    transform: translateY(-14px) scale(0.94, 1.08);
+  }
+}
+
+/* Thought cloud */
+.jf-buddy__thought {
+  position: absolute;
+  left: 62%;
+  bottom: 92%;
+  width: max-content;
+  max-width: 220px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 12px 30px color-mix(in srgb, var(--buddy-2) 18%, transparent),
+    -18px -6px 0 -6px rgba(255, 255, 255, 0.94),
+    22px -8px 0 -8px rgba(255, 255, 255, 0.94);
+  color: #1d2140;
+  font: 650 14.5px/1.25 var(--font-display);
+  text-align: left;
+  opacity: 0;
+  transform: scale(0.4) translateY(14px);
+  transform-origin: 10% 100%;
+  transition:
+    opacity 0.3s ease,
+    transform 0.6s var(--jelly-ease);
+}
+/* The two little puffs trailing down to its head. */
+.jf-buddy__thought::before,
+.jf-buddy__thought::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+}
+.jf-buddy__thought::before {
+  left: 8px;
+  bottom: -14px;
+  width: 16px;
+  height: 16px;
+}
+.jf-buddy__thought::after {
+  left: -4px;
+  bottom: -28px;
+  width: 9px;
+  height: 9px;
+}
+.jf-buddy.is-out .jf-buddy__thought {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1.1s;
+}
+.jf-buddy.is-happy .jf-buddy__thought {
+  transition-delay: 0s;
+}
+.jf-buddy:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 40%;
+}
+/* Photos are jelly too: the picture itself is blob-shaped and breathes. */
+.jf-float:has(.jf-mo--photo) .jf-blob {
+  padding: 7px;
+}
+.jf-mo--photo .jf-mo__img {
+  border-radius: 46% 54% 51% 49% / 52% 46% 54% 48%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-mo--photo .jf-mo__img {
+    animation: jf-morph 7s ease-in-out infinite alternate;
+  }
+}
+.jf-float.is-focused:has(.jf-mo--photo) .jf-blob {
+  border-radius: 40px;
+  animation: none;
+}
+.jf-buddy {
+  width: clamp(140px, 11.5vw, 180px);
+}
+/* Up close the card stays gel: a wide blob whose edges keep breathing. */
+.jf-float.is-focused .jf-blob,
+.jf-float.is-focused:has(.jf-mo--photo) .jf-blob {
+  border-radius: 70px 96px 82px 104px / 84px 72px 98px 78px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-float.is-focused .jf-blob,
+  .jf-float.is-focused:has(.jf-mo--photo) .jf-blob {
+    animation: jf-morph-wide 5s ease-in-out infinite alternate;
+  }
+}
+@keyframes jf-morph-wide {
+  0% {
+    border-radius: 70px 96px 82px 104px / 84px 72px 98px 78px;
+  }
+  100% {
+    border-radius: 98px 74px 104px 80px / 72px 94px 76px 100px;
+  }
+}
+.jf-float.is-focused .jf-blob::before {
+  opacity: 0.45;
+  left: 52%;
+  width: 30%;
+}
+
+
+/* ============================================================
+   v9 · No navbar: little guides on the edges lead the way;
+        the sorter pops up from the bottom (or hangs from the top)
+   ============================================================ */
+.jf-buddy,
+.jf-guide {
+  --buddy-1: color-mix(in srgb, #eef3ff 72%, var(--resin));
+  --buddy-2: color-mix(in srgb, var(--accent) 70%, #1d2140);
+  --lx: 0;
+  --ly: 0;
+}
+
+/* ---- Guides */
+.jf-guide {
+  position: fixed;
+  z-index: 50;
+  top: 54%;
+  width: clamp(96px, 7.6vw, 128px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;
+  transition: transform 0.9s var(--jelly-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.jf-guide.is-out {
+  pointer-events: auto;
+}
+.jf-guide--left {
+  left: 0;
+  transform: translate(-120%, -50%);
+}
+.jf-guide--left.is-out {
+  transform: translate(-30%, -50%) rotate(7deg);
+}
+.jf-guide--right {
+  right: 0;
+  transform: translate(120%, -50%);
+}
+.jf-guide--right.is-out {
+  transform: translate(30%, -50%) rotate(-7deg);
+}
+@media (hover: hover) {
+  .jf-guide--left.is-out:hover {
+    transform: translate(-14%, -50%) rotate(2deg);
+  }
+  .jf-guide--right.is-out:hover {
+    transform: translate(14%, -50%) rotate(-2deg);
+  }
+  .jf-guide:hover .jf-buddy__open {
+    display: none;
+  }
+  .jf-guide:hover .jf-buddy__closed {
+    display: inline;
+  }
+}
+.jf-guide--right .jf-guide__art {
+  transform: scaleX(-1);
+}
+.jf-critter {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--buddy-2) 35%, transparent));
+}
+.jf-guide__thought {
+  position: absolute;
+  bottom: 96%;
+  width: max-content;
+  max-width: 200px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 12px 30px color-mix(in srgb, var(--buddy-2) 18%, transparent),
+    -16px -6px 0 -6px rgba(255, 255, 255, 0.94),
+    20px -8px 0 -8px rgba(255, 255, 255, 0.94);
+  color: #1d2140;
+  font: 600 13px/1.3 var(--font-body);
+  text-align: left;
+}
+.jf-guide__thought b {
+  display: block;
+  font: 700 15px/1.2 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.jf-guide--left .jf-guide__thought {
+  left: 58%;
+  transform-origin: 0% 100%;
+}
+.jf-guide--right .jf-guide__thought {
+  right: 58%;
+  text-align: right;
+  transform-origin: 100% 100%;
+}
+.jf-guide__thought::before,
+.jf-guide__thought::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+}
+.jf-guide__thought::before {
+  bottom: -13px;
+  width: 15px;
+  height: 15px;
+}
+.jf-guide__thought::after {
+  bottom: -26px;
+  width: 8px;
+  height: 8px;
+}
+.jf-guide--left .jf-guide__thought::before {
+  left: 10px;
+}
+.jf-guide--left .jf-guide__thought::after {
+  left: -2px;
+}
+.jf-guide--right .jf-guide__thought::before {
+  right: 10px;
+}
+.jf-guide--right .jf-guide__thought::after {
+  right: -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-guide__thought {
+    animation: jf-cloud-pop 0.7s var(--jelly-ease) 0.6s both;
+  }
+  .jf-guide.is-out .jf-buddy__hand {
+    animation: jf-wave 1.6s ease-in-out infinite;
+  }
+  .jf-guide:hover .jf-buddy__body {
+    animation: jf-jiggle 0.7s var(--jelly-ease);
+  }
+}
+@keyframes jf-cloud-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) translateY(12px);
+  }
+}
+.jf-guide:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 40%;
+}
+
+/* ---- Sorter: from the bottom edge, or hanging from the top */
+.jf-buddy,
+.jf-buddy.jf-buddy--bottom {
+  left: 50%;
+  top: auto;
+  bottom: 0;
+  transform: translate(-50%, 125%);
+  transition-delay: 0s;
+}
+.jf-buddy.is-out {
+  transform: translate(-50%, 34%);
+  transition-delay: 0.45s;
+}
+.jf-buddy.is-happy {
+  transform: translate(-50%, 24%);
+}
+.jf-buddy.jf-buddy--top {
+  top: 0;
+  bottom: auto;
+  transform: translate(-50%, -125%);
+}
+.jf-buddy--top.is-out {
+  transform: translate(-50%, -34%);
+}
+.jf-buddy--top.is-happy {
+  transform: translate(-50%, -24%);
+}
+.jf-buddy--top .jf-buddy__art {
+  transform: rotate(180deg);
+}
+/* Upside down, so its eyes look the other way round. */
+.jf-buddy--top .jf-buddy__eyes {
+  transform: translate(calc(var(--lx) * -5px), calc(var(--ly) * -4px));
+}
+.jf-buddy .jf-buddy__thought {
+  left: 64%;
+  bottom: 74%;
+}
+.jf-buddy--top .jf-buddy__thought {
+  top: 74%;
+  bottom: auto;
+  transform-origin: 10% 0%;
+}
+.jf-buddy--top .jf-buddy__thought::before {
+  top: -14px;
+  bottom: auto;
+}
+.jf-buddy--top .jf-buddy__thought::after {
+  top: -28px;
+  bottom: auto;
+}
+
+@media (max-width: 860px) {
+  .jf-guide {
+    width: 84px;
+    top: 62%;
+  }
+  .jf-guide__thought {
+    max-width: 150px;
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+  .jf-guide__thought b {
+    font-size: 13px;
+  }
+}
+.jf-guide {
+  width: clamp(120px, 9.4vw, 156px);
+}
+.jf-guide--left.is-out {
+  transform: translate(-20%, -50%) rotate(7deg);
+}
+.jf-guide--right.is-out {
+  transform: translate(20%, -50%) rotate(-7deg);
+}
+@media (hover: hover) {
+  .jf-guide--left.is-out:hover {
+    transform: translate(-6%, -50%) rotate(2deg);
+  }
+  .jf-guide--right.is-out:hover {
+    transform: translate(6%, -50%) rotate(-2deg);
+  }
+}
+.jf-guide__thought {
+  font-size: 14px;
+}
+.jf-guide__thought b {
+  font-size: 17px;
+}
+@media (max-width: 860px) {
+  .jf-guide {
+    width: 92px;
+  }
+}
+
+
+/* ============================================================
+   v10 · The sorter: a fuzzy little thing that flies in, hums and
+         drifts about until you ask it to tidy up
+   ============================================================ */
+.jf-sorter {
+  --face: 1;
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: clamp(118px, 9vw, 150px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.jf-sorter:not(.is-out) {
+  pointer-events: none;
+}
+.jf-sorter__body {
+  display: block;
+  transform: scaleX(var(--face));
+  transition: transform 0.45s var(--jelly-ease);
+}
+.jf-sorter__art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 20px rgba(90, 59, 46, 0.22));
+}
+.jf-sorter__ears,
+.jf-sorter__arm,
+.jf-sorter__foot,
+.jf-sorter__mouth {
+  transform-box: fill-box;
+}
+.jf-sorter__ears {
+  transform-origin: 50% 100%;
+}
+.jf-sorter__arm--l {
+  transform-origin: 100% 30%;
+}
+.jf-sorter__arm--r {
+  transform-origin: 0% 30%;
+}
+.jf-sorter__foot {
+  transform-origin: 50% 0%;
+}
+.jf-sorter__mouth {
+  transform-origin: 50% 0%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-sorter__mouth {
+    animation: jf-sing 0.9s ease-in-out infinite;
+  }
+  .jf-sorter__ears {
+    animation: jf-ears 2.4s ease-in-out infinite;
+  }
+  .jf-sorter__arm--l {
+    animation: jf-flap-l 0.5s ease-in-out infinite alternate;
+  }
+  .jf-sorter__arm--r {
+    animation: jf-flap-r 0.5s ease-in-out infinite alternate;
+  }
+  .jf-sorter__foot {
+    animation: jf-dangle 1.4s ease-in-out infinite;
+  }
+  .jf-sorter__foot--b {
+    animation-delay: -0.7s;
+  }
+  .jf-sorter:hover .jf-sorter__body {
+    animation: jf-jiggle 0.7s var(--jelly-ease);
+  }
+  .jf-sorter.is-happy .jf-sorter__body {
+    animation: jf-twirl 0.9s var(--jelly-ease);
+  }
+}
+@keyframes jf-sing {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  30% {
+    transform: scaleY(1);
+  }
+  55% {
+    transform: scaleY(0.7);
+  }
+  75% {
+    transform: scaleY(0.95);
+  }
+}
+@keyframes jf-ears {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes jf-flap-l {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+@keyframes jf-flap-r {
+  from {
+    transform: rotate(14deg);
+  }
+  to {
+    transform: rotate(-18deg);
+  }
+}
+@keyframes jf-dangle {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes jf-twirl {
+  0% {
+    transform: scaleX(var(--face)) rotate(0deg);
+  }
+  60% {
+    transform: scaleX(var(--face)) rotate(360deg) scale(1.12);
+  }
+  100% {
+    transform: scaleX(var(--face)) rotate(360deg);
+  }
+}
+
+/* Notes drifting up out of its mouth. */
+.jf-sorter__notes {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  pointer-events: none;
+}
+.jf-sorter__notes span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: color-mix(in srgb, var(--accent) 80%, #5a3b2e);
+  font: 700 22px/1 var(--font-body);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-sorter.is-out .jf-sorter__notes span {
+    animation: jf-note 2.4s ease-out infinite;
+  }
+  .jf-sorter__notes span:nth-child(1) {
+    --dx: 46px;
+    --rot: 18deg;
+  }
+  .jf-sorter__notes span:nth-child(2) {
+    --dx: -40px;
+    --rot: -16deg;
+    animation-delay: 0.8s !important;
+    font-size: 26px;
+  }
+  .jf-sorter__notes span:nth-child(3) {
+    --dx: 20px;
+    --rot: 10deg;
+    animation-delay: 1.6s !important;
+    font-size: 18px;
+  }
+}
+@keyframes jf-note {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), -110px) rotate(var(--rot)) scale(1.1);
+  }
+}
+
+/* The little tag beside it. */
+.jf-sorter__tag {
+  position: absolute;
+  left: 88%;
+  top: 30%;
+  width: max-content;
+  max-width: 170px;
+  padding: 10px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fffaf3;
+  border: 2px solid #5a3b2e;
+  box-shadow: 0 10px 24px rgba(90, 59, 46, 0.18);
+  color: #3d2a20;
+  font: 650 13.5px/1.3 var(--font-display);
+  text-align: left;
+  transform: rotate(-4deg);
+  transform-origin: 0% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-sorter.is-out .jf-sorter__tag {
+    animation: jf-cloud-pop 0.7s var(--jelly-ease) 0.8s both;
+  }
+  .jf-sorter.is-happy .jf-sorter__tag {
+    animation: jf-cloud-pop 0.5s var(--jelly-ease) both;
+  }
+}
+.jf-sorter:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 40%;
+}
+@media (max-width: 860px) {
+  .jf-sorter {
+    width: 100px;
+  }
+  .jf-sorter__tag {
+    max-width: 130px;
+    font-size: 12px;
+  }
+}
+.jf-sorter[data-side='left'] .jf-sorter__tag {
+  left: auto;
+  right: 88%;
+  border-radius: 14px 14px 4px 14px;
+  transform: rotate(4deg);
+  transform-origin: 100% 100%;
+}
+.jf-sorter__notes span {
+  color: #5a3b2e;
+  font-size: 26px;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+.jf-sorter__notes span:nth-child(2) {
+  font-size: 30px;
+}
+.jf-sorter__notes span:nth-child(3) {
+  font-size: 22px;
+}
+/* Side view: the art faces right; --face flips it to face where it's going. */
+.jf-sorter__body {
+  transition: transform 0.5s var(--jelly-ease);
+}
+.jf-sorter__notes {
+  left: calc(50% + var(--face) * 22%);
+  top: 56%;
+  transition: left 0.5s var(--jelly-ease);
+}
+.jf-sorter__arm--front {
+  transform-origin: 0% 40%;
+}
+.jf-sorter__arm--back {
+  transform-origin: 100% 40%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-sorter__arm--front {
+    animation: jf-flap-r 0.55s ease-in-out infinite alternate;
+  }
+  .jf-sorter__arm--back {
+    animation: jf-flap-l 0.55s ease-in-out infinite alternate;
+  }
+}
+/* Tag rides above it on the bottom line, below it on the top line. */
+.jf-sorter__tag,
+.jf-sorter[data-side='left'] .jf-sorter__tag {
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: 100%;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  text-align: center;
+  transform: translateX(-50%) rotate(-2deg);
+  transform-origin: 50% 100%;
+}
+.jf-sorter[data-edge='top'] .jf-sorter__tag {
+  top: 100%;
+  bottom: auto;
+  margin: 8px 0 0;
+  transform-origin: 50% 0%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-sorter.is-out .jf-sorter__tag {
+    animation: jf-tag-pop 0.7s var(--jelly-ease) 0.9s both;
+  }
+  .jf-sorter.is-happy .jf-sorter__tag {
+    animation: jf-tag-pop 0.5s var(--jelly-ease) both;
+  }
+}
+@keyframes jf-tag-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.3);
+  }
+}
+/* The art is drawn facing left, so it is mirrored when heading right. */
+.jf-sorter__body {
+  transform: scaleX(calc(var(--face) * -1));
+}
+.jf-sorter__notes {
+  left: calc(50% + var(--face) * 10%);
+  top: 50%;
+}
+.jf-sorter__mouth {
+  transform-origin: 50% 0%;
+}
+.jf-sorter__art {
+  filter: drop-shadow(0 14px 16px rgba(74, 42, 34, 0.2));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-sorter__arm--l,
+  .jf-sorter__arm--r {
+    animation: jf-hand-wiggle 0.9s ease-in-out infinite alternate;
+  }
+  .jf-sorter__arm--r {
+    animation-delay: -0.45s;
+  }
+  .jf-sorter.is-happy .jf-sorter__body {
+    animation: jf-twirl-l 0.9s var(--jelly-ease);
+  }
+}
+.jf-sorter__arm--l {
+  transform-origin: 100% 0%;
+}
+.jf-sorter__arm--r {
+  transform-origin: 0% 0%;
+}
+@keyframes jf-hand-wiggle {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+@keyframes jf-twirl-l {
+  0% {
+    transform: scaleX(calc(var(--face) * -1)) rotate(0deg);
+  }
+  60% {
+    transform: scaleX(calc(var(--face) * -1)) rotate(360deg) scale(1.1);
+  }
+  100% {
+    transform: scaleX(calc(var(--face) * -1)) rotate(360deg);
+  }
+}
+
+/* ---------- v11: the slicer (Easter egg: chops the jelly open) ---------- */
+.jf-slicer {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  pointer-events: none;
+}
+.jf-slicer__bot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(180px, 13vw, 230px);
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+.jf-slicer__art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  transform: scaleX(var(--face, 1));
+  transition: transform 0.25s var(--jelly-ease, ease);
+  filter: drop-shadow(0 8px 12px rgba(20, 22, 40, 0.3));
+}
+.jf-slicer__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.jf-slicer__rope {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 1px;
+  transform-origin: 0 0;
+  background: linear-gradient(rgba(30, 34, 56, 0.25), rgba(30, 34, 56, 0.75));
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.7);
+  will-change: transform;
+}
+.jf-slicer[data-mode='jump'] .jf-slicer__rope {
+  display: none;
+}
+.jf-slicer__arm {
+  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* Shoulder pivots, from the art's coordinates (400 x 500 canvas). */
+.jf-slicer__arm--front {
+  transform-origin: 57% 29.2%;
+}
+.jf-slicer__arm--back {
+  transform-origin: 44.5% 32.8%;
+}
+/* Wind up: both hands swing up high. */
+.jf-slicer.is-wind .jf-slicer__arm--front {
+  transform: rotate(160deg);
+}
+.jf-slicer.is-wind .jf-slicer__arm--back {
+  transform: rotate(130deg);
+}
+/* Chop: two fast swings forward and down into the jelly. */
+.jf-slicer.is-chop .jf-slicer__arm {
+  transition: none;
+  animation: jf-chop-front 0.5s cubic-bezier(0.7, 0, 0.3, 1) 2;
+}
+.jf-slicer.is-chop .jf-slicer__arm--back {
+  animation-name: jf-chop-back;
+  animation-delay: 0.06s;
+}
+@keyframes jf-chop-front {
+  0% { transform: rotate(160deg); }
+  30% { transform: rotate(70deg); }
+  100% { transform: rotate(160deg); }
+}
+@keyframes jf-chop-back {
+  0% { transform: rotate(130deg); }
+  30% { transform: rotate(30deg); }
+  100% { transform: rotate(130deg); }
+}
+.jf-slicer.is-cheer .jf-slicer__arm--front {
+  transform: rotate(185deg);
+}
+.jf-slicer.is-cheer .jf-slicer__arm--back {
+  transform: rotate(150deg);
+}
+.jf-slicer__tag {
+  position: absolute;
+  right: calc(100% - 4px);
+  top: 18%;
+  white-space: nowrap;
+  padding: 6px 11px;
+  transform-origin: 100% 50%;
+  border-radius: 14px;
+  font: 600 13px/1.2 var(--jf-font, system-ui), sans-serif;
+  color: #1e2238;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(20, 22, 40, 0.18);
+  opacity: 0;
+  scale: 0.8;
+  transition: opacity 0.2s, scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.jf-slicer.is-wind .jf-slicer__tag,
+.jf-slicer.is-cheer .jf-slicer__tag {
+  opacity: 1;
+  scale: 1;
+}
+.jf-slicer__slash {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.jf-slicer__slash i {
+  position: absolute;
+  left: -110px;
+  top: -3px;
+  width: 220px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent, #fff 30%, #fff 70%, transparent);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
+  transform: rotate(-32deg) scaleX(0);
+  opacity: 0;
+  animation: jf-slash 0.42s ease-out forwards;
+}
+.jf-slicer__slash i:nth-child(2) {
+  transform: rotate(32deg) scaleX(0);
+  animation-name: jf-slash-2;
+  animation-delay: 0.5s;
+}
+@keyframes jf-slash {
+  0% { opacity: 1; transform: rotate(-32deg) scaleX(0); }
+  40% { opacity: 1; transform: rotate(-32deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(-32deg) scaleX(1.1); }
+}
+@keyframes jf-slash-2 {
+  0% { opacity: 1; transform: rotate(32deg) scaleX(0); }
+  40% { opacity: 1; transform: rotate(32deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(32deg) scaleX(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-slicer {
+    display: none;
+  }
+}
+
+/* ---------- v12: home backdrop, a faint gothic city ---------- */
+.jf-city {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--ink);
+  transition: color 1.2s ease;
+}
+.jf-city svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.jf-city__shaft {
+  opacity: 0.5;
+}
+.jf-city__far {
+  opacity: 0.05;
+}
+.jf-city__mass {
+  opacity: 0.06;
+}
+.jf-city__mid {
+  opacity: 0.12;
+}
+.jf-city__near {
+  opacity: 0.13;
+}
+.jf-city__lights {
+  opacity: 0.55;
+}
+.jf-city__lights circle:nth-child(-n + 3) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jf-lamp 3.6s ease-in-out infinite alternate;
+}
+@keyframes jf-lamp {
+  to {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-city__lights circle {
+    animation: none;
+  }
+}
+
+/* ---------- v13: contact backdrop, a faint overgrown grove ---------- */
+.jf-contact {
+  position: relative;
+}
+.jf-grove__wanderer {
+  opacity: 0.2;
+}
+.jf-grove__water {
+  opacity: 0.5;
+}
+.jf-grove__flies circle {
+  opacity: 0.2;
+  animation: jf-firefly 3s ease-in-out infinite alternate;
+}
+@keyframes jf-firefly {
+  to {
+    opacity: 0.85;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-grove__flies circle {
+    animation: none;
+  }
+}
+
+/* ---------- v14: contact is just the grove, the wanderer and its thought ---------- */
+.jf .jf-contact {
+  display: block;
+  max-width: none;
+  padding: 0;
+  min-height: 100svh;
+}
+.jf-grove__stage {
+  position: absolute;
+  inset: 0;
+}
+.jf-wanderer {
+  position: absolute;
+  left: var(--pier-x, 80%);
+  top: var(--pier-y, 85%);
+  width: clamp(96px, 8vw, 124px);
+  translate: -50% -96%;
+  pointer-events: auto;
+}
+.jf-wanderer__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(20, 10, 30, 0.28));
+  animation: jf-breathe 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes jf-breathe {
+  50% {
+    transform: scale(1.015, 0.985);
+  }
+}
+.jf-wanderer__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jf-blink 4.6s infinite;
+}
+@keyframes jf-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+.jf-wanderer__lantern {
+  filter: drop-shadow(0 0 8px #fff3b0);
+}
+
+/* The thought cloud: a puffy bubble above and to the left of its head. */
+.jf-thought {
+  position: absolute;
+  right: 40%;
+  bottom: calc(100% + 34px);
+  width: min(440px, calc(var(--pier-x, 80vw) - 24px));
+  margin: 0;
+  padding: 22px 22px 18px;
+  border-radius: 46px 52px 44px 56px / 40px 46px 42px 48px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 18px 40px rgba(30, 14, 40, 0.18),
+    -34px -10px 0 -18px rgba(255, 255, 255, 0.94),
+    40px -16px 0 -20px rgba(255, 255, 255, 0.94);
+  animation: jf-thought-float 5s ease-in-out infinite;
+}
+.jf-thought::before,
+.jf-thought::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+}
+.jf-thought::before {
+  width: 46%;
+  height: 70%;
+  top: -16%;
+  left: 10%;
+}
+.jf-thought::after {
+  width: 40%;
+  height: 64%;
+  top: -12%;
+  right: 8%;
+}
+@keyframes jf-thought-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.jf-thought__text {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 92px;
+  padding: 2px 44px 4px 2px;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: #1d1230;
+  font: 500 16px/1.45 inherit;
+  font-family: inherit;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.jf-thought__text::placeholder {
+  color: color-mix(in srgb, #1d1230 45%, transparent);
+}
+.jf-thought:focus-within {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 18px 40px rgba(30, 14, 40, 0.18),
+    -34px -10px 0 -18px rgba(255, 255, 255, 0.94),
+    40px -16px 0 -20px rgba(255, 255, 255, 0.94);
+}
+.jf-thought__send {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.18s var(--jelly-ease, ease), opacity 0.18s, background 0.18s;
+}
+.jf-thought__send svg {
+  width: 18px;
+  height: 18px;
+}
+.jf-thought__send:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.06);
+}
+.jf-thought__send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.jf-thought__send:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+/* The little puffs trailing down to its head. */
+.jf-thought__puff {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 14px rgba(30, 14, 40, 0.14);
+}
+.jf-thought__puff--1 {
+  width: 26px;
+  height: 22px;
+  right: -12px;
+  bottom: -20px;
+}
+.jf-thought__puff--2 {
+  width: 16px;
+  height: 14px;
+  right: -30px;
+  bottom: -42px;
+}
+.jf-thought__puff--3 {
+  width: 10px;
+  height: 9px;
+  right: -42px;
+  bottom: -58px;
+}
+@media (max-width: 640px) {
+  .jf-thought {
+    width: min(320px, calc(100vw - 40px));
+    right: -10%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-wanderer__art,
+  .jf-wanderer__eyes,
+  .jf-thought {
+    animation: none;
+  }
+}
+
+/* ---------- v15: the thought cloud is one shape, the text lives inside it ---------- */
+.jf .jf-thought {
+  width: min(460px, calc(var(--pier-x, 80vw) - 24px));
+  aspect-ratio: 440 / 200;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.jf .jf-thought::before,
+.jf .jf-thought::after {
+  content: none;
+}
+.jf .jf-thought:focus-within {
+  box-shadow: none;
+}
+.jf-thought__cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 22px rgba(30, 14, 40, 0.16));
+}
+.jf-thought__cloud path {
+  fill: rgba(255, 255, 255, 0.96);
+  stroke: color-mix(in srgb, var(--ink) 14%, transparent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.2s;
+}
+.jf-thought:focus-within .jf-thought__cloud path {
+  stroke: color-mix(in srgb, var(--accent) 60%, transparent);
+  stroke-width: 2.5;
+}
+.jf .jf-thought__text {
+  position: absolute;
+  left: 13%;
+  right: 12%;
+  top: 27%;
+  bottom: 20%;
+  width: auto;
+  min-height: 0;
+  height: auto;
+  padding: 0 40px 0 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.jf .jf-thought__send {
+  right: 13%;
+  bottom: 17%;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.jf .jf-thought__puff {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--ink) 12%, transparent),
+    0 6px 12px rgba(30, 14, 40, 0.12);
+}
+.jf .jf-thought__puff--1 {
+  right: 4%;
+  bottom: -14px;
+}
+.jf .jf-thought__puff--2 {
+  right: -2%;
+  bottom: -36px;
+}
+.jf .jf-thought__puff--3 {
+  right: -6%;
+  bottom: -52px;
+}
+@media (max-width: 640px) {
+  .jf .jf-thought {
+    width: min(340px, calc(100vw - 32px));
+  }
+  .jf .jf-thought__text {
+    font-size: 15px;
+  }
+}
+
+/* ---------- v16: no box around the cloud's text; text centred in the cloud ---------- */
+.jf .jf-thought__text,
+.jf .jf-thought__text:focus,
+.jf .jf-thought__text:focus-visible {
+  outline: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+/* Same margin on both sides (the button sits outside the text area),
+   so the words land in the middle of the cloud's body. */
+.jf .jf-thought__text {
+  left: 17%;
+  right: 17%;
+  top: 33%;
+  bottom: 22%;
+  padding: 0;
+  text-align: center;
+}
+.jf .jf-thought__send {
+  right: 8%;
+  bottom: 22%;
+}
+
+/* ---------- v17: a pillar (with a pigeon) behind the wanderer ---------- */
+.jf-wanderer {
+  isolation: isolate;
+}
+.jf-wanderer__art {
+  position: relative;
+  z-index: 1;
+}
+.jf-pillar {
+  position: absolute;
+  z-index: 0;
+  left: 74%;
+  bottom: 2%;
+  width: 56%;
+  pointer-events: none;
+}
+.jf-pillar__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(20, 10, 30, 0.22));
+}
+/* The pigeon now and then bobs its head, still looking off to the right. */
+.jf-pigeon__head {
+  transform-box: fill-box;
+  transform-origin: 20% 90%;
+  animation: jf-pigeon-bob 5.2s ease-in-out infinite;
+}
+@keyframes jf-pigeon-bob {
+  0%,
+  70%,
+  100% {
+    transform: translate(0, 0);
+  }
+  74% {
+    transform: translate(4px, 1px);
+  }
+  78% {
+    transform: translate(0, 0);
+  }
+  82% {
+    transform: translate(4px, 1px);
+  }
+  86% {
+    transform: translate(0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-pigeon__head {
+    animation: none;
+  }
+}
+
+/* v18: the pigeon blinks now and then */
+.jf-pigeon__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jf-blink 5.8s 1.3s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-pigeon__eye {
+    animation: none;
+  }
+}
+
+/* ---------- v19: work is a twin of home; its pieces are projects ---------- */
+/* Screenshots are landscape. */
+.jf-pr.jf-mo--photo .jf-mo__img {
+  width: clamp(140px, 12vw, 190px);
+  aspect-ratio: 16 / 10;
+}
+.jf-float.is-focused .jf-pr.jf-mo--photo .jf-mo__img {
+  width: clamp(280px, min(30vw, 46svh), 440px);
+}
+.jf-pr.jf-mo--fact .jf-mo__title {
+  max-width: 12ch;
+}
+.jf-pr__text {
+  max-width: min(440px, 80vw);
+}
+.jf-pr__when {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.jf-pr__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jf-pr__stack li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.22);
+}
+.jf-pr__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 0;
+}
+.jf-pr__links a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  user-select: none;
+}
+
+/* ---------- v20/v21: work backdrop, a treasure hall with depth ---------- */
+.jf-vault__far {
+  opacity: 0.1;
+}
+.jf-vault__blurs {
+  opacity: 0.55;
+}
+.jf-vault__rays {
+  opacity: 0.45;
+}
+.jf-vault__sun {
+  opacity: 0.85;
+}
+.jf-vault__fill {
+  fill: currentColor;
+}
+.jf-vault__fill--soft {
+  opacity: 0.6;
+}
+.jf-vault__rim {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 55%, #fff);
+  stroke-width: 1.6;
+}
+.jf-vault__shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+.jf-vault__shine.is-lit {
+  opacity: 0.75;
+}
+.jf-vault__thread {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.3;
+  opacity: 0.7;
+}
+.jf-vault__layer--0 {
+  opacity: 0.12;
+}
+.jf-vault__layer--1 {
+  opacity: 0.2;
+}
+.jf-vault__layer--2 {
+  opacity: 0.3;
+}
+.jf-vault__hang {
+  animation: jf-sway 6s ease-in-out infinite alternate;
+}
+@keyframes jf-sway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+.jf-vault__floor {
+  opacity: 0.35;
+}
+.jf-vault__heap {
+  opacity: 0.9;
+}
+/* v22: the treasure is gold */
+.jf-vault__gold {
+  fill: url(#jf-vault-gold);
+  stroke: #7a4e0e;
+  stroke-width: 1.2;
+}
+.jf-vault__gold--deep {
+  fill: url(#jf-vault-gold-deep);
+}
+.jf-vault__gem {
+  fill: url(#jf-vault-gem);
+  stroke: #5e1030;
+  stroke-width: 1.2;
+}
+.jf-vault__wood {
+  fill: #6d4325;
+  stroke: #3b2212;
+  stroke-width: 2;
+}
+.jf-vault__heap .jf-vault__rim {
+  stroke: #ffe9a8;
+  opacity: 0.7;
+}
+.jf-vault__wanderer {
+  filter: drop-shadow(0 10px 18px rgba(20, 10, 0, 0.35));
+}
+.jf-vault__lantern {
+  filter: drop-shadow(0 0 8px #fff3b0);
+}
+.jf-vault__glints path {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jf-glint 4s ease-in-out infinite;
+}
+@keyframes jf-glint {
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  82% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-vault__hang,
+  .jf-vault__glints path {
+    animation: none;
+  }
+}
+
+/* ---------- v23: lit vs dim treasure; the wanderer you can click ---------- */
+.jf-vault__gold--lit {
+  fill: url(#jf-vault-gold);
+}
+.jf-vault__gold--warm {
+  fill: url(#jf-vault-gold-warm);
+  stroke: #5a3a0c;
+}
+.jf-vault__gold--dim {
+  fill: url(#jf-vault-gold-dim);
+  stroke: #2a1c0a;
+}
+.jf-vault__heap .jf-vault__rim {
+  opacity: 0.25;
+}
+.jf-vault__shine.is-lit {
+  opacity: 0.85;
+}
+.jf-vault__shine.is-warm {
+  opacity: 0.3;
+}
+.jf-vault__shine.is-dim {
+  opacity: 0;
+}
+.jf-vault__gem--warm {
+  filter: brightness(0.7);
+}
+.jf-vault__gem--dim {
+  filter: brightness(0.42) saturate(0.6);
+}
+
+.jf-vault__who {
+  position: absolute;
+  z-index: 3;
+  left: var(--who-x, 14%);
+  top: var(--who-y, 80%);
+  width: calc(var(--who-s, 1) * 230px);
+  min-width: 120px;
+  translate: -50% -100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.3s var(--jelly-ease, ease), filter 0.3s;
+  transform-origin: 50% 100%;
+}
+.jf-vault__who-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(255, 244, 200, 0.9)) drop-shadow(0 12px 18px rgba(20, 10, 0, 0.35));
+}
+.jf-vault__halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jf-halo 2.4s ease-in-out infinite;
+}
+@keyframes jf-halo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+.jf-vault__who:hover,
+.jf-vault__who:focus-visible {
+  transform: translateY(-6px) scale(1.04);
+}
+.jf-vault__who:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+.jf-vault__who.is-done {
+  cursor: default;
+}
+.jf-vault__who.is-done .jf-vault__halo,
+.jf-vault__who.is-done .jf-vault__wish {
+  opacity: 0;
+  animation: none;
+}
+/* Its thought: a cloud up and to the right of its head. */
+.jf-vault__wish {
+  position: absolute;
+  left: 62%;
+  bottom: calc(100% + 18px);
+  padding: 12px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font: 600 clamp(13px, 1vw, 15px) / 1.2 inherit;
+  font-family: inherit;
+  color: #1d1230;
+  background: #fff;
+  box-shadow:
+    0 10px 24px rgba(30, 14, 40, 0.18),
+    -14px -8px 0 -4px #fff,
+    16px -10px 0 -6px #fff;
+  transition: opacity 0.3s;
+  animation: jf-thought-float 4.6s ease-in-out infinite;
+}
+.jf-vault__wish i {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(30, 14, 40, 0.14);
+}
+.jf-vault__wish i:nth-child(1) {
+  width: 14px;
+  height: 12px;
+  left: 6px;
+  bottom: -14px;
+}
+.jf-vault__wish i:nth-child(2) {
+  width: 8px;
+  height: 7px;
+  left: -4px;
+  bottom: -26px;
+}
+.jf-vault__who:hover .jf-vault__wish {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 10px 24px rgba(30, 14, 40, 0.18),
+    -14px -8px 0 -4px #fff,
+    16px -10px 0 -6px #fff;
+}
+@media (max-width: 640px) {
+  .jf-vault__wish {
+    white-space: normal;
+    width: 160px;
+    left: 30%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-vault__halo,
+  .jf-vault__wish {
+    animation: none;
+  }
+}
+/* v24: your own art in the Keeper's spot, mirrored to face right */
+.jf-vault__who-img {
+  transform: scaleX(-1);
+}
+
+/* ---------- v25: the treasure is embedded like the rest of the scenery ----------
+   Page ink at low opacity, so it tints with the colour cycle. The light
+   still picks out the crest: lit pieces are paler, the rest sink into ink. */
+.jf-vault__heap {
+  opacity: 0.26;
+}
+.jf-vault__heap .jf-vault__gold,
+.jf-vault__heap .jf-vault__gem,
+.jf-vault__heap .jf-vault__wood {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  filter: none;
+}
+.jf-vault__heap .jf-vault__gold--lit,
+.jf-vault__heap .jf-vault__gem--lit {
+  fill: color-mix(in srgb, currentColor 30%, #fff);
+}
+.jf-vault__heap .jf-vault__gold--warm,
+.jf-vault__heap .jf-vault__gem--warm {
+  fill: color-mix(in srgb, currentColor 62%, #fff);
+}
+.jf-vault__heap .jf-vault__gold--dim,
+.jf-vault__heap .jf-vault__gem--dim,
+.jf-vault__heap .jf-vault__wood {
+  fill: currentColor;
+}
+.jf-vault__heap .jf-vault__rim {
+  stroke: color-mix(in srgb, currentColor 40%, #fff);
+  opacity: 0.5;
+}
+.jf-vault__glints {
+  opacity: 0.6;
+}
+
+/* ---------- v26: only the sunlit crest is gold; the rest stays scenery ---------- */
+/* Solid, pre-mixed tints (no group opacity), so lit coins can be full colour
+   while the dim ones still read as faint background. */
+.jf-vault__heap {
+  opacity: 1;
+}
+.jf-vault__heap .jf-vault__gold--dim,
+.jf-vault__heap .jf-vault__gem--dim,
+.jf-vault__heap .jf-vault__wood {
+  fill: color-mix(in srgb, currentColor 16%, var(--scene-canvas));
+  stroke: color-mix(in srgb, currentColor 30%, var(--scene-canvas));
+}
+.jf-vault__heap .jf-vault__gold--warm,
+.jf-vault__heap .jf-vault__gem--warm {
+  fill: color-mix(in srgb, currentColor 30%, var(--scene-canvas));
+  stroke: color-mix(in srgb, currentColor 44%, var(--scene-canvas));
+}
+.jf-vault__heap .jf-vault__gold--lit {
+  fill: url(#jf-vault-gold);
+  stroke: #7a4e0e;
+}
+.jf-vault__heap .jf-vault__gem--lit {
+  fill: url(#jf-vault-gem);
+  stroke: #5e1030;
+}
+.jf-vault__heap .jf-vault__rim {
+  stroke: color-mix(in srgb, currentColor 40%, var(--scene-canvas));
+  opacity: 0.7;
+}
+.jf-vault__floor {
+  opacity: 0.2;
+}
+.jf-vault__spot {
+  opacity: 0.35;
+  mix-blend-mode: screen;
+}
+.jf-vault__pool {
+  opacity: 0.8;
+  mix-blend-mode: screen;
+}
+.jf-vault__glints {
+  opacity: 1;
+}
+
+/* v28: thin rays inside the sunbeam only */
+.jf-vault__spot-rays {
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+
+/* ---- v29: each screen owns its palette, so leaving screens keep their colours */
+.jf-screen {
+  transition:
+    --ink 1.2s ease,
+    --resin 1.2s ease,
+    --accent 1.2s ease,
+    --scene-canvas 1.2s ease;
+}
+
+/* ============================================================
+   v30 · The trap: roots on Home, a hanging cage on Work.
+         Two layers follow the jelly: one behind the canvas, one in front.
+   ============================================================ */
+.jf-trap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.18s ease;
+}
+.jf-trap--back {
+  z-index: 0;
+}
+.jf-trap--front {
+  z-index: 3;
+}
+.jf-trap__svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.jf-trap path,
+.jf-trap ellipse,
+.jf-trap circle {
+  vector-effect: none;
+}
+
+/* ---- roots */
+.jf-roots path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jf-root__edge {
+  stroke: #2a1b0e;
+}
+.jf-root__bark {
+  stroke: #6b4a2b;
+}
+.jf-root__hi {
+  stroke: #a98153;
+  opacity: 0.75;
+}
+.jf-trap--back .jf-root__bark {
+  stroke: #4f361e;
+}
+.jf-trap--back .jf-root__hi {
+  stroke: #7a5a37;
+  opacity: 0.5;
+}
+.jf-roots .jf-root__knot {
+  fill: #5d3f23;
+  stroke: #2a1b0e;
+  stroke-width: 3;
+}
+.jf-roots .jf-root__knot-hi {
+  fill: #a98153;
+  opacity: 0.6;
+}
+.jf-roots .jf-root__thorn {
+  fill: #3a2614;
+  stroke: #2a1b0e;
+  stroke-width: 1.5;
+}
+.jf-roots .jf-root__leaf {
+  fill: color-mix(in srgb, var(--resin) 80%, #2e4a12);
+  stroke: color-mix(in srgb, var(--accent) 70%, #10200a);
+  stroke-width: 1.5;
+}
+.jf-roots .jf-root__vein {
+  stroke: color-mix(in srgb, var(--accent) 60%, #10200a);
+  stroke-width: 1.2;
+}
+.jf-roots .jf-root__crack {
+  stroke: #f6e7c4;
+  stroke-width: 2.4;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px rgba(255, 240, 200, 0.9));
+  transition: opacity 0.12s;
+}
+.jf-trap.is-hit-1 .jf-root__crack--1,
+.jf-trap.is-hit-2 .jf-root__crack--1,
+.jf-trap.is-hit-2 .jf-root__crack--2 {
+  opacity: 1;
+}
+
+/* ---- cage */
+.jf-cage path,
+.jf-cage ellipse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jf-cage .jf-cage__edge,
+.jf-cage .jf-cage__bar-edge {
+  stroke: #2b1d06;
+}
+.jf-cage .jf-cage__bar-edge {
+  stroke-width: 8.5;
+}
+.jf-cage .jf-cage__brass,
+.jf-cage .jf-cage__link {
+  stroke: #d9b056;
+}
+.jf-cage .jf-cage__plate {
+  fill: #b58a35;
+  stroke: #2b1d06;
+  stroke-width: 1.5;
+}
+.jf-cage .jf-cage__bar {
+  stroke: url(#jf-brass);
+  stroke-width: 5;
+}
+.jf-cage .jf-cage__bar-thin {
+  stroke: #e0b85c;
+  stroke-width: 3.2;
+}
+.jf-cage .jf-cage__door-frame {
+  stroke: url(#jf-brass);
+  stroke-width: 6;
+}
+.jf-cage .jf-cage__rib {
+  stroke: #d6ab4f;
+  stroke-width: 5;
+}
+.jf-cage .jf-cage__ring {
+  stroke: #e3bc60;
+  stroke-width: 7;
+}
+.jf-cage .jf-cage__ring-hi {
+  stroke: #fff1c2;
+  stroke-width: 1.6;
+  opacity: 0.8;
+}
+.jf-cage .jf-cage__bar--far {
+  stroke: #8a6526;
+  stroke-width: 3.6;
+  opacity: 0.8;
+}
+.jf-cage .jf-cage__ring.jf-cage__bar--far {
+  stroke-width: 5;
+}
+.jf-cage .jf-cage__floor {
+  fill: rgba(20, 14, 4, 0.45);
+  stroke: #6a4c17;
+  stroke-width: 2;
+}
+.jf-cage .jf-cage__base {
+  fill: #a57a2c;
+  stroke: #2b1d06;
+  stroke-width: 2.5;
+}
+.jf-cage .jf-cage__finial {
+  fill: #c99a3e;
+  stroke: #2b1d06;
+  stroke-width: 2;
+}
+.jf-cage .jf-cage__knob {
+  fill: #d9b056;
+  stroke: #2b1d06;
+  stroke-width: 2.5;
+}
+.jf-cage .jf-cage__knob-hi {
+  fill: #fff4cf;
+}
+.jf-cage .jf-cage__hinge {
+  fill: #8a6526;
+  stroke: #2b1d06;
+  stroke-width: 1.5;
+}
+.jf-cage .jf-cage__shackle {
+  stroke: #cfd3da;
+  stroke-width: 3.4;
+}
+.jf-cage .jf-cage__lock-body {
+  fill: #c99a3e;
+  stroke: #2b1d06;
+  stroke-width: 2;
+}
+.jf-cage .jf-cage__keyhole {
+  fill: #2b1d06;
+  stroke: none;
+}
+.jf-cage .jf-cage__dent {
+  stroke: #fff4cf;
+  stroke-width: 1.6;
+}
+.jf-trap--cage {
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+}
+.jf-trap--back.jf-trap--cage {
+  filter: none;
+}
+
+/* ---- locking in: roots grow down from above; knots, thorns, leaves follow */
+.jf-trap__grow .jf-roots path[pathLength] {
+  stroke-dasharray: 1 1;
+  animation: jf-root-grow 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.jf-trap__grow .jf-trap__pop {
+  /* backwards only: once in, inline opacity can fade them as they fly off */
+  animation: jf-root-pop 0.4s ease-out backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes jf-root-grow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes jf-root-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- the moment it breaks */
+.jf-trap__burst {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 10;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.jf-trap--cage .jf-trap__burst {
+  stroke: #ffe9a8;
+}
+.jf-trap__burst.is-on {
+  animation: jf-trap-burst 0.6s ease-out;
+}
+@keyframes jf-trap-burst {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+    stroke-width: 18;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+    stroke-width: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-trap__grow .jf-roots path[pathLength],
+  .jf-trap__grow .jf-trap__pop,
+  .jf-trap__burst.is-on {
+    animation: none;
+  }
+}
+
+/* ---- the edge guides sit lower: 30% up from the bottom of the screen */
+.jf-guide {
+  top: 70%;
+}
+@media (max-width: 860px) {
+  .jf-guide {
+    top: 70%;
+  }
+}
+
+/* ---- the slicer strikes the trap: one quick swing per blow */
+.jf-slicer.is-chop .jf-slicer__arm {
+  animation-duration: 0.34s;
+  animation-iteration-count: 1;
+}
+.jf-slicer__slash.is-one i {
+  left: -70px;
+  width: 140px;
+  animation-duration: 0.3s;
+}
+
+/* ---- v31: thick, twisted, thorny roots (filled ribbons, not strokes) */
+.jf-roots path {
+  stroke: none;
+}
+.jf-roots .jf-root__edge {
+  fill: #160c05;
+}
+.jf-roots .jf-root__bark {
+  fill: #4a2f18;
+}
+.jf-roots .jf-root__fibre {
+  fill: #6e4a2a;
+  stroke: #1c1007;
+  stroke-width: 1.4;
+}
+.jf-roots .jf-root__fibre--b {
+  fill: #573820;
+}
+.jf-roots .jf-root__hi {
+  fill: #b48a58;
+  opacity: 0.55;
+}
+.jf-roots .jf-root__thorn {
+  fill: #2a1709;
+  stroke: #120903;
+  stroke-width: 1.2;
+}
+.jf-trap--back .jf-root__bark {
+  fill: #3a2412;
+}
+.jf-trap--back .jf-root__fibre {
+  fill: #523520;
+}
+.jf-trap--back .jf-root__fibre--b {
+  fill: #432a16;
+}
+.jf-trap--back .jf-root__hi {
+  opacity: 0.3;
+}
+.jf-roots .jf-root__knot {
+  fill: #4f321a;
+  stroke: #160c05;
+  stroke-width: 3.5;
+}
+.jf-roots .jf-root__knot-ring {
+  fill: none;
+  stroke: #24150a;
+  stroke-width: 2;
+}
+.jf-roots .jf-root__leaf {
+  fill: color-mix(in srgb, var(--resin) 70%, #23380d);
+  stroke: #142208;
+  stroke-width: 1.5;
+}
+.jf-roots .jf-root__vein {
+  fill: none;
+  stroke: #142208;
+  stroke-width: 1.2;
+}
+.jf-roots .jf-root__crack {
+  fill: none;
+  stroke: #ffe2a6;
+  stroke-width: 3;
+}
+.jf-trap--roots {
+  filter: drop-shadow(0 6px 8px rgba(20, 12, 4, 0.35));
+}
+.jf-trap--back.jf-trap--roots {
+  filter: none;
+}
+
+/* ============================================================
+   v32 · Pinned pieces: silk threads (Work) or roots (Home) hold
+         everything set free from a trap in place
+   ============================================================ */
+.jf-webs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.jf-tether path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jf-tether--silk {
+  filter: drop-shadow(0 0 3px rgba(255, 240, 210, 0.55));
+}
+.jf-tether__silk {
+  stroke: rgba(250, 244, 230, 0.85);
+  stroke-width: 1.6;
+}
+.jf-tether--roots {
+  filter: drop-shadow(0 4px 5px rgba(20, 12, 4, 0.3));
+}
+.jf-tether__edge {
+  stroke: #1a0e06;
+  stroke-width: 11;
+}
+.jf-tether__bark {
+  stroke: #5a3a1e;
+  stroke-width: 7;
+}
+.jf-tether__hi {
+  stroke: #a98153;
+  stroke-width: 1.6;
+  opacity: 0.7;
+  transform: translate(-1.5px, -1px);
+}
+.jf-tether {
+  transition: opacity 0.3s ease;
+}
+
+/* ---- v33: detailed silk (main thread, fine strands, orb-web patch, dew) */
+.jf-tether--silk path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jf-tether--silk {
+  filter: drop-shadow(0 0 2.5px rgba(255, 236, 190, 0.45));
+}
+.jf-tether--silk .jf-silk__main {
+  stroke: rgba(252, 246, 232, 0.92);
+  stroke-width: 1.7;
+}
+.jf-tether--silk .jf-silk__fine {
+  stroke: rgba(246, 232, 200, 0.55);
+  stroke-width: 0.8;
+}
+.jf-tether--silk .jf-silk__web {
+  stroke: rgba(250, 242, 222, 0.7);
+  stroke-width: 0.9;
+}
+.jf-tether--silk .jf-silk__dew {
+  fill: rgba(255, 250, 236, 0.85);
+  stroke: rgba(255, 214, 140, 0.6);
+  stroke-width: 0.6;
+}
+.jf-tether--roots {
+  filter: drop-shadow(0 5px 6px rgba(20, 12, 4, 0.35));
+}
+
+/* ============================================================
+   v34 · Projects are rounded rectangles, and the opened project is a
+         tidy card that always fits the screen
+   ============================================================ */
+.jf-float:has(.jf-pr) .jf-blob {
+  border-radius: 24px;
+  animation: none;
+}
+.jf-float:has(.jf-pr) .jf-mo__img {
+  border-radius: 16px;
+  animation: none;
+}
+.jf-float:has(.jf-pr) .jf-blob::before {
+  left: 8%;
+  top: 6%;
+  width: 26%;
+  height: 10%;
+  transform: rotate(-8deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-float:has(.jf-pr) .jf-blob,
+  .jf-float:has(.jf-pr) .jf-mo__img,
+  .jf-float.is-focused:has(.jf-pr) .jf-blob {
+    animation: none;
+  }
+  @media (hover: hover) {
+    .jf-float:not(.is-focused):has(.jf-pr):hover .jf-blob {
+      animation: jf-jiggle 0.7s var(--jelly-ease);
+    }
+  }
+}
+
+/* Up close */
+.jf-float.is-focused:has(.jf-pr) .jf-blob {
+  border-radius: 32px;
+  padding: 0;
+}
+.jf-float.is-focused:has(.jf-pr) .jf-blob::before {
+  opacity: 0.35;
+  left: 60%;
+  width: 26%;
+}
+.jf-float.is-focused .jf-pr.jf-mo--photo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'img title'
+    'img text';
+  align-items: start;
+  column-gap: clamp(20px, 2.4vw, 32px);
+  row-gap: 10px;
+  box-sizing: border-box;
+  width: min(880px, calc(100vw - 48px));
+  max-height: calc(100svh - 72px);
+  padding: clamp(18px, 2.4vw, 30px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.jf-float.is-focused .jf-pr.jf-mo--photo .jf-mo__img {
+  grid-area: img;
+  align-self: center;
+  width: clamp(220px, 34vw, 400px);
+}
+.jf-float.is-focused .jf-pr.jf-mo--photo .jf-mo__title {
+  grid-area: title;
+  align-self: end;
+  margin: 0;
+  text-align: left;
+}
+.jf-float.is-focused .jf-pr.jf-mo--photo .jf-pr__text {
+  grid-area: text;
+  max-width: none;
+  min-width: 0;
+}
+.jf-float.is-focused .jf-pr .jf-mo__line {
+  margin: 0;
+  font-size: clamp(14px, 1.15vw, 16px);
+}
+.jf-pr__stack li {
+  white-space: nowrap;
+}
+/* Facts (projects without a screenshot) get the same card. */
+.jf-float.is-focused .jf-pr.jf-mo--fact {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100svh - 72px);
+  padding: clamp(22px, 3vw, 36px);
+  overflow: hidden auto;
+  text-align: left;
+}
+.jf-float.is-focused .jf-pr.jf-mo--fact .jf-mo__title {
+  max-width: none;
+}
+
+/* Small or short screens: one column, picture on top. */
+@media (max-width: 720px), (max-height: 520px) and (max-width: 900px) {
+  .jf-float.is-focused .jf-pr.jf-mo--photo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'img'
+      'title'
+      'text';
+    width: calc(100vw - 24px);
+    max-height: calc(100svh - 110px);
+    padding: 14px 16px 18px;
+  }
+  .jf-float.is-focused .jf-pr.jf-mo--photo .jf-mo__img {
+    width: 100%;
+    max-height: 34svh;
+  }
+  .jf-float.is-focused .jf-pr.jf-mo--photo .jf-mo__img img {
+    object-fit: cover;
+  }
+  .jf-float.is-focused .jf-pr.jf-mo--fact {
+    width: calc(100vw - 24px);
+    max-height: calc(100svh - 110px);
+    padding: 20px;
+  }
+  .jf-float.is-focused:has(.jf-pr) .jf-blob {
+    border-radius: 24px;
+  }
+}
+.jf-float.is-focused {
+  touch-action: pan-y;
+  cursor: auto;
+}
+
+/* ---- v35: opened projects read clearly. Deeper, calmer gel behind the
+   text, no glare over it, and a fact card that stacks top to bottom. */
+.jf-float.is-focused:has(.jf-pr) .jf-blob {
+  background:
+    radial-gradient(70% 50% at 85% 0%, rgba(255, 255, 255, 0.18), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--c) 72%, #17122a) 0%, color-mix(in srgb, var(--c2) 82%, #0e0b1c) 100%);
+}
+.jf-float.is-focused:has(.jf-pr) .jf-blob::before {
+  display: none;
+}
+.jf-float.is-focused .jf-pr {
+  text-shadow: 0 1px 2px rgba(10, 8, 24, 0.35);
+}
+.jf-float.is-focused .jf-pr .jf-pr__when {
+  opacity: 0.85;
+}
+.jf-float.is-focused .jf-pr .jf-pr__stack li {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.jf-float.is-focused .jf-pr.jf-mo--fact {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.jf-float.is-focused .jf-pr.jf-mo--fact .jf-mo__title {
+  margin: 0;
+  text-align: left;
+}
+.jf-float.is-focused .jf-pr.jf-mo--fact .jf-pr__text {
+  max-width: none;
+}
+
+/* ============================================================
+   v36 · Clicking the slicer: a thank-you note to Hollow Knight
+   ============================================================ */
+.jf-slicer__bot {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.jf-slicer.is-hidden .jf-slicer__bot {
+  pointer-events: none;
+}
+.jf-thanks {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 10, 20, 0.55);
+  backdrop-filter: blur(4px);
+  animation: jf-fade-in 0.25s ease both;
+}
+.jf-thanks__card {
+  box-sizing: border-box;
+  width: min(520px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow: auto;
+  padding: clamp(22px, 4vw, 34px);
+  border-radius: 28px;
+  color: #f4f1ea;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 255, 255, 0.1), transparent 70%),
+    linear-gradient(165deg, #2a2733 0%, #15131c 100%);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  font: 400 15px/1.55 var(--font-body);
+  animation: jf-thanks-in 0.45s var(--jelly-ease, ease) both;
+}
+.jf-thanks__card p {
+  margin: 0 0 12px;
+}
+.jf-thanks__kicker {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.jf-thanks__title {
+  margin: 0 0 14px;
+  font: 700 clamp(1.4rem, 3.4vw, 1.8rem) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.jf-thanks__small {
+  font-size: 12.5px;
+  opacity: 0.6;
+}
+.jf-thanks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+@keyframes jf-thanks-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-thanks,
+  .jf-thanks__card {
+    animation: none;
+  }
+}
+/* v37: the slicer is only a visitor again; Hornet on Work opens the note. */
+.jf-slicer__bot,
+.jf-slicer.is-hidden .jf-slicer__bot {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* v38: thanks-note buttons in fixed colours, readable on every screen */
+.jf .jf-thanks__actions .jf-btn {
+  text-shadow: none;
+  font-weight: 700;
+}
+.jf .jf-thanks__actions .jf-btn.jf-btn--light {
+  color: #2a1f0c;
+  background: #f6ecd2;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.jf .jf-thanks__actions .jf-btn.jf-btn--primary {
+  color: #1d1408;
+  background: linear-gradient(180deg, #f0cd74, #c99a3e);
+  border-color: rgba(255, 236, 180, 0.7);
+}
+.jf .jf-thanks__actions .jf-btn:hover {
+  filter: brightness(1.06);
+}
+.jf .jf-thanks__actions .jf-btn:focus-visible {
+  outline: 3px solid #fff3cf;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   v40 · Guides: smaller, inside the screen, one clean bubble saying
+         Next / Back, and a proper "come here" hand
+   ============================================================ */
+.jf-guide {
+  width: clamp(84px, 6.4vw, 112px);
+}
+.jf-guide--left.is-out {
+  transform: translate(-4%, -50%) rotate(5deg);
+}
+.jf-guide--right.is-out {
+  transform: translate(4%, -50%) rotate(-5deg);
+}
+@media (hover: hover) {
+  .jf-guide--left.is-out:hover {
+    transform: translate(2%, -50%) rotate(1deg);
+  }
+  .jf-guide--right.is-out:hover {
+    transform: translate(-2%, -50%) rotate(-1deg);
+  }
+}
+@media (max-width: 860px) {
+  .jf-guide {
+    width: 70px;
+  }
+}
+/* The arm reaches out past the art's box; the hand is drawn there. */
+.jf-guide .jf-critter {
+  overflow: visible;
+}
+
+/* One bubble: a single clean pill, two small dots leading to the head. */
+.jf .jf-guide__thought {
+  bottom: 100%;
+  max-width: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 22, 40, 0.18);
+  color: #1d2140;
+  font: 700 14px/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.jf-guide--left .jf-guide__thought {
+  left: 46%;
+}
+.jf-guide--right .jf-guide__thought {
+  right: 46%;
+}
+.jf .jf-guide__thought::before,
+.jf .jf-guide__thought::after {
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(20, 22, 40, 0.14);
+}
+.jf .jf-guide__thought::before {
+  bottom: -11px;
+  width: 10px;
+  height: 10px;
+}
+.jf .jf-guide__thought::after {
+  bottom: -20px;
+  width: 6px;
+  height: 6px;
+}
+.jf-guide--left .jf-guide__thought::before {
+  left: 14px;
+}
+.jf-guide--left .jf-guide__thought::after {
+  left: 8px;
+}
+.jf-guide--right .jf-guide__thought::before {
+  right: 14px;
+}
+.jf-guide--right .jf-guide__thought::after {
+  right: 8px;
+}
+@media (max-width: 860px) {
+  .jf .jf-guide__thought {
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+}
+
+/* "Come here": the arm rocks in while the fingers curl towards the body. */
+.jf-critter__arm,
+.jf-critter__fingers {
+  transform-box: view-box;
+}
+.jf-critter__arm {
+  transform-origin: 134px 116px;
+}
+.jf-critter__fingers {
+  transform-origin: 170px 88px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-guide.is-out .jf-critter__arm {
+    animation: jf-beckon-arm 1.3s ease-in-out infinite;
+  }
+  .jf-guide.is-out .jf-critter__fingers {
+    animation: jf-beckon-fingers 1.3s ease-in-out infinite;
+  }
+}
+@keyframes jf-beckon-arm {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+  45% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes jf-beckon-fingers {
+  0%,
+  20%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  45% {
+    transform: rotate(-58deg) scaleY(0.82);
+  }
+  60% {
+    transform: rotate(-30deg) scaleY(0.9);
+  }
+}
+
+/* v41: with every project out, Work's pieces are a little smaller */
+.jf-work-twin .jf-pr.jf-mo--photo .jf-mo__img {
+  width: clamp(104px, 8.2vw, 148px);
+}
+
+/* ============================================================
+   v43 · The guides are the Curled Scribe (public/curled-scribe):
+         stacked SVG layers, the head turning around the neck,
+         the antennae swaying, a blink and a "come here" nod
+   ============================================================ */
+.jf-guide {
+  width: clamp(96px, 7.4vw, 132px);
+}
+@media (max-width: 860px) {
+  .jf-guide {
+    width: 82px;
+  }
+}
+.jf-scribe {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  filter: drop-shadow(0 12px 18px rgba(13, 12, 23, 0.28));
+}
+.jf-scribe__layer,
+.jf-scribe__head {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+/* Pivots (from coordinates.json, as % of the 400 × 500 canvas). */
+.jf-scribe__head {
+  transform-origin: 62.6% 46.5%;
+  transform: rotate(calc(var(--ly, 0) * 7deg + var(--lx, 0) * 3deg));
+  transition: transform 0.5s var(--jelly-ease);
+}
+.jf-scribe__hair--l {
+  transform-origin: 56.1% 15.2%;
+}
+.jf-scribe__hair--r {
+  transform-origin: 60.2% 14.8%;
+}
+.jf-scribe__eyes {
+  transform-origin: 68.5% 41.9%;
+}
+/* The bubble sits just over the antennae. */
+.jf .jf-guide__thought {
+  bottom: 90%;
+}
+.jf-guide--left .jf-guide__thought {
+  left: 50%;
+}
+.jf-guide--right .jf-guide__thought {
+  right: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jf-scribe__hair--l {
+    animation: jf-scribe-sway 3.4s ease-in-out infinite;
+  }
+  .jf-scribe__hair--r {
+    animation: jf-scribe-sway 2.9s ease-in-out -1.2s infinite reverse;
+  }
+  .jf-scribe__eyes {
+    animation: jf-scribe-blink 5.2s infinite;
+  }
+  /* "Come here": a quick double nod towards the screen, every few seconds. */
+  .jf-guide.is-out .jf-scribe__body,
+  .jf-guide.is-out .jf-scribe__head > * {
+    transform-origin: 62.6% 90%;
+    animation: jf-scribe-beckon 3.6s ease-in-out infinite;
+  }
+  .jf-guide.is-out .jf-scribe__hair--l {
+    animation:
+      jf-scribe-beckon 3.6s ease-in-out infinite,
+      jf-scribe-sway 3.4s ease-in-out infinite;
+  }
+  .jf-guide.is-out .jf-scribe__hair--r {
+    animation:
+      jf-scribe-beckon 3.6s ease-in-out infinite,
+      jf-scribe-sway 2.9s ease-in-out -1.2s infinite reverse;
+  }
+  .jf-guide.is-out .jf-scribe__eyes {
+    animation:
+      jf-scribe-beckon 3.6s ease-in-out infinite,
+      jf-scribe-blink 5.2s infinite;
+  }
+  .jf-guide:hover .jf-scribe__head {
+    transform: rotate(calc(var(--ly, 0) * 7deg + var(--lx, 0) * 3deg + 6deg));
+  }
+}
+@keyframes jf-scribe-sway {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 3deg; }
+}
+@keyframes jf-scribe-blink {
+  0%, 92%, 100% { scale: 1 1; }
+  95% { scale: 1 0.1; }
+}
+@keyframes jf-scribe-beckon {
+  0%, 58%, 100% { translate: 0 0; }
+  66% { translate: 3% 1.5%; }
+  72% { translate: 0 0; }
+  80% { translate: 3% 1.5%; }
+  88% { translate: 0 0; }
+}
+
+/* ============================================================
+   v44 · Jelly #1, the profile picture: big enough to see the face
+   ============================================================ */
+.jf .jf-float:not(.is-focused) .jf-mo--big .jf-mo__img {
+  width: clamp(190px, 18vw, 280px);
+}
+@media (max-width: 700px) {
+  .jf .jf-float:not(.is-focused) .jf-mo--big .jf-mo__img {
+    width: min(56vw, 220px);
+  }
+}
+.jf .jf-float.is-focused .jf-mo--big .jf-mo__img {
+  width: clamp(240px, min(26vw, 52svh), 380px);
+}
+@media (max-width: 700px) {
+  .jf .jf-float.is-focused .jf-mo--big .jf-mo__img {
+    width: min(64vw, 260px);
+  }
+}
+
+/* ============================================================
+   v45 · Smooth jelly motion
+   - Hover: no keyframe jiggle that snapped back to size at the end
+     and restarted the gel's breathing. The blob now eases into a
+     slightly bigger size with a soft overshoot and eases back out,
+     so a jelly drifting in and out of the cursor stays calm.
+   - Open / close: FloatField springs the size (see the size read in
+     its loop), so the CSS size transitions are off for pieces;
+     the text fades in once the card has opened.
+   ============================================================ */
+:root {
+  --jelly-soft: cubic-bezier(0.3, 1.35, 0.55, 1);
+}
+.jf .jf-float .jf-blob {
+  scale: 1;
+  transition:
+    scale 0.55s var(--jelly-soft),
+    border-radius 0.6s var(--jelly-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .jf .jf-float:not(.is-focused):hover .jf-blob,
+    .jf .jf-float:not(.is-focused):has(.jf-pr):hover .jf-blob {
+      scale: 1.06;
+    }
+  }
+}
+/* Undo the old hover animations: keep whatever the blob was already running. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .jf .jf-float:not(.is-focused):hover .jf-blob {
+    animation: jf-morph 7s ease-in-out infinite alternate;
+  }
+  .jf .jf-float:nth-child(3n):not(.is-focused):hover .jf-blob {
+    animation-duration: 8.5s;
+    animation-delay: -2s;
+  }
+  .jf .jf-float:nth-child(3n + 1):not(.is-focused):hover .jf-blob {
+    animation-duration: 6.2s;
+    animation-delay: -4s;
+  }
+  .jf .jf-float:not(.is-focused):has(.jf-pr):hover .jf-blob {
+    animation: none;
+  }
+}
+.jf .jf-float .jf-mo__img,
+.jf .jf-float .jf-mo--fact {
+  transition: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf .jf-float.is-focused .jf-mo__text,
+  .jf .jf-float.is-focused .jf-skill {
+    animation: jf-reveal 0.42s ease-out 0.12s both;
+  }
+}
+@keyframes jf-reveal {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The other hover jiggles end on the size they hold, so they don't jump;
+   they just ease in more gently now. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .jf-buddy:hover .jf-buddy__body,
+  .jf-guide:hover .jf-buddy__body,
+  .jf-sorter:hover .jf-sorter__body {
+    animation: jf-jiggle-soft 0.8s ease-out both;
+  }
+}
+
+/* v46 · While a card is open the guides step aside, so they never sit on it. */
+.jf:has(.jf-field.has-focus) .jf-guide {
+  opacity: 0;
+  pointer-events: none;
+}
+.jf-guide {
+  transition:
+    transform 0.9s var(--jelly-ease),
+    opacity 0.3s ease;
+}
+
+/* ============================================================
+   v47 · The storyteller: the sorter's critter strolls along the
+         top of Home, humming, and tells Ammer's story in her
+         bubble, one line at a time. Tap her for the next line.
+   ============================================================ */
+.jf-teller-lane {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.jf .jf-teller {
+  position: absolute;
+  width: clamp(92px, 7vw, 120px);
+  transition: opacity 0.35s ease;
+}
+.jf-teller:not(.is-out) {
+  pointer-events: none;
+}
+/* While a card is open she steps aside too. */
+.jf:has(.jf-field.has-focus) .jf-teller {
+  opacity: 0;
+  pointer-events: none;
+}
+.jf .jf-teller .jf-teller__tag {
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: min(260px, 70vw);
+  padding: 10px 14px 8px;
+  font: 650 13.5px/1.35 var(--font-display);
+}
+.jf-teller__count {
+  justify-self: center;
+  color: #9a7a68;
+  font: 700 10.5px/1 var(--font-body);
+  letter-spacing: 0.08em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jf-teller__line {
+    display: block;
+    animation: jf-teller-line 0.45s var(--jelly-soft, ease-out) both;
+  }
+  .jf-teller.is-out .jf-sorter__mouth {
+    animation: jf-teller-talk 0.32s ease-in-out infinite alternate;
+  }
+}
+@keyframes jf-teller-line {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    scale: 0.96;
+  }
+}
+@keyframes jf-teller-talk {
+  from {
+    transform: scaleY(0.75);
+  }
+  to {
+    transform: scaleY(1.08);
+  }
+}
+@media (max-width: 700px) {
+  .jf .jf-teller {
+    width: 78px;
+  }
+  .jf .jf-teller .jf-teller__tag {
+    max-width: 200px;
+    font-size: 12.5px;
+  }
+}

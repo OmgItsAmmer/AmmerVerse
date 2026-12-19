@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body { background: #0D1F3A; color: #F5F1EA; }
+.bg { position: absolute; inset: 0;
+  background:
+    radial-gradient(520px 380px at 78% 40%, rgba(242,107,29,.22), transparent 70%),
+    radial-gradient(400px 300px at 10% 100%, rgba(40,80,150,.45), transparent 70%); }
+.lines { position: absolute; inset: 0; opacity: .07;
+  background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 40px 40px; mask-image: linear-gradient(90deg, transparent 0%, #000 60%); }
+.eyebrow { color: #F7A46B; } .eyebrow i { background: #F26B1D; }
+.title span { color: #F26B1D; }
+
+.stage { position: absolute; left: 360px; top: 74px; width: 560px; perspective: 1600px; }
+.win { transform: rotateY(-16deg) rotateX(5deg) rotateZ(-1deg); transform-origin: left center;
+  border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12); }
+.bar { height: 26px; background: #EDEAE4; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.bar b { width: 8px; height: 8px; border-radius: 50%; background: #CFC9C0; }
+.url { margin-left: 14px; height: 16px; flex: 1; max-width: 260px; border-radius: 8px; background: #fff;
+  font: 500 9px 'JetBrains Mono'; color: #6B655C; display: flex; align-items: center; padding-left: 8px; gap: 5px; }
+.url::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #2EA66B; }
+.shot { display: block; width: 100%; height: 330px; object-fit: cover; object-position: top left; }
+
+.order { position: absolute; left: 330px; top: 300px; z-index: 5; width: 232px; background: #FFFDF9; color: #10223F;
+  border-radius: 14px; padding: 14px 16px; box-shadow: 0 24px 50px -12px rgba(0,0,0,.6); }
+.order .k { font: 600 8.5px 'JetBrains Mono'; letter-spacing: .14em; color: #F26B1D; text-transform: uppercase; }
+.order .n { font-weight: 700; font-size: 15px; margin-top: 6px; letter-spacing: -.01em; }
+.order .row { display: flex; justify-content: space-between; align-items: end; margin-top: 10px; }
+.order .p { font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+.order .q { font: 500 10px 'JetBrains Mono'; color: #6A7286; }
+.order .btn { margin-top: 12px; height: 30px; border-radius: 8px; background: #F26B1D; color: #fff; font-weight: 700; font-size: 12px;
+  display: flex; align-items: center; justify-content: center; }
+
+.pin { position: absolute; right: 34px; bottom: 40px; z-index: 6; display: flex; align-items: center; gap: 10px;
+  background: rgba(13,31,58,.92); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(6px);
+  padding: 10px 14px 10px 10px; border-radius: 999px; box-shadow: 0 18px 40px -10px rgba(0,0,0,.6); }
+.pin .dot { width: 26px; height: 26px; border-radius: 50%; background: #F26B1D; display: grid; place-items: center; }
+.pin .dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.pin .t { font-size: 12px; font-weight: 700; } .pin .s { font: 500 9px 'JetBrains Mono'; opacity: .65; margin-top: 2px; }
+</style></head>
+<body>
+<div class="bg"></div><div class="lines"></div>
+<div class="eyebrow"><i></i>01 &nbsp;/&nbsp; Web · E-commerce</div>
+
+<div class="stage"><div class="win">
+  <div class="bar"><b></b><b></b><b></b><div class="url">kks-online.com</div></div>
+  <img class="shot" src="assets/kks.png">
+</div></div>
+
+<div class="order">
+  <div class="k">Collection</div>
+  <div class="n">Small Family monthly pack</div>
+  <div class="row"><div class="p">Rs 8,255</div><div class="q">11 items</div></div>
+  <div class="btn">Add to cart</div>
+</div>
+
+<div class="pin"><div class="dot"></div><div><div class="t">Delivering in Chishtian</div><div class="s">map picker · LocationIQ</div></div></div>
+
+<div class="copy">
+  <div class="title">KKS<br><span>Online.</span></div>
+  <div class="tag">A live grocery store, built end to end.</div>
+  <div class="stack">React · Express · Prisma · Postgres</div>
+</div>
+<div class="grain"></div>
+</body></html>
