@@ -6371,96 +6371,54 @@ html {
   }
 }
 
-/* ---------- v52: easter egg. Ammer swings across after a trap breaks ---------- */
-.jf-swing {
-  position: fixed;
+/* ---------- v54: Home. Ammer hangs on a vine behind his #1 jelly ---------- */
+.jf-peek {
+  position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 1; /* under the jellies (.jf-field is 2) */
   pointer-events: none;
 }
-.jf-swing__lines {
+.jf-peek.is-off {
+  visibility: hidden;
+}
+.jf-peek__vine {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.jf-swing__rope {
+.jf-peek__vine path {
   fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.jf-swing--vine .jf-swing__rope--under {
-  stroke: #1a0e06;
-  stroke-width: 8;
+.jf-peek__vine .jf-peek__edge {
+  stroke: #2a1b0e;
+  stroke-width: 11;
 }
-.jf-swing--vine .jf-swing__rope {
-  stroke: #5a3a1e;
-  stroke-width: 4.5;
+.jf-peek__vine .jf-peek__bark {
+  stroke: #6b4a2b;
+  stroke-width: 6.5;
 }
-.jf-swing--silk .jf-swing__rope--under {
-  stroke: rgba(255, 236, 190, 0.3);
-  stroke-width: 5;
+.jf-peek__vine .jf-peek__hi {
+  stroke: #a98153;
+  stroke-width: 1.6;
+  opacity: 0.7;
 }
-.jf-swing--silk .jf-swing__rope {
-  stroke: rgba(252, 246, 232, 0.95);
-  stroke-width: 1.7;
+.jf-peek__vine .jf-peek__leaf {
+  fill: color-mix(in srgb, var(--resin, #8fc24a) 80%, #2e4a12);
+  stroke: #10200a;
+  stroke-width: 1.4;
 }
-.jf-swing__guy {
+.jf-peek__guy {
   position: absolute;
   left: 0;
   top: 0;
-  width: clamp(92px, 8.5vw, 150px);
-  aspect-ratio: 4 / 5;
-  will-change: transform, opacity;
-}
-.jf-swing__art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 79.5% 37%; /* his hand, where he holds the line */
-  filter: drop-shadow(0 8px 10px rgba(20, 14, 30, 0.28));
-  user-select: none;
-}
-.jf-swing__cloud {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: max-content;
-  max-width: 210px;
-  padding: 7px 12px;
-  border-radius: 16px;
-  font-weight: 700;
-  font-size: 12.5px;
-  line-height: 1.25;
-  text-align: center;
-  color: #1d1230;
-  background: #fff;
-  box-shadow:
-    0 8px 18px rgba(20, 14, 30, 0.2),
-    -10px 6px 0 -4px #fff,
-    12px 5px 0 -5px #fff;
-  margin-top: -10px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .jf-swing {
-    display: none;
-  }
-}
-
-/* ---------- v54: Home. Ammer hides behind his #1 jelly ---------- */
-.jf-peek {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 1; /* under the jellies (.jf-field is 2) and their roots */
   width: 160px;
   aspect-ratio: 4 / 5;
-  pointer-events: none;
-  transform-origin: 50% 90%;
+  transform-origin: 79.5% 37%; /* his right hand, on the vine */
   will-change: transform;
-}
-.jf-peek.is-hidden {
-  visibility: hidden;
 }
 .jf-peek__art {
   position: absolute;
@@ -6475,9 +6433,6 @@ html {
   height: 100%;
   user-select: none;
 }
-/* Default: hands hidden behind his back, the shock pose swaps in raised arms. */
-.jf-peek__arm-l,
-.jf-peek__arm-r,
 .jf-peek__arm-up,
 .jf-peek__scream {
   display: none;
@@ -6485,7 +6440,7 @@ html {
 .jf-peek__eyes {
   transform-origin: 51% 27.6%;
 }
-/* Peeking: shifty eyes, darting side to side. */
+/* Peeking: shifty eyes. */
 .jf-peek.is-peek .jf-peek__eyes {
   animation: jf-peek-shifty 0.9s ease-in-out infinite;
 }
@@ -6493,15 +6448,14 @@ html {
   0%, 100% { translate: -1.5% 0; }
   50% { translate: 2% 0; }
 }
-/* Caught: both hands up, eyes wide, screaming, shaking. */
-.jf-peek.is-shock .jf-peek__arm-r,
+/* Caught: free hand flung up, eyes wide, screaming, shaking. */
+.jf-peek.is-shock .jf-peek__arm-l,
+.jf-peek.is-calm .jf-peek__arm-l {
+  display: none;
+}
 .jf-peek.is-shock .jf-peek__arm-up,
 .jf-peek.is-shock .jf-peek__scream {
   display: block;
-}
-.jf-peek.is-shock .jf-peek__arm-r {
-  transform-origin: 63.75% 47.8%;
-  transform: rotate(-12deg);
 }
 .jf-peek.is-shock .jf-peek__arm-up {
   transform-origin: 48.75% 47.8%;
@@ -6516,15 +6470,6 @@ html {
 @keyframes jf-peek-shake {
   from { translate: -2px 0; }
   to { translate: 2px -1px; }
-}
-/* Composed again: hands behind his back, a small sway. */
-.jf-peek.is-calm .jf-peek__art {
-  animation: jf-peek-sway 2.4s ease-in-out infinite;
-  transform-origin: 50% 90%;
-}
-@keyframes jf-peek-sway {
-  0%, 100% { rotate: -2deg; }
-  50% { rotate: 2deg; }
 }
 .jf-peek__bubble {
   position: absolute;
@@ -6549,7 +6494,8 @@ html {
   animation: jf-reveal 0.25s var(--jelly-soft, ease) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .jf-peek {
+  .jf-peek,
+  .jf-peek__bubble {
     display: none;
   }
 }
