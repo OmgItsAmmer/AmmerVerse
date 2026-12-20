@@ -4,8 +4,9 @@ export const PROFILE = {
   name: 'Ammer Saeed',
   title: 'I build AI, IoT and vision things.',
   location: 'Islamabad, Pakistan',
-  // Public contact address already published on the AmmerVerse contact section.
-  email: 'rapidsai26@gmail.com',
+  email: 'ammersaeed21@gmail.com',
+  // WhatsApp number in international form, for wa.me links (0323 6508184).
+  whatsapp: '923236508184',
   links: {
     github: 'https://github.com/OmgItsAmmer',
     linkedin: 'https://www.linkedin.com/in/ammersaeed21',

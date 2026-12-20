@@ -10,6 +10,7 @@ import { JellyOverlay } from './components/JellyControls.jsx';
 import Hero from './sections/Hero.jsx';
 import Work from './sections/Work.jsx';
 import Contact from './sections/Contact.jsx';
+import AmmerSwing from './components/AmmerSwing.jsx';
 import { webglAvailable } from './scene/webgl.js';
 import { anchorTarget } from './scene/anchors.js';
 import { installNav } from './state/nav.js';
@@ -73,6 +74,7 @@ export default function JellyPortfolio() {
           <Contact />
         </Screen>
       </main>
+      <AmmerSwing />
       <Storyteller />
       <Trap />
       <Slicer />

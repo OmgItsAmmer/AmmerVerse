@@ -3,6 +3,7 @@ import { useZone } from '../scene/anchors.js';
 import { PROFILE } from '../data/profile.js';
 import { buildMailto } from '../utils/mailto.js';
 import GroveShadows from '../components/GroveShadows.jsx';
+import JellyName from '../components/JellyName.jsx';
 
 /** A single cloud silhouette: puffy bumps all the way round. */
 const CLOUD =
@@ -18,6 +19,88 @@ const MAPS = [
   [104, 86, 94, 60],
   [112, 84, 122, 66],
 ];
+
+/** The roads on the traveller's map: every one ends at Ammer. */
+const ROUTES = [
+  { id: 'whatsapp', label: 'WhatsApp', note: 'Fastest road.', href: `https://wa.me/${PROFILE.whatsapp}` },
+  { id: 'linkedin', label: 'LinkedIn', note: 'The professional route.', href: PROFILE.links.linkedin },
+  { id: 'github', label: 'GitHub', note: 'Where the code lives.', href: PROFILE.links.github },
+  { id: 'upwork', label: 'Upwork', note: 'Hire by the project.', href: PROFILE.links.upwork },
+  { id: 'email', label: 'Email', note: PROFILE.email, href: `mailto:${PROFILE.email}` },
+];
+
+/** Small marks for each road. */
+function RouteIcon({ id }) {
+  const common = { viewBox: '0 0 24 24', 'aria-hidden': true, focusable: 'false' };
+  switch (id) {
+    case 'whatsapp':
+      return (
+        <svg {...common}>
+          <path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M9 8.5c0 3.4 3 6.5 6.5 6.5l1-1.6-2.2-1-1 1c-1.2-.5-2.2-1.5-2.7-2.7l1-1-1-2.2z" fill="currentColor" />
+        </svg>
+      );
+    case 'linkedin':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" />
+          <path d="M8 10v7M8 7v.01M12 17v-7M12 13c0-2 1.2-3 2.6-3S17 11 17 13v4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case 'github':
+      return (
+        <svg {...common}>
+          <path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.3 5.6 2.6 5.6 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'upwork':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" />
+          <path d="M7 8v4a2.5 2.5 0 0 0 5 0V8M12 12c.8 2 2 3 3.2 3a2.8 2.8 0 0 0 0-5.6c-1.6 0-2.6 1.4-3.2 3.6L11 19" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+      );
+  }
+}
+
+/** The traveller's unrolled map: every way to reach Ammer, plus the free consult. */
+function RouteMap() {
+  return (
+    <nav className="jf-map" aria-labelledby="jf-map-title">
+      <p id="jf-map-title" className="jf-map__title">
+        Looking for Ammer?
+        <span>Every road&rsquo;s on my map.</span>
+      </p>
+      <ul className="jf-map__routes">
+        {ROUTES.map((r) => (
+          <li key={r.id}>
+            <a
+              className={`jf-map__route jf-map__route--${r.id}`}
+              href={r.href}
+              {...(r.id === 'email' ? {} : { target: '_blank', rel: 'noreferrer' })}
+            >
+              <span className="jf-map__pin">
+                <RouteIcon id={r.id} />
+              </span>
+              <span className="jf-map__label">{r.label}</span>
+              <span className="jf-map__note">{r.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="jf-map__stamp">
+        <strong>First consultation&rsquo;s free.</strong> Bring the idea<span className="jf-map__stamp-more">, leave with a plan</span>.
+      </p>
+    </nav>
+  );
+}
 
 /** A stone pillar with a pigeon on top, looking off to the right. */
 function PillarArt() {
@@ -150,7 +233,7 @@ export default function Contact() {
       return;
     }
     window.location.href = buildMailto(PROFILE.email, 'Portfolio', message);
-    setSent('Opening your email app with your note…');
+    setSent('Wings out! Your email app has the note.');
   };
 
   // Enter sends, Shift+Enter is a new line.
@@ -163,9 +246,7 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={zoneRef} className="jf-section jf-contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" className="sr-only">
-        Contact
-      </h2>
+      <JellyName id="contact-title" as="h2" text="Contact" className="jf-hero__name" />
       <GroveShadows>
         <div className="jf-wanderer">
           <form
@@ -179,8 +260,8 @@ export default function Contact() {
             <svg className="jf-thought__cloud" viewBox="0 0 440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path d={CLOUD} />
             </svg>
-            <label htmlFor="jf-thought-text" className="sr-only">
-              Your message to {PROFILE.name}
+            <label htmlFor="jf-thought-text" className="jf-thought__who">
+              Coo. I fly notes to Ammer.
             </label>
             <textarea
               id="jf-thought-text"
@@ -188,7 +269,7 @@ export default function Contact() {
               className="jf-thought__text"
               rows={4}
               maxLength={1200}
-              placeholder="What are you building? Tell me…"
+              placeholder="Hiring? Building something? Write it here and I’ll fly it straight to his inbox."
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value);
@@ -205,9 +286,10 @@ export default function Contact() {
             <span className="jf-thought__puff jf-thought__puff--2" aria-hidden="true" />
             <span className="jf-thought__puff jf-thought__puff--3" aria-hidden="true" />
           </form>
-          <p className="sr-only" aria-live="polite">
+          <p className="jf-thought__sent" aria-live="polite">
             {sent}
           </p>
+          <RouteMap />
           <div className="jf-pillar">
             <PillarArt />
           </div>

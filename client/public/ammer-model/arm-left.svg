@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <path fill="#21554C" d="M132 224Q117 217 105 237L85 281Q80 297 96 306L138 323L151 294L119 277Q157 231 132 224Z"/>
+  <path fill="#163A39" d="M87 277Q88 290 113 294L142 305L138 323L96 306Q79 298 87 277Z"/>
+  <path fill="none" stroke="#201925" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" d="M132 224Q117 217 105 237L85 281Q80 297 96 306L138 323L151 294L119 277Q157 231 132 224Z"/>
+  <path fill="#468174" d="M94 276Q109 231 125 230Q114 236 94 276"/>
+  <path fill="none" stroke="#201925" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M119 277L108 274M115 276L103 280"/>
+  <path fill="#D9A581" stroke="#201925" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M135 294Q145 288 155 292L161 297L168 298L151 321L131 314Z"/>
+  <path fill="#B77A60" d="M135 306L154 312L150 319L133 313Z"/>
+  <path fill="#21554C" stroke="#201925" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M127 283L143 290L131 322L114 316Z"/>
+  <path fill="none" stroke="#201925" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" d="M133 290L123 315M171 294L145 327"/>
+</svg>

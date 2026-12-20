@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
@@ -42,7 +42,10 @@ export default function MiniJelly({ drive, start, label, onPointerDown, onPointe
   const group = useRef();
   const bridge = useRef();
   const ring = useRef();
-  const labelRef = useRef();
+  // The label is only mounted while it shows: drei's <Html> repositions its
+  // DOM node every frame, even when hidden.
+  const [labelOn, setLabelOn] = useState(false);
+  const labelWant = useRef(false);
   const sim = useRef(null);
   // Html would otherwise attach to the event source (#root) and scroll away.
   const gl = useThree((st) => st.gl);
@@ -136,8 +139,10 @@ export default function MiniJelly({ drive, start, label, onPointerDown, onPointe
       bUniforms.uTime.value = t;
     }
 
-    if (labelRef.current) {
-      labelRef.current.style.opacity = o.label && g.visible && S.size.x > 8 ? '1' : '0';
+    const want = Boolean(label && o.label && g.visible && S.size.x > 8);
+    if (want !== labelWant.current) {
+      labelWant.current = want;
+      setLabelOn(want);
     }
   });
 
@@ -156,9 +161,9 @@ export default function MiniJelly({ drive, start, label, onPointerDown, onPointe
           {...(onPointerDown ? {} : { raycast: () => null })}
         />
         <mesh ref={ring} geometry={ringGeometry()} material={ringMat} renderOrder={6} raycast={() => null} visible={false} />
-        {label && (
+        {label && labelOn && (
           <Html portal={portal} center position={[0, -1.75, 0]} zIndexRange={[3, 3]} style={{ pointerEvents: 'none' }}>
-            <span ref={labelRef} className="jf-blob-label" aria-hidden="true" style={{ opacity: 0 }}>
+            <span className="jf-blob-label is-on" aria-hidden="true">
               {label}
             </span>
           </Html>

@@ -19,6 +19,7 @@ let state = {
   swap: 0, // bumps on every screen change
   swapAt: 0, // performance.now() of the last screen change
   focusPiece: null, // module id of the floating piece shown up close
+  workCat: null, // phones: the Work category whose projects are shown (null = the first)
   heroTint: 0, // index into HERO_TINTS; the home screen keeps cycling
   workTint: 0, // index into WORK_TINTS; so does work, in darker colours
   trapHits: 0, // blows the trap around this screen's jelly has taken (3 breaks it)
@@ -64,6 +65,7 @@ export const runtime = {
   trapShift: { x: 0, y: 0 }, // how far the trap (a swinging cage) carries the jelly, px
   captives: new Map(), // piece id -> screen position of its little jelly in the trap
   restore: null, // { zone, at }: pieces coming back to a screen go straight to their places
+  pfp: null, // Home's #1 jelly: { sx, sy (resting spot), x, y, w, h, drag, focused }, field px
 };
 
 /** Open the Hollow Knight appreciation card (clicking the slicer does this). */

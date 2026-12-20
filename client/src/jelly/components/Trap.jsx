@@ -484,6 +484,10 @@ export default function Trap() {
         sim.w += (-150 * sim.th - 8 * sim.w) * dt;
       }
       sim.th += sim.w * dt;
+      if (Math.abs(sim.th) < 1e-4 && Math.abs(sim.w) < 1e-3) {
+        sim.th = 0;
+        sim.w = 0;
+      }
       if (reduced) {
         sim.th = 0;
         sim.w = 0;
@@ -501,7 +505,7 @@ export default function Trap() {
         sim.lift = 0;
         sim.liftV = 0;
       }
-      sim.jitter *= Math.exp(-7 * dt);
+      sim.jitter = sim.jitter < 0.002 ? 0 : sim.jitter * Math.exp(-7 * dt);
       const shake = reduced ? 0 : Math.sin(now / 16) * sim.jitter * (k === 'cage' ? 2.2 : 3.5);
 
       // ---- the jelly rides along while it is locked in
@@ -512,11 +516,19 @@ export default function Trap() {
 
       const scale = Math.max(0.001, runtime.jellyR / 100);
       const tf = `translate3d(${bx.toFixed(1)}px, 0, 0) rotate(${sim.th.toFixed(4)}rad) translate3d(${shake.toFixed(2)}px, ${(L + sim.lift).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-      back.style.transform = tf;
-      front.style.transform = tf;
+      // Only touch the DOM when something changed: a fresh style write every
+      // frame makes the browser redo the trap's layers even when it sits still.
+      if (tf !== sim.lastTf) {
+        sim.lastTf = tf;
+        back.style.transform = tf;
+        front.style.transform = tf;
+      }
       const hide = swallowing || runtime.jellyR < 20 ? '0' : '1';
-      back.style.opacity = hide;
-      front.style.opacity = hide;
+      if (hide !== sim.lastHide) {
+        sim.lastHide = hide;
+        back.style.opacity = hide;
+        front.style.opacity = hide;
+      }
 
       // ---- padlock and door rattle on their own little hinges
       sim.lockW += (-90 * sim.lockTh - 4 * sim.lockW - Math.sin(sim.th) * 30) * dt;

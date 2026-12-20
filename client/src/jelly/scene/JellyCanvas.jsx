@@ -7,6 +7,16 @@ import Captives from './Captives.jsx';
 import ApproachRig from './ApproachRig.jsx';
 import { store } from '../state/store.js';
 
+/**
+ * Phones and low-end machines draw the 3D layer at 1x with no anti-aliasing:
+ * it covers the whole screen, so every extra pixel is GPU work each frame.
+ */
+const lowEnd =
+  typeof window !== 'undefined' &&
+  (window.matchMedia?.('(pointer: coarse)').matches ||
+    (navigator.hardwareConcurrency ?? 8) <= 4 ||
+    (navigator.deviceMemory ?? 8) <= 4);
+
 function markOff() {
   store.setState({ webgl: 'off' });
 }
@@ -37,8 +47,8 @@ export default function JellyCanvas() {
         className="jf-canvas"
         orthographic
         camera={{ position: [0, 0, 1200], near: 1, far: 4000, zoom: 1 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        dpr={lowEnd ? 1 : [1, 1.5]}
+        gl={{ antialias: !lowEnd, alpha: true, powerPreference: 'high-performance' }}
         eventSource={document.getElementById('root')}
         eventPrefix="client"
         style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 1 }}

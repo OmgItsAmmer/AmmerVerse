@@ -4,6 +4,7 @@ import { useAnchor, useZone } from '../scene/anchors.js';
 import JellyControls from '../components/JellyControls.jsx';
 import Fallback from '../components/Fallback.jsx';
 import JellyName from '../components/JellyName.jsx';
+import Peeker from '../components/Peeker.jsx';
 import FloatField from '../components/FloatField.jsx';
 import CityShadows from '../components/CityShadows.jsx';
 
@@ -56,6 +57,7 @@ export default function Hero() {
           <Fallback role="hero" />
         </div>
       </div>
+      <Peeker />
       <FloatField
         zone="hero"
         render={(id, focused) => <Moment id={id} focused={focused} />}

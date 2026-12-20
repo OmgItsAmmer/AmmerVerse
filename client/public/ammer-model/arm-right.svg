@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <path fill="#FFF4DD" d="M236 220Q260 213 274 243L282 258L296 231L329 243Q322 310 291 313Q267 316 248 283Q261 244 236 220"/>
+  <path fill="#E3C3A0" d="M246 254Q280 310 305 288Q322 271 329 243Q320 311 290 313Q266 314 248 283Z"/>
+  <path fill="none" stroke="#201925" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" d="M236 220Q260 213 274 243L282 258L296 231L329 243Q322 310 291 313Q267 316 248 283Q261 244 236 220"/>
+  <path fill="none" stroke="#201925" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M282 258L278 274M281 261L291 269"/>
+  <path fill="#D9A581" d="M299 236L300 222Q285 211 284 195Q284 187 291 189L301 200L294 174Q293 166 300 167Q304 167 311 190L310 163Q313 155 319 162L323 189L330 168Q337 162 339 171L334 195L344 183Q352 180 351 189L341 212Q339 220 327 229L325 244Z"/>
+  <path fill="#B77A60" d="M287 192Q300 212 310 213Q332 223 343 204Q336 225 327 229L325 244L299 236L300 222Q285 208 287 192Z"/>
+  <path fill="none" stroke="#201925" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" d="M299 236L300 222Q285 211 284 195Q284 187 291 189L301 200L294 174Q293 166 300 167Q304 167 311 190L310 163Q313 155 319 162L323 189L330 168Q337 162 339 171L334 195L344 183Q352 180 351 189L341 212Q339 220 327 229L325 244Z"/>
+  <path fill="none" stroke="#201925" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M301 200Q317 199 320 211M329 200Q326 203 326 208"/>
+  <path fill="#163A39" stroke="#201925" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" d="M297 223L330 231L329 242L294 234Z"/>
+  <path fill="#D7AB66" stroke="#201925" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M302 227C303 214 322 217 321 230C320 244 300 241 302 227Z"/>
+  <path fill="#163A39" d="M305 227C306 218 319 220 318 229C317 239 304 237 305 227Z"/>
+  <path fill="#FFF4DD" d="M311 223L313 229L316 230L311 230Z"/>
+  <path fill="#FFF4DD" stroke="#201925" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M291 233L334 244L329 262L285 250Z"/>
+  <path fill="#E3C3A0" d="M294 237L298 238L295 250L291 249ZM304 240L307 241L304 252L301 251ZM322 245L326 246L323 258L319 257Z"/>
+</svg>

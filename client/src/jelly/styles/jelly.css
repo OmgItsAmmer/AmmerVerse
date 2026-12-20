@@ -6017,3 +6017,539 @@ html {
     font-size: 12.5px;
   }
 }
+
+/* ---------- v48: contact. The pigeon holds the message cloud; the traveller unrolls a map of links ---------- */
+/* The cloud floats above the pigeon on the pillar (the pigeon sits ~171% of the
+   traveller's height up, just right of the traveller). */
+.jf .jf-contact .jf-thought {
+  right: calc(-13% - 120px);
+  bottom: calc(172% + 64px);
+}
+.jf .jf-contact .jf-thought__puff--1 {
+  right: 22%;
+  bottom: -16px;
+}
+.jf .jf-contact .jf-thought__puff--2 {
+  right: 19%;
+  bottom: -36px;
+}
+.jf .jf-contact .jf-thought__puff--3 {
+  right: 17%;
+  bottom: -52px;
+}
+.jf-thought__who {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  top: 22%;
+  font: 700 13px/1.2 var(--font-display, inherit);
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: color-mix(in srgb, var(--accent) 80%, #1d1230);
+}
+.jf .jf-contact .jf-thought__text {
+  top: 37%;
+}
+.jf-thought__sent {
+  position: absolute;
+  right: calc(-13% - 4px);
+  bottom: calc(172% + 6px);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 8px 18px rgba(30, 14, 40, 0.18);
+  translate: 50% 0;
+  animation: jf-reveal 0.35s var(--jelly-soft, ease) both;
+}
+.jf-thought__sent:empty {
+  display: none;
+}
+
+/* The map: a parchment sheet held out to the left of the traveller. */
+.jf-map {
+  position: absolute;
+  z-index: 2;
+  right: calc(100% + 26px);
+  bottom: -12%;
+  width: clamp(290px, 21vw, 320px);
+  padding: 16px 16px 14px;
+  border-radius: 6px 14px 8px 12px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(160, 110, 60, 0.12), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(160, 110, 60, 0.14), transparent 45%),
+    #f6e9c9;
+  border: 2px solid #1d1230;
+  box-shadow:
+    inset 0 0 0 4px #f6e9c9,
+    inset 0 0 0 5.5px rgba(138, 106, 68, 0.45),
+    0 16px 30px rgba(30, 14, 40, 0.2);
+  color: #2c1d12;
+  text-align: left;
+  rotate: -1.5deg;
+  animation: jf-thought-float 5.6s ease-in-out infinite;
+}
+/* a little tail pointing at the traveller */
+.jf-map::after {
+  content: '';
+  position: absolute;
+  right: -13px;
+  bottom: 54px;
+  width: 22px;
+  height: 22px;
+  background: #f6e9c9;
+  border: 2px solid #1d1230;
+  border-left: 0;
+  border-bottom: 0;
+  rotate: 45deg;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.jf-map__title {
+  margin: 0 0 10px;
+  font: 700 15px/1.25 var(--font-display, inherit);
+  letter-spacing: -0.01em;
+}
+.jf-map__routes {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the dotted road joining the pins */
+.jf-map__routes::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  bottom: 14px;
+  border-left: 2px dashed rgba(138, 74, 52, 0.55);
+}
+.jf-map__route {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px auto minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  padding: 3px 8px 3px 0;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    translate 0.25s var(--jelly-soft, ease);
+}
+.jf-map__route:hover,
+.jf-map__route:focus-visible {
+  background: rgba(138, 106, 68, 0.14);
+  translate: 3px 0;
+}
+.jf-map__route:focus-visible {
+  outline: 2px solid #1d1230;
+  outline-offset: 1px;
+}
+.jf-map__pin {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #1d1230;
+  background: #fffaf0;
+  color: var(--route, #1d1230);
+}
+.jf-map__pin svg {
+  width: 18px;
+  height: 18px;
+}
+.jf-map__route--whatsapp {
+  --route: #1f9e55;
+}
+.jf-map__route--linkedin {
+  --route: #0a66c2;
+}
+.jf-map__route--github {
+  --route: #1d1230;
+}
+.jf-map__route--upwork {
+  --route: #14a800;
+}
+.jf-map__route--email {
+  --route: #b0414e;
+}
+.jf-map__label {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.15;
+}
+.jf-map__note {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.25;
+  color: rgba(44, 29, 18, 0.72);
+}
+.jf-map__stamp {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border: 2px dashed #b0414e;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #7a2632;
+  rotate: 1.2deg;
+}
+.jf-map__stamp strong {
+  display: block;
+  font: 800 14px/1.2 var(--font-display, inherit);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-map {
+    animation: none;
+  }
+}
+.jf-map__title span {
+  display: block;
+  font-weight: 500;
+  font-size: 13px;
+  color: rgba(44, 29, 18, 0.72);
+}
+/* Phones: the cloud spans the screen above the pigeon, and the map folds into a
+   row of pins above the cloud. */
+@media (max-width: 560px) {
+  .jf .jf-contact .jf-thought {
+    bottom: calc(172% + 44px);
+    left: calc(50% - var(--pier-x, 80vw) + 16px);
+    right: auto;
+    width: calc(100vw - 32px);
+  }
+  .jf .jf-contact .jf-thought__puff--1 {
+    right: 6%;
+    bottom: -10px;
+  }
+  .jf .jf-contact .jf-thought__puff--2 {
+    right: 5%;
+    bottom: -24px;
+  }
+  .jf .jf-contact .jf-thought__puff--3 {
+    right: 4.5%;
+    bottom: -36px;
+  }
+  .jf-thought__who {
+    top: 20%;
+    font-size: 12px;
+  }
+  .jf .jf-contact .jf-thought__text {
+    top: 34%;
+    font-size: 14px;
+  }
+  .jf-thought__sent {
+    right: auto;
+    left: calc(50% - var(--pier-x, 80vw) + 50vw);
+    translate: -50% 0;
+  }
+  .jf-map {
+    left: calc(50% - var(--pier-x, 80vw) + 16px);
+    right: auto;
+    bottom: calc(172% + 54px + (100vw - 32px) * 0.4545);
+    width: calc(100vw - 32px);
+    padding: 12px 12px 10px;
+    rotate: -0.6deg;
+  }
+  .jf-map::after {
+    content: none;
+  }
+  .jf-map__title {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .jf-map__title span {
+    display: inline;
+    margin-left: 4px;
+    font-size: 12px;
+  }
+  .jf-map__routes {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .jf-map__routes::before {
+    left: 10%;
+    right: 10%;
+    top: 16px;
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px dashed rgba(138, 74, 52, 0.55);
+  }
+  .jf-map__route {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 3px;
+    padding: 0 0 4px;
+  }
+  .jf-map__route:hover,
+  .jf-map__route:focus-visible {
+    translate: 0 -2px;
+  }
+  .jf-map__label {
+    font-size: 11.5px;
+  }
+  .jf-map__note {
+    display: none;
+  }
+  .jf-map__stamp {
+    margin-top: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    text-align: center;
+  }
+  .jf-map__stamp strong {
+    display: inline;
+    margin-right: 4px;
+    font-size: 11.5px;
+  }
+  .jf-map__stamp-more {
+    display: none;
+  }
+}
+/* Short phones: drop the map's heading so it clears the CONTACT title. */
+@media (max-width: 560px) and (max-height: 740px) {
+  .jf-map__title {
+    display: none;
+  }
+}
+
+/* ---------- v49: performance. Tether shadows are plain offset shapes, not filters ---------- */
+.jf-tether--roots,
+.jf-tether--silk {
+  filter: none;
+}
+.jf-roots .jf-root__shadow {
+  fill: rgba(20, 12, 4, 0.22);
+  transform: translate(0, 5px);
+}
+.jf-tether--silk .jf-silk__glow {
+  stroke: rgba(255, 236, 190, 0.28);
+  stroke-width: 5;
+}
+.jf-blob-label.is-on {
+  animation: jf-reveal 0.25s ease both;
+}
+/* Screens you are not on are skipped entirely: no style, layout, paint or
+   CSS animation work for their backgrounds and NPCs. */
+.jf-screen:not(.is-active):not(.is-leaving) {
+  content-visibility: hidden;
+}
+
+/* ---------- v50: Work on phones. Categories first; one category's projects at a time ---------- */
+.jf-float.is-tucked {
+  pointer-events: none;
+}
+.jf-float.is-picked .jf-blob {
+  box-shadow:
+    0 0 0 3px #fff8e0,
+    0 0 22px 4px color-mix(in srgb, var(--c, #d4a23a) 70%, transparent);
+}
+@media (max-width: 699px) {
+  .jf .jf-float:not(.is-focused) .jf-pr.jf-mo--fact.jf-cat {
+    padding: 12px 14px;
+  }
+  .jf .jf-float:not(.is-focused) .jf-cat .jf-mo__title {
+    max-width: none;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .jf-float:has(.jf-cat):not(.is-picked) {
+    filter: saturate(0.75) brightness(0.92);
+  }
+}
+
+/* ---------- v52: easter egg. Ammer swings across after a trap breaks ---------- */
+.jf-swing {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.jf-swing__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.jf-swing__rope {
+  fill: none;
+  stroke-linecap: round;
+}
+.jf-swing--vine .jf-swing__rope--under {
+  stroke: #1a0e06;
+  stroke-width: 8;
+}
+.jf-swing--vine .jf-swing__rope {
+  stroke: #5a3a1e;
+  stroke-width: 4.5;
+}
+.jf-swing--silk .jf-swing__rope--under {
+  stroke: rgba(255, 236, 190, 0.3);
+  stroke-width: 5;
+}
+.jf-swing--silk .jf-swing__rope {
+  stroke: rgba(252, 246, 232, 0.95);
+  stroke-width: 1.7;
+}
+.jf-swing__guy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(92px, 8.5vw, 150px);
+  aspect-ratio: 4 / 5;
+  will-change: transform, opacity;
+}
+.jf-swing__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 79.5% 37%; /* his hand, where he holds the line */
+  filter: drop-shadow(0 8px 10px rgba(20, 14, 30, 0.28));
+  user-select: none;
+}
+.jf-swing__cloud {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: 210px;
+  padding: 7px 12px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.25;
+  text-align: center;
+  color: #1d1230;
+  background: #fff;
+  box-shadow:
+    0 8px 18px rgba(20, 14, 30, 0.2),
+    -10px 6px 0 -4px #fff,
+    12px 5px 0 -5px #fff;
+  margin-top: -10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-swing {
+    display: none;
+  }
+}
+
+/* ---------- v54: Home. Ammer hides behind his #1 jelly ---------- */
+.jf-peek {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1; /* under the jellies (.jf-field is 2) and their roots */
+  width: 160px;
+  aspect-ratio: 4 / 5;
+  pointer-events: none;
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+.jf-peek.is-hidden {
+  visibility: hidden;
+}
+.jf-peek__art {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 8px 12px rgba(20, 14, 30, 0.25));
+}
+.jf-peek__part,
+.jf-peek__scream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+/* Default: hands hidden behind his back, the shock pose swaps in raised arms. */
+.jf-peek__arm-l,
+.jf-peek__arm-r,
+.jf-peek__arm-up,
+.jf-peek__scream {
+  display: none;
+}
+.jf-peek__eyes {
+  transform-origin: 51% 27.6%;
+}
+/* Peeking: shifty eyes, darting side to side. */
+.jf-peek.is-peek .jf-peek__eyes {
+  animation: jf-peek-shifty 0.9s ease-in-out infinite;
+}
+@keyframes jf-peek-shifty {
+  0%, 100% { translate: -1.5% 0; }
+  50% { translate: 2% 0; }
+}
+/* Caught: both hands up, eyes wide, screaming, shaking. */
+.jf-peek.is-shock .jf-peek__arm-r,
+.jf-peek.is-shock .jf-peek__arm-up,
+.jf-peek.is-shock .jf-peek__scream {
+  display: block;
+}
+.jf-peek.is-shock .jf-peek__arm-r {
+  transform-origin: 63.75% 47.8%;
+  transform: rotate(-12deg);
+}
+.jf-peek.is-shock .jf-peek__arm-up {
+  transform-origin: 48.75% 47.8%;
+  transform: scaleX(-1) rotate(-12deg);
+}
+.jf-peek.is-shock .jf-peek__eyes {
+  scale: 1.25;
+}
+.jf-peek.is-shock .jf-peek__art {
+  animation: jf-peek-shake 0.09s linear infinite alternate;
+}
+@keyframes jf-peek-shake {
+  from { translate: -2px 0; }
+  to { translate: 2px -1px; }
+}
+/* Composed again: hands behind his back, a small sway. */
+.jf-peek.is-calm .jf-peek__art {
+  animation: jf-peek-sway 2.4s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+@keyframes jf-peek-sway {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+.jf-peek__bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5; /* over the jelly, even when it covers him again */
+  pointer-events: none;
+}
+.jf-peek__say {
+  display: block;
+  width: max-content;
+  max-width: 230px;
+  padding: 9px 14px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.3;
+  text-align: center;
+  color: #1d1230;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(20, 14, 30, 0.22);
+  animation: jf-reveal 0.25s var(--jelly-soft, ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf-peek {
+    display: none;
+  }
+}

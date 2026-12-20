@@ -17,8 +17,8 @@ const stagger = {
 const CHANNELS = [
     {
         label: 'Email',
-        value: 'rapidsai26@gmail.com',
-        href: 'mailto:rapidsai26@gmail.com',
+        value: 'ammersaeed21@gmail.com',
+        href: 'mailto:ammersaeed21@gmail.com',
     },
     {
         label: 'GitHub',

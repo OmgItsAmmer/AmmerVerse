@@ -131,6 +131,47 @@ function workColumns(W, H, cell, name) {
   return out;
 }
 
+/** Phones are too narrow for every column of Work at once. */
+const PHONE_W = 700;
+const isPhoneWork = (zone, W) => zone === 'work' && W < PHONE_W;
+
+/**
+ * Work on a phone: the categories sit in two rows at the bottom, and only the
+ * picked category's projects hang above them, two to a row.
+ */
+function workPhone(W, H, cell, name, cat) {
+  const out = new Map();
+  const row2Y = H - Math.max(42, cell * 0.3);
+  const row1Y = row2Y - Math.max(58, cell * 0.42);
+  const first = CATEGORY_IDS.slice(0, 3);
+  const second = CATEGORY_IDS.slice(3);
+  first.forEach((id, i) => out.set(id, { x: (W * (1 + 2 * i)) / (2 * first.length), y: row1Y, below: [], top: false, cat: true }));
+  second.forEach((id, i) => out.set(id, { x: (W * (1 + 2 * i)) / (2 * second.length), y: row2Y, below: [], top: false, cat: true }));
+  const list = CATEGORY_PIECES[cat]?.projects ?? [];
+  const cols = list.length > 1 ? 2 : 1;
+  const rows = Math.ceil(list.length / cols);
+  // Kept above the Back / Next guides that stand in the lower corners.
+  const lowest = Math.min(row1Y - cell * 0.85, H * 0.55);
+  const highest = (name ? name.b : 60) + 20 + cell * 0.3;
+  const rowH = rows > 1 ? Math.min(cell * 0.95, (lowest - highest) / (rows - 1)) : 0;
+  const rowsOf = Array.from({ length: rows }, (_, r) => {
+    const items = list.slice(r * cols, (r + 1) * cols);
+    return items.map((id, j) => ({ id, x: items.length === 1 ? W / 2 : W * (j ? 0.68 : 0.32) }));
+  });
+  let prev = [{ id: cat, x: out.get(cat)?.x ?? W / 2 }];
+  rowsOf.forEach((row, r) => {
+    const above = rowsOf[r + 1] ?? [];
+    row.forEach((it, j) => {
+      const below = [prev.reduce((a, q) => (Math.abs(q.x - it.x) < Math.abs(a.x - it.x) ? q : a)).id];
+      // Nothing hangs right above it: silk from the top of the screen holds it.
+      const top = !above.some((q) => Math.abs(q.x - it.x) < W * 0.1);
+      out.set(it.id, { x: it.x, y: lowest - r * rowH + (j % 2 ? 6 : -6), below, top });
+    });
+    prev = row;
+  });
+  return out;
+}
+
 /** Work's tethers for one piece, from its place in the columns. */
 function columnTethers(info, i) {
   const list = [];
@@ -194,7 +235,9 @@ function makeTethers(i) {
   return list;
 }
 
-const f1 = (n) => n.toFixed(1);
+// One decimal, and never "-0.0": a sign flip on a settled value would
+// count as a change and rebuild the shape every frame.
+const f1 = (n) => (Math.abs(n) < 0.05 ? '0.0' : n.toFixed(1));
 
 const ring = (x, y, r) => `M ${f1(x - r)} ${f1(y)} a ${r} ${r} 0 1 0 ${f1(r * 2)} 0 a ${r} ${r} 0 1 0 ${f1(-r * 2)} 0 `;
 
@@ -289,11 +332,13 @@ export default function FloatField({ zone, render, label, empty }) {
   const field = useRef(null);
   const webs = useRef(null);
   const pinned = useStore((s) => s.zone === zone && Boolean(TRAP_KIND[s.zone]) && s.trapOpen);
+  const workCat = useStore((s) => s.workCat) ?? CATEGORY_IDS[0];
+  const layoutKey = useRef(null);
   const bodies = useRef(new Map());
   const buddy = useRef(null);
   const prev = useRef(items);
-  const live = useRef({ sorted, focus, items, pinned });
-  live.current = { sorted, focus, items, pinned };
+  const live = useRef({ sorted, focus, items, pinned, workCat });
+  live.current = { sorted, focus, items, pinned, workCat };
 
   // New piece: the mess is back. Gone piece: let it fly home first.
   useEffect(() => {
@@ -336,6 +381,7 @@ export default function FloatField({ zone, render, label, empty }) {
       if (!f) return;
       if (!bodies.current.size) {
         webs.current?.replaceChildren();
+        if (zone === 'hero') runtime.pfp = null;
         return;
       }
       const dt = Math.min((now - last) / 1000, 1 / 30);
@@ -354,7 +400,7 @@ export default function FloatField({ zone, render, label, empty }) {
         const r = el.getBoundingClientRect();
         if (r.width) obstacles.push({ l: r.left - fr.left - 14, t: r.top - fr.top - 14, r: r.right - fr.left + 14, b: r.bottom - fr.top + 14 });
       }
-      const { sorted: isSorted, focus: focusId, items: order, pinned: isPinned } = live.current;
+      const { sorted: isSorted, focus: focusId, items: order, pinned: isPinned, workCat: cat } = live.current;
       const all = [...bodies.current.values()];
       // Read sizes first, then write transforms: no layout thrash.
       all.forEach((b) => {
@@ -397,10 +443,35 @@ export default function FloatField({ zone, render, label, empty }) {
         // Spaced by every piece's closed size, the opened one too, so the
         // others stay put while one is open.
         const cell = Math.max(110, ...all.filter((b) => !b.leaving).map((b) => Math.max(b.restW ?? 0, b.restH ?? 0))) + 20;
-        const columns = zone === 'work' ? workColumns(W, H, cell, name) : null;
+        const phone = isPhoneWork(zone, W);
+        // Picking another category on a phone (or turning it sideways) moves
+        // pieces to new places: let go and catch them again, fresh silk.
+        const key = phone ? `phone:${cat}` : 'wide';
+        if (layoutKey.current !== null && layoutKey.current !== key) {
+          all.forEach((b) => {
+            b.pinAt = 0;
+            b.tethers = null;
+            b.restored = false;
+            b.born = Math.min(b.born, now - 600);
+          });
+        }
+        layoutKey.current = key;
+        const shownIds = phone ? new Set([...CATEGORY_IDS, ...(CATEGORY_PIECES[cat]?.projects ?? [])]) : null;
+        const columns = zone === 'work' ? (phone ? workPhone(W, H, cell, name, cat) : workColumns(W, H, cell, name)) : null;
         const slots = columns ? null : zone === 'hero' ? heroSlots(deck.length, W, H, cell, name) : pinSlots(deck.length, W, H, cell, name);
         resting.forEach((b) => {
           const i = Math.max(0, deck.indexOf(b.roleId));
+          // On a phone, projects of other categories tuck away into their category.
+          b.tucked = Boolean(shownIds && !shownIds.has(b.roleId));
+          if (b.tucked) {
+            const home = columns.get(CATEGORY_IDS.find((c) => CATEGORY_PIECES[c].projects.includes(b.roleId))) ?? { x: W / 2, y: H };
+            target.set(b, home);
+            b.tx = home.x;
+            b.ty = home.y;
+            b.pinAt = b.pinAt || now;
+            b.tethers = null;
+            return;
+          }
           const info = columns?.get(b.roleId);
           const slot = info ?? slots?.[i] ?? { x: W / 2, y: H / 2 };
           b.slot = i;
@@ -480,7 +551,7 @@ export default function FloatField({ zone, render, label, empty }) {
         b.damp = b.leaving ? 10 : calm ? 14 : k > 200 ? 22 : k > 2 ? 7.5 : 2.4;
         // Size rides its own spring: squeezes out with an overshoot, and
         // melts smoothly on the way home.
-        const want = b.leaving ? 0 : 1;
+        const want = b.leaving || b.tucked ? 0 : 1;
         const gk = b.leaving ? 90 : 160;
         const gc = b.leaving ? 16 : 11;
         b.gv += (gk * (want - b.g) - gc * b.gv) * dt;
@@ -583,11 +654,26 @@ export default function FloatField({ zone, render, label, empty }) {
         const s = reduced ? 0 : Math.min(speed / 2400, 0.2);
         const ang = Math.atan2(b.vy, b.vx);
         const shrink = reduced ? (b.leaving ? 0 : 1) : b.g;
-        b.el.style.opacity = b.leaving ? Math.min(1, b.g * 1.6).toFixed(3) : '';
+        b.el.style.opacity = b.leaving || b.tucked ? Math.min(1, b.g * 1.6).toFixed(3) : '';
+        const picked = !b.tucked && b.roleId === cat && isPhoneWork(zone, W) && Boolean(CATEGORY_PIECES[b.roleId]);
+        if (b.el.classList.contains('is-tucked') !== Boolean(b.tucked)) {
+          b.el.classList.toggle('is-tucked', Boolean(b.tucked));
+          b.el.inert = Boolean(b.tucked);
+        }
+        if (b.el.classList.contains('is-picked') !== picked) b.el.classList.toggle('is-picked', picked);
         b.el.style.transform =
           `translate3d(${(b.x - hw).toFixed(1)}px, ${(b.y - hh).toFixed(1)}px, 0) ` +
           `rotate(${ang}rad) scale(${((1 + s) * shrink).toFixed(3)}, ${((1 - s * 0.8) * shrink).toFixed(3)}) rotate(${-ang}rad)` +
           (b.fsx !== undefined ? ` scale(${b.fsx.toFixed(4)}, ${b.fsy.toFixed(4)})` : '');
+      }
+
+      // Home's #1 jelly: where it rests and where it is now, for the one
+      // hiding behind it (see Peeker). Field coordinates.
+      if (zone === 'hero') {
+        const pb = all.find((b) => b.roleId === 'pfp' && !b.leaving);
+        runtime.pfp = pb?.pinAt
+          ? { sx: pb.tx ?? pb.x, sy: pb.ty ?? pb.y, x: pb.x, y: pb.y, w: pb.restW ?? pb.w, h: pb.restH ?? pb.h, drag: Boolean(pb.drag), focused: pb.id === focusId }
+          : null;
       }
 
       // ---- tethers: silk threads on Work, roots on Home
@@ -613,8 +699,8 @@ export default function FloatField({ zone, render, label, empty }) {
               g.setAttribute('class', `jf-tether jf-tether--${kind} ${kind === 'roots' ? 'jf-roots' : ''}`);
               const layers =
                 kind === 'silk'
-                  ? ['jf-silk__main', 'jf-silk__fine', 'jf-silk__web', 'jf-silk__dew']
-                  : ['jf-root__edge', 'jf-root__bark', 'jf-root__fibre jf-root__fibre--b', 'jf-root__fibre', 'jf-root__hi', 'jf-root__thorn'];
+                  ? ['jf-silk__glow', 'jf-silk__main', 'jf-silk__fine', 'jf-silk__web', 'jf-silk__dew']
+                  : ['jf-root__shadow', 'jf-root__edge', 'jf-root__bark', 'jf-root__fibre jf-root__fibre--b', 'jf-root__fibre', 'jf-root__hi', 'jf-root__thorn'];
               layers.forEach((c) => {
                 const path = document.createElementNS(SVG, 'path');
                 path.setAttribute('class', c);
@@ -654,20 +740,24 @@ export default function FloatField({ zone, render, label, empty }) {
               if (x.at && Math.abs(x.at[0]) > Math.abs(x.at[1])) b.vx += x.at[0] > 0 ? 140 : -140;
               else b.vy += x.top ? -140 : 140;
             }
-            x.wob *= Math.exp(-5 * dt);
-            const wob = reduced ? 0 : x.wob * Math.sin(now / 28 + x.phase);
+            x.wob = Math.abs(x.wob) < 0.05 ? 0 : x.wob * Math.exp(-5 * dt);
+            const wob = reduced || !x.wob ? 0 : x.wob * Math.sin(now / 28 + x.phase);
             const px = b.x + (x.at ? x.at[0] : x.ox) * b.w;
             const py = b.y + (x.at ? x.at[1] : (x.top ? -1 : 1) * 0.4) * b.h;
             const ex = ax + (px - ax) * p;
             const ey = ay + (py - ay) * p;
             // Only rebuild the shape when it actually moved.
-            const sig = `${f1(ax)},${f1(ay)},${f1(ex)},${f1(ey)},${wob.toFixed(1)},${f1(p * 100)}`;
+            const sig = `${f1(ax)},${f1(ay)},${f1(ex)},${f1(ey)},${f1(wob)},${f1(p * 100)}`;
             if (sig !== x.sig) {
               x.sig = sig;
               const ds = p <= 0.001 ? [] : kind === 'silk' ? silkPaths(ax, ay, ex, ey, wob, x.phase) : rootPaths(ax, ay, ex, ey, x.top, wob, x.phase);
-              [...g.children].forEach((path, i) => path.setAttribute('d', ds[i] ?? ''));
+              // The first layer is a soft shadow (roots) or glow (silk) drawn
+              // from the main shape: much cheaper than a CSS drop-shadow,
+              // which re-filters the whole group on every change.
+              [...g.children].forEach((path, i) => path.setAttribute('d', ds[Math.max(0, i - 1)] ?? ''));
             }
-            g.style.opacity = b.id === focusId ? '0.15' : '';
+            const op = b.id === focusId ? '0.15' : '';
+            if (g.style.opacity !== op) g.style.opacity = op;
           });
         }
         for (const g of [...svg.children]) if (!seen.has(g.getAttribute('data-t'))) g.remove();
@@ -685,7 +775,10 @@ export default function FloatField({ zone, render, label, empty }) {
       }
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (zone === 'hero') runtime.pfp = null;
+    };
   }, [active, zone]);
 
   const register = (m) => (el) => {
@@ -755,7 +848,7 @@ export default function FloatField({ zone, render, label, empty }) {
       b.drag = null;
       if (ev.type === 'pointercancel') return;
       if (!moved) {
-        store.setState({ focusPiece: store.getState().focusPiece === m.id ? null : m.id });
+        tap(m);
         return;
       }
       // Dropped back on the big jelly: it merges.
@@ -769,10 +862,22 @@ export default function FloatField({ zone, render, label, empty }) {
     window.addEventListener('pointercancel', up);
   };
 
+  // A tap opens a piece. On a phone, tapping another category on Work
+  // shows that category's projects instead; tap it again to open it.
+  const tap = (m) => {
+    const s = store.getState();
+    const W = field.current?.clientWidth ?? 0;
+    if (isPhoneWork(zone, W) && CATEGORY_PIECES[m.roleId] && (s.workCat ?? CATEGORY_IDS[0]) !== m.roleId) {
+      store.setState({ workCat: m.roleId, focusPiece: null });
+      return;
+    }
+    store.setState({ focusPiece: s.focusPiece === m.id ? null : m.id });
+  };
+
   const onKeyDown = (m) => (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
-    store.setState({ focusPiece: store.getState().focusPiece === m.id ? null : m.id });
+    tap(m);
   };
 
   const sort = () => {
