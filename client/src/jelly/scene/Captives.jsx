@@ -27,7 +27,7 @@ const tap = (e) => {
   window.dispatchEvent(new Event('jf-summon-slicer'));
 };
 const over = () => {
-  document.body.style.cursor = 'pointer';
+  document.body.style.cursor = 'var(--cur-pointer)';
 };
 const out = () => {
   document.body.style.cursor = '';

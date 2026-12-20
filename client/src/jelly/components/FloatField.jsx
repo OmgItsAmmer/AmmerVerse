@@ -381,7 +381,6 @@ export default function FloatField({ zone, render, label, empty }) {
       if (!f) return;
       if (!bodies.current.size) {
         webs.current?.replaceChildren();
-        if (zone === 'hero') runtime.pfp = null;
         return;
       }
       const dt = Math.min((now - last) / 1000, 1 / 30);
@@ -667,15 +666,6 @@ export default function FloatField({ zone, render, label, empty }) {
           (b.fsx !== undefined ? ` scale(${b.fsx.toFixed(4)}, ${b.fsy.toFixed(4)})` : '');
       }
 
-      // Home's #1 jelly: where it rests and where it is now, for the one
-      // hiding behind it (see Peeker). Field coordinates.
-      if (zone === 'hero') {
-        const pb = all.find((b) => b.roleId === 'pfp' && !b.leaving);
-        runtime.pfp = pb?.pinAt
-          ? { sx: pb.tx ?? pb.x, sy: pb.ty ?? pb.y, x: pb.x, y: pb.y, w: pb.restW ?? pb.w, h: pb.restH ?? pb.h, drag: Boolean(pb.drag), focused: pb.id === focusId }
-          : null;
-      }
-
       // ---- tethers: silk threads on Work, roots on Home
       const svg = webs.current;
       if (svg) {
@@ -775,10 +765,7 @@ export default function FloatField({ zone, render, label, empty }) {
       }
     };
     raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      if (zone === 'hero') runtime.pfp = null;
-    };
+    return () => cancelAnimationFrame(raf);
   }, [active, zone]);
 
   const register = (m) => (el) => {

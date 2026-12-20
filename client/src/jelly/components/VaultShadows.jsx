@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { openThanks } from '../state/store.js';
+import { openMe, openThanks } from '../state/store.js';
 
 
 /**
@@ -143,6 +143,11 @@ const PIECES = (() => {
 const STAND_X = 190;
 const STAND_Y = Math.round(heapTop(STAND_X)) + 14;
 
+/** Where Ammer stands, on the right of the hall. */
+const AMMER_X = 1240;
+const AMMER_Y = Math.round(heapTop(AMMER_X)) + 14;
+const AMMER_ART = `${import.meta.env.BASE_URL}ammer-model/full.svg`;
+
 /** Your own art for this spot, if you add it; otherwise the Keeper is drawn. */
 const CUSTOM_ART = `${import.meta.env.BASE_URL}vault-npc/npc.svg`;
 
@@ -223,7 +228,12 @@ export default function VaultShadows() {
       const s = Math.max(w / W, h / H);
       const ox = (w - W * s) / 2;
       const oy = h - H * s;
-      el.style.setProperty('--who-x', `${Math.max(90, ox + STAND_X * s).toFixed(1)}px`);
+      // Phones: just right of the Back sign, opposite Ammer.
+      el.style.setProperty('--who-x', `${(w < 700 ? w * 0.27 : Math.max(90, ox + STAND_X * s)).toFixed(1)}px`);
+      // Ammer, on the right; on phones just left of the Next sign.
+      const mx = w < 700 ? w * 0.6 : Math.min(w - 80, ox + AMMER_X * s);
+      el.style.setProperty('--me-x', `${mx.toFixed(1)}px`);
+      el.style.setProperty('--me-y', `${(oy + AMMER_Y * s).toFixed(1)}px`);
       el.style.setProperty('--who-y', `${(oy + STAND_Y * s).toFixed(1)}px`);
       el.style.setProperty('--who-s', s.toFixed(4));
     };
@@ -386,6 +396,9 @@ export default function VaultShadows() {
         aria-label="About the art: inspired by Hollow Knight"
       >
         <Guardian />
+      </button>
+      <button type="button" className="jf-vault__me" onClick={openMe} aria-label="Who's this? Say hi to Ammer">
+        <img className="jf-vault__me-art" src={AMMER_ART} alt="" draggable="false" />
       </button>
     </div>
   );

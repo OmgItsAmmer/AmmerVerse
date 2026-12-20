@@ -24,7 +24,7 @@ let state = {
   workTint: 0, // index into WORK_TINTS; so does work, in darker colours
   trapHits: 0, // blows the trap around this screen's jelly has taken (3 breaks it)
   trapOpen: false, // the trap is broken and the jelly is free
-  thanks: false, // the Hollow Knight appreciation card is open
+  thanks: false, // a card is open: true (the Hollow Knight appreciation) or 'me' (Ammer says hi)
   saved: {}, // per screen: its pieces, kept while its trap stays broken
 };
 
@@ -65,11 +65,11 @@ export const runtime = {
   trapShift: { x: 0, y: 0 }, // how far the trap (a swinging cage) carries the jelly, px
   captives: new Map(), // piece id -> screen position of its little jelly in the trap
   restore: null, // { zone, at }: pieces coming back to a screen go straight to their places
-  pfp: null, // Home's #1 jelly: { sx, sy (resting spot), x, y, w, h, drag, focused }, field px
 };
 
 /** Open the Hollow Knight appreciation card (clicking the slicer does this). */
 export const openThanks = () => store.setState({ thanks: true });
+export const openMe = () => store.setState({ thanks: 'me' });
 
 /** Screens whose jelly starts locked in a trap, and which trap. */
 export const TRAP_KIND = { hero: 'roots', work: 'cage' };

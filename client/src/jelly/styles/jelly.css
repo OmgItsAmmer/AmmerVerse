@@ -291,7 +291,7 @@ img {
   border: 1.5px solid transparent;
   font: 600 15px/1 var(--font-body);
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition:
     transform 0.2s var(--ease-out),
     background-color 0.3s,
@@ -348,7 +348,7 @@ img {
   background: rgba(255, 255, 255, 0.6);
   color: var(--ink);
   font-size: 18px;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: transform 0.2s var(--ease-out), background 0.2s;
 }
 .jf-round:hover {
@@ -366,7 +366,7 @@ img {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
 }
 .jf-chips {
   display: flex;
@@ -507,7 +507,7 @@ img {
   backdrop-filter: blur(12px);
   color: var(--ink);
   font: 600 15px var(--font-body);
-  cursor: pointer;
+  cursor: var(--cur-pointer);
 }
 
 /* ============================================================
@@ -606,7 +606,7 @@ img {
   background: none;
   color: var(--ink);
   font: 600 14px var(--font-body);
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   border-radius: 999px;
 }
 .jf-pieces .jf-x {
@@ -664,7 +664,7 @@ img {
   background: none;
   color: var(--ink);
   font: 600 13.5px var(--font-body);
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   opacity: 0.82;
   transition: opacity 0.2s, transform 0.25s var(--ease-out);
 }
@@ -704,7 +704,7 @@ img {
   background: rgba(255, 255, 255, 0.4);
   color: var(--ink);
   font: 550 14px var(--font-body);
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: background 0.2s, border-color 0.2s;
 }
 .jf-tabs [role='tab'][aria-selected='true'] {
@@ -903,7 +903,7 @@ img {
   color: var(--ink);
   font: 650 1.15rem var(--font-display);
   text-align: left;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
 }
 .jf-steps__num {
   display: grid;
@@ -1200,7 +1200,7 @@ img {
   min-height: 60px;
   padding: 14px 20px;
   font: 650 1.08rem/1.3 var(--font-display);
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   list-style: none;
 }
 .jf-qa summary::-webkit-details-marker {
@@ -1293,7 +1293,7 @@ img {
   border: 1.5px solid transparent;
   font-size: 14.5px;
   font-weight: 550;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: background 0.2s, border-color 0.2s;
 }
 .jf-interest label.is-checked {
@@ -1929,7 +1929,7 @@ html.jf-pulling body {
   scroll-behavior: auto;
 }
 html.jf-pulling * {
-  cursor: grabbing !important;
+  cursor: var(--cur-grabbing) !important;
 }
 /* A roomier grab zone around the hero and contact jelly, so a pull that
    starts on its edge still grabs the jelly instead of scrolling. */
@@ -1981,7 +1981,7 @@ html.jf-pulling * {
     transform 0.5s var(--jelly-ease),
     filter 0.4s ease,
     color 0.3s ease;
-  cursor: default;
+  cursor: var(--cur-default);
 }
 @media (hover: hover) {
   .jf-name__letter:hover {
@@ -2190,7 +2190,7 @@ html {
 }
 .jf-round:disabled {
   opacity: 0.3;
-  cursor: default;
+  cursor: var(--cur-default);
   transform: none;
 }
 .jf-pager__dots {
@@ -2285,7 +2285,7 @@ html {
   border-radius: 46% 54% 52% 48%;
   background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--blob) 52%);
   opacity: 0.45;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition:
     transform 0.5s var(--jelly-ease),
     opacity 0.3s;
@@ -2887,14 +2887,14 @@ html {
   top: 0;
   left: 0;
   pointer-events: auto;
-  cursor: grab;
+  cursor: var(--cur-grab);
   touch-action: none;
   outline: none;
   will-change: transform;
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
 .jf-float:active {
-  cursor: grabbing;
+  cursor: var(--cur-grabbing);
 }
 .jf-field.has-focus .jf-float:not(.is-focused) {
   opacity: 0.5;
@@ -2902,7 +2902,7 @@ html {
 }
 .jf-float.is-focused {
   z-index: 3;
-  cursor: default;
+  cursor: var(--cur-default);
 }
 .jf-blob {
   position: relative;
@@ -3079,7 +3079,7 @@ html {
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   pointer-events: none;
   transform: translateX(-120%) rotate(-8deg);
   transition: transform 0.9s var(--jelly-ease);
@@ -3320,7 +3320,7 @@ html {
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   pointer-events: none;
   transition: transform 0.9s var(--jelly-ease);
   -webkit-tap-highlight-color: transparent;
@@ -3557,7 +3557,7 @@ html {
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   pointer-events: auto;
   will-change: transform;
   -webkit-tap-highlight-color: transparent;
@@ -4260,7 +4260,7 @@ html {
   border-radius: 10px;
   background: var(--accent);
   color: #fff;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: transform 0.18s var(--jelly-ease, ease), opacity 0.18s, background 0.18s;
 }
 .jf-thought__send svg {
@@ -4272,7 +4272,7 @@ html {
 }
 .jf-thought__send:disabled {
   opacity: 0.35;
-  cursor: default;
+  cursor: var(--cur-default);
 }
 .jf-thought__send:focus-visible {
   outline: 3px solid var(--accent);
@@ -4702,7 +4702,7 @@ html {
   border: 0;
   background: none;
   pointer-events: auto;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: transform 0.3s var(--jelly-ease, ease), filter 0.3s;
   transform-origin: 50% 100%;
 }
@@ -4739,7 +4739,7 @@ html {
   border-radius: 16px;
 }
 .jf-vault__who.is-done {
-  cursor: default;
+  cursor: var(--cur-default);
 }
 .jf-vault__who.is-done .jf-vault__halo,
 .jf-vault__who.is-done .jf-vault__wish {
@@ -4806,6 +4806,57 @@ html {
 /* v24: your own art in the Keeper's spot, mirrored to face right */
 .jf-vault__who-img {
   transform: scaleX(-1);
+}
+/* v56: Ammer on the right of the hall, mirrored to wave toward the middle.
+   His feet sit 10% above the art's bottom edge. Tap him: "Yep, that's me". */
+.jf-vault__me {
+  position: absolute;
+  z-index: 3;
+  left: var(--me-x, 82%);
+  top: var(--me-y, 80%);
+  width: calc(var(--who-s, 1) * 185px);
+  min-width: 100px;
+  translate: -50% -90%;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: var(--cur-pointer);
+  transform-origin: 50% 90%;
+  transition: transform 0.3s var(--jelly-ease, ease);
+}
+.jf-vault__me:hover,
+.jf-vault__me:focus-visible {
+  transform: translateY(-6px) scale(1.04);
+}
+.jf-vault__me:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+.jf-vault__me-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1);
+  user-select: none;
+  filter: drop-shadow(0 0 10px rgba(255, 244, 200, 0.9)) drop-shadow(0 12px 18px rgba(20, 10, 0, 0.35));
+}
+.jf-thanks__note {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+@media (max-width: 699px) {
+  .jf-vault__me {
+    width: 98px;
+    min-width: 0;
+  }
+  .jf .jf-vault__who {
+    width: 104px;
+    min-width: 0;
+  }
 }
 
 /* ---------- v25: the treasure is embedded like the rest of the scenery ----------
@@ -5499,7 +5550,7 @@ html {
    ============================================================ */
 .jf-slicer__bot {
   pointer-events: auto;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
 }
 .jf-slicer.is-hidden .jf-slicer__bot {
   pointer-events: none;
@@ -5576,7 +5627,7 @@ html {
 .jf-slicer__bot,
 .jf-slicer.is-hidden .jf-slicer__bot {
   pointer-events: none;
-  cursor: default;
+  cursor: var(--cur-default);
 }
 
 /* v38: thanks-note buttons in fixed colours, readable on every screen */
@@ -6371,131 +6422,23 @@ html {
   }
 }
 
-/* ---------- v54: Home. Ammer hangs on a vine behind his #1 jelly ---------- */
-.jf-peek {
-  position: absolute;
-  inset: 0;
-  z-index: 1; /* under the jellies (.jf-field is 2) */
-  pointer-events: none;
+/* ---------- v55: jelly cursors ---------- */
+:root {
+  --cur-default: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23c8f27f%22/%3E%3Cstop offset=%221%22 stop-color=%22%235fa62a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M4 3L4 25L10 19.5L14 28L18 26.2L14 17.8L22 17.6Z%22 fill=%22url%28%23g%29%22 stroke=%22%231f2a12%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M6.6 7.5V15%22 stroke=%22%23fff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 opacity=%22.75%22/%3E%3C/svg%3E") 4 3, default;
+  --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe08a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f0951f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M4 3L4 25L10 19.5L14 28L18 26.2L14 17.8L22 17.6Z%22 fill=%22url%28%23g%29%22 stroke=%22%231f2a12%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M6.6 7.5V15%22 stroke=%22%23fff%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 opacity=%22.75%22/%3E%3Cpath d=%22M25 2.5l1.2 3.3 3.3 1.2-3.3 1.2L25 11.5l-1.2-3.3-3.3-1.2 3.3-1.2z%22 fill=%22%23fff6c9%22 stroke=%22%231f2a12%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3, pointer;
+  --cur-grab: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%22.35%22 cy=%22.3%22 r=%22.8%22%3E%3Cstop offset=%220%22 stop-color=%22%23d4f59a%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%238fd14a%22/%3E%3Cstop offset=%221%22 stop-color=%22%234f9220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M16 4c7 0 12 5 12 12s-4.5 12-12 12S4 23 4 16 9 4 16 4z%22 fill=%22url%28%23g%29%22 stroke=%22%231f2a12%22 stroke-width=%222%22/%3E%3Cellipse cx=%2211%22 cy=%2210%22 rx=%223%22 ry=%221.8%22 fill=%22%23fff%22 opacity=%22.8%22 transform=%22rotate%28-25 11 10%29%22/%3E%3Ccircle cx=%2212.5%22 cy=%2217%22 r=%221.6%22 fill=%22%231f2a12%22/%3E%3Ccircle cx=%2219.5%22 cy=%2217%22 r=%221.6%22 fill=%22%231f2a12%22/%3E%3Cpath d=%22M14 21q2 1.6 4 0%22 fill=%22none%22 stroke=%22%231f2a12%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 16 16, grab;
+  --cur-grabbing: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%22.35%22 cy=%22.3%22 r=%22.8%22%3E%3Cstop offset=%220%22 stop-color=%22%23d4f59a%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%238fd14a%22/%3E%3Cstop offset=%221%22 stop-color=%22%234f9220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M16 9c8.5 0 13.5 4 13.5 9.5S24 27 16 27 2.5 24 2.5 18.5 7.5 9 16 9z%22 fill=%22url%28%23g%29%22 stroke=%22%231f2a12%22 stroke-width=%222%22/%3E%3Cellipse cx=%2210%22 cy=%2213.5%22 rx=%223%22 ry=%221.5%22 fill=%22%23fff%22 opacity=%22.8%22 transform=%22rotate%28-15 10 13.5%29%22/%3E%3Cpath d=%22M10.5 19q1.6-1.8 3.2 0M18.3 19q1.6-1.8 3.2 0%22 fill=%22none%22 stroke=%22%231f2a12%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.5 22.5q1.5 1.2 3 0%22 fill=%22none%22 stroke=%22%231f2a12%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 16 18, grabbing;
 }
-.jf-peek.is-off {
-  visibility: hidden;
+html:has(.jf) {
+  cursor: var(--cur-default);
 }
-.jf-peek__vine {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+/* Links and buttons that set no cursor of their own; text fields keep the caret. */
+:where(.jf) :where(a[href], button:not(:disabled), [role='button'], summary, select, label[for]) {
+  cursor: var(--cur-pointer);
 }
-.jf-peek__vine path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+:where(.jf) :where(input:not([type='range'], [type='checkbox'], [type='radio']), textarea, [contenteditable='true']) {
+  cursor: text;
 }
-.jf-peek__vine .jf-peek__edge {
-  stroke: #2a1b0e;
-  stroke-width: 11;
-}
-.jf-peek__vine .jf-peek__bark {
-  stroke: #6b4a2b;
-  stroke-width: 6.5;
-}
-.jf-peek__vine .jf-peek__hi {
-  stroke: #a98153;
-  stroke-width: 1.6;
-  opacity: 0.7;
-}
-.jf-peek__vine .jf-peek__leaf {
-  fill: color-mix(in srgb, var(--resin, #8fc24a) 80%, #2e4a12);
-  stroke: #10200a;
-  stroke-width: 1.4;
-}
-.jf-peek__guy {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 160px;
-  aspect-ratio: 4 / 5;
-  transform-origin: 79.5% 37%; /* his right hand, on the vine */
-  will-change: transform;
-}
-.jf-peek__art {
-  position: absolute;
-  inset: 0;
-  filter: drop-shadow(0 8px 12px rgba(20, 14, 30, 0.25));
-}
-.jf-peek__part,
-.jf-peek__scream {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  user-select: none;
-}
-.jf-peek__arm-up,
-.jf-peek__scream {
-  display: none;
-}
-.jf-peek__eyes {
-  transform-origin: 51% 27.6%;
-}
-/* Peeking: shifty eyes. */
-.jf-peek.is-peek .jf-peek__eyes {
-  animation: jf-peek-shifty 0.9s ease-in-out infinite;
-}
-@keyframes jf-peek-shifty {
-  0%, 100% { translate: -1.5% 0; }
-  50% { translate: 2% 0; }
-}
-/* Caught: free hand flung up, eyes wide, screaming, shaking. */
-.jf-peek.is-shock .jf-peek__arm-l,
-.jf-peek.is-calm .jf-peek__arm-l {
-  display: none;
-}
-.jf-peek.is-shock .jf-peek__arm-up,
-.jf-peek.is-shock .jf-peek__scream {
-  display: block;
-}
-.jf-peek.is-shock .jf-peek__arm-up {
-  transform-origin: 48.75% 47.8%;
-  transform: scaleX(-1) rotate(-12deg);
-}
-.jf-peek.is-shock .jf-peek__eyes {
-  scale: 1.25;
-}
-.jf-peek.is-shock .jf-peek__art {
-  animation: jf-peek-shake 0.09s linear infinite alternate;
-}
-@keyframes jf-peek-shake {
-  from { translate: -2px 0; }
-  to { translate: 2px -1px; }
-}
-.jf-peek__bubble {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 5; /* over the jelly, even when it covers him again */
-  pointer-events: none;
-}
-.jf-peek__say {
-  display: block;
-  width: max-content;
-  max-width: 230px;
-  padding: 9px 14px;
-  border-radius: 16px;
-  font-weight: 700;
-  font-size: 13.5px;
-  line-height: 1.3;
-  text-align: center;
-  color: #1d1230;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(20, 14, 30, 0.22);
-  animation: jf-reveal 0.25s var(--jelly-soft, ease) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .jf-peek,
-  .jf-peek__bubble {
-    display: none;
-  }
+.jf .jf-thanks__card .jf-thanks__title {
+  margin-bottom: 12px;
 }

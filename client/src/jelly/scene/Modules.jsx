@@ -136,7 +136,7 @@ function HeroModule({ id, initialRole, slot, merging = false, onDone }) {
     d.x = e.clientX;
     d.y = e.clientY;
     d.moved = false;
-    document.body.style.cursor = 'grabbing';
+    document.body.style.cursor = 'var(--cur-grabbing)';
     lockScroll(true);
     const move = (ev) => {
       if (ev.pointerId !== d.id) return;
@@ -183,7 +183,7 @@ function HeroModule({ id, initialRole, slot, merging = false, onDone }) {
       label={merging ? null : pieceInfo(initialRole)?.short}
       onPointerDown={merging ? undefined : onPointerDown}
       onPointerOver={() => {
-        if (!drag.current.active && MINI_ZONES.includes(store.getState().zone)) document.body.style.cursor = 'grab';
+        if (!drag.current.active && MINI_ZONES.includes(store.getState().zone)) document.body.style.cursor = 'var(--cur-grab)';
       }}
       onPointerOut={() => {
         if (!drag.current.active) document.body.style.cursor = '';

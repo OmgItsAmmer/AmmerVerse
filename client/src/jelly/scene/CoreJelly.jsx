@@ -281,7 +281,7 @@ export default function CoreJelly() {
     d.y = e.clientY;
     d.ready = false;
     d.L = 0;
-    document.body.style.cursor = 'grabbing';
+    document.body.style.cursor = 'var(--cur-grabbing)';
     lockScroll(true);
     sim.current.squash.v -= 2.4;
     store.setState({ hint: 'dragging' });
@@ -290,7 +290,7 @@ export default function CoreJelly() {
     if (!INTERACTIVE_ZONES.includes(store.getState().zone)) return;
     if (!hoverRef.current) sim.current.impulse = Math.max(sim.current.impulse, 0.09);
     hoverRef.current = true;
-    if (!drag.current.active) document.body.style.cursor = trapped(store.getState()) ? 'pointer' : 'grab';
+    if (!drag.current.active) document.body.style.cursor = trapped(store.getState()) ? 'var(--cur-pointer)' : 'var(--cur-grab)';
   };
   const onOut = () => {
     hoverRef.current = false;
